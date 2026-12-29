@@ -18,12 +18,57 @@ your own console. Installing firmware is optional.
 - Renders with Vulkan. The driver must support `VK_EXT_shader_object` and
   dynamic rendering.
 - Opens NSP, XCI, NSZ, XCZ, NUP, NCA, NRO and NSO files, with updates and DLC.
-- Has an interface for controllers and keyboards that covers the game library,
-  settings, users, saves, mods and cheats.
+- Has an interface that works with only a controller. It covers the game
+  library, settings, users, saves, mods and cheats, and the screens a game opens
+  over itself, such as the on-screen keyboard and the controller screen.
 - Supports local wireless multiplayer through RyuLDN or ldn_mitm, motion
   controls, rumble and resolution scaling.
 
 Switch 2 games need a CPU with AVX2.
+
+## Compared with Ryubing
+
+jinnxd changes these parts:
+
+- **CPU.** The translator is extensively reworked to spend less on each guest
+  function call than ARMeilleure, Ryubing's translator. ARMeilleure writes the
+  guest registers a function changed to memory before a call and reads the ones
+  it uses back afterwards. jinnxd leaves out writes of values that memory already
+  holds, and leaves out the condition flags where no code reads them across the
+  call. On Linux, optimized 64-bit functions call each other without saving host
+  registers.
+- **Shader stutter.** Two things reduce it:
+  - Vulkan shader objects and dynamic rendering replace graphics pipelines. A
+    pipeline is compiled for one combination of shaders, render target formats
+    and drawing state, so a new combination can stall a frame even when its
+    shaders are known. jinnxd compiles the shaders and sets the rest while
+    drawing.
+  - The host driver replaces the graphics driver inside a game. Games that use
+    NVN, Nintendo's graphics API, carry their own copy of it. For 64-bit games
+    whose NVN version it knows, jinnxd runs those calls as native code on Vulkan
+    instead of emulating the console's GPU commands. It sees a shader when the
+    game creates it, so it can compile it in the background before the first
+    draw. Other games use the emulated GPU.
+- **Shared memory.** On integrated GPUs, such as those in handhelds, the host
+  driver lets the GPU use the game's buffers where they are in memory, if the
+  Vulkan driver allows it, instead of keeping copies.
+- **One renderer.** Vulkan with shader objects is the only rendering path. There
+  is no OpenGL renderer and no fallback for older drivers.
+
+It adds Switch 2 games, shader preparation before a game starts, a mod browser,
+and a server that shares games, saves and caches on a local network.
+
+It leaves out macOS, Arm computers, OpenGL, Discord status and translations of
+the interface. Ryubing has all of these.
+
+## Why Rust
+
+Ryubing is written in C#, whose garbage collector can pause the emulator in the
+middle of a frame. Avoiding those pauses means working around the collector in
+all code that runs every frame. Rust has no garbage collector: memory is freed
+at points the code decides, and outside `unsafe` code the compiler checks that
+nothing uses it afterwards. Translated game code also calls the emulator
+directly, without crossing into a managed runtime.
 
 ## Layout
 
