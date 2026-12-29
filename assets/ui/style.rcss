@@ -1,0 +1,65 @@
+/* Shared typography, controls, sheets, dimming layers and scrollbars. */
+div, h1, h2, h3, p { display: block; }
+body { margin: 0; width: 100%; height: 100%; font-family: Noto Sans; font-size: 18dp; color: #f2f2f4; }
+h1,h2,h3,p { margin: 0; font-weight: normal; }
+h1 { font-size: 38dp; }
+#modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.18s; }
+#modal.open { opacity: 1; }
+/* A modal over the running game in Game mode (the inline keyboard) shows without the fade or the backdrop. */
+#modal.inline { opacity: 1; }
+.sheet { box-sizing: border-box; position: absolute; top: 50%; left: 50%; width: 1040dp; height: 610dp; margin: -305dp 0 0 -520dp; padding: 36dp 44dp; background-color: #121318; transform: translateY(12dp); transition: transform 0.18s; }
+.open .sheet { transform: translateY(0dp); }
+.sheet h1 { font-size: 32dp; }
+.subtitle { color: #b9bbc4; margin-top: 8dp; }
+.control { box-sizing: border-box; background-color: #1e1f26; color: #f2f2f4; padding: 14dp 20dp; margin: 8dp 0; font-size: 24dp; transition: color 0.12s, background-color 0.12s; }
+.control.selected { background-color: #e65c1f; color: #0b0b0e; }
+/* Disabled list rows only; keyboard keys keep their own .key.disabled look. */
+.control.row-disabled { color: #7c7f8a; }
+.control.row-disabled.selected { color: #393b46; }
+.modal-hint { position: absolute; bottom: 24dp; left: 44dp; right: 44dp; font-size: 16dp; color: #b9bbc4; }
+.details-frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+/* Text that scrolls inside its clipping parent when it is wider (the native marquee pass moves it). */
+.marquee { display: block; flex: 0 0 auto; white-space: nowrap; }
+.operation-error { color: #eecb9d; margin-top: 14dp; }
+.setting-row { height: 48dp; padding: 12dp 18dp; margin: 0 0 8dp; font-size: 20dp; white-space: nowrap; }
+.setting-label { display: inline-block; width: 64%; vertical-align: top; }
+.setting-value { display: inline-block; width: 35%; vertical-align: top; text-align: right; overflow: hidden; text-overflow: ellipsis; }
+.settings-help { margin-top: 16dp; font-size: 17dp; line-height: 1.25; color: #b9bbc4; }
+#entry-value { background-color: #0b0b0e; padding: 12dp 18dp; margin-top: 18dp; font-size: 26dp; height: 38dp; white-space: nowrap; overflow: hidden; }
+#entry-status { text-align: right; font-size: 16dp; color: #b9bbc4; margin-top: 4dp; }
+.keys { margin: 14dp -3dp 0; }
+/* A row's keys share its width, so a row never breaks before its last key. */
+.key-row { display: flex; }
+.key { flex: 1 1 0dp; min-width: 0dp; height: 50dp; padding: 10dp 0; margin: 3dp; text-align: center; font-size: 22dp; }
+.key.disabled { color: #7c7f8a; background-color: #191a20; }
+.key.disabled.selected { border: 2dp #b8501f; }
+.text-selection { background-color: #8a3a14; color: #ffffff; }
+.composition { text-decoration: underline; color: #e65c1f; }
+/* The playing user's picture, a 30dp square in the library header and the pause panel. */
+.playing-user { width: 30dp; height: 30dp; }
+.playing-user .user-picture, .playing-user .user-placeholder { display: block; width: 30dp; height: 30dp; border-radius: 2dp; }
+.playing-user .user-placeholder { font-size: 17dp; line-height: 30dp; }
+.user-placeholder { background-color: #2a2c35; color: #b9bbc4; text-align: center; }
+/* The paused game's dimming (the backdrop's colour at its 0.64), without its blur. */
+.setup-dim, .applet-dim { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #0b0b0ea3; }
+/* RmlUi requires explicit scrollbar sizes; an unstyled vertical bar consumes the full field width. */
+scrollbarvertical { width: 8dp; }
+scrollbarhorizontal { height: 8dp; }
+scrollbarvertical sliderbar { width: 8dp; min-height: 18dp; background-color: #4a4d5c; }
+scrollbarhorizontal sliderbar { height: 8dp; min-width: 18dp; background-color: #4a4d5c; }
+scrollbarvertical slidertrack, scrollbarhorizontal slidertrack { background-color: #1a1b22; }
+scrollbarvertical sliderarrowdec, scrollbarvertical sliderarrowinc,
+scrollbarhorizontal sliderarrowdec, scrollbarhorizontal sliderarrowinc { width: 0; height: 0; }
+
+/* Keep each action together when a prompt bar wraps. */
+.prompt-entry { display: inline-block; white-space: nowrap; margin: 3dp 12dp 3dp 0; line-height: 24dp; }
+.prompt-pad, .prompt-key { display: inline-block; box-sizing: border-box; min-width: 22dp; height: 22dp; line-height: 20dp; text-align: center; vertical-align: middle; font-size: 12dp; color: #e0e1e6; border: 1dp #717581; }
+.prompt-pad { border-radius: 11dp; }
+.prompt-wide { padding: 0 5dp; border-radius: 5dp; }
+.prompt-key { padding: 0 5dp; border-radius: 3dp; background-color: #252731; border-bottom-width: 2dp; }
+.prompt-label { display: inline-block; margin-left: 6dp; }
+.prompt-or { color: #717581; font-size: 12dp; }
+.action-icon { display: inline-block; width: 22dp; height: 22dp; margin-right: 14dp; vertical-align: middle; image-color: #cbcdd4; }
+.selected .action-icon { image-color: #0b0b0e; }
+.row-disabled .action-icon { image-color: #7c7f8a; }
+.row-disabled.selected .action-icon { image-color: #393b46; }

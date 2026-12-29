@@ -1,0 +1,79 @@
+#version 450 core
+
+#extension GL_EXT_scalar_block_layout : require
+#extension GL_GOOGLE_include_directive : require
+#include "depth-to-d24.glsl"
+
+layout (local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+// Planar host depth/stencil data (depth words, then stencil bytes) to guest texels (PlanarGuestMode):
+// mode 0: D32_SFLOAT_S8_UINT to D24S8 (one word per texel, depth rounded like the console);
+// mode 1: D32_SFLOAT_S8_UINT to ZF32_X24S8 (two words: the depth float, then the stencil in the low byte);
+// mode 2: native D24_UNORM_S8_UINT to D24S8 (depth in the low 24 bits of each word, top 8 undefined);
+// mode 3: native X8_D24_UNORM_PACK32 to D24 (no stencil plane: the low byte is 0).
+// dstStartOffset is in words.
+layout (std430, set = 0, binding = 0) uniform stride_arguments
+{
+    int pixelCount;
+    int dstStartOffset;
+    int mode;
+};
+
+layout (std430, set = 1, binding = 1) buffer in_s
+{
+    uint[] in_data;
+};
+
+layout (std430, set = 1, binding = 2) buffer out_s
+{
+    uint[] out_data;
+};
+
+void main()
+{
+    // Determine what slice of the stride copies this invocation will perform.
+    int invocations = int(gl_WorkGroupSize.x * gl_NumWorkGroups.x);
+
+    int copiesRequired = pixelCount;
+
+    // Find the copies that this invocation should perform.
+
+    // - Copies that all invocations perform.
+    int allInvocationCopies = copiesRequired / invocations;
+
+    // - Extra remainder copy that this invocation performs.
+    int index = int(gl_GlobalInvocationID.x);
+    int extra = (index < (copiesRequired % invocations)) ? 1 : 0;
+
+    int copyCount = allInvocationCopies + extra;
+
+    // Finally, get the starting offset. Make sure to count extra copies.
+
+    int startCopy = allInvocationCopies * index + min(copiesRequired % invocations, index);
+
+    // The source holds the depth aspect as packed floats (pixelCount words), then the stencil aspect as packed bytes.
+    for (int i = 0; i < copyCount; i++)
+    {
+        int pixel = startCopy + i;
+        uint depthBits = in_data[pixel];
+        uint stencil = (in_data[pixelCount + (pixel >> 2)] >> ((pixel & 3) * 8)) & 0xff;
+
+        if (mode == 0)
+        {
+            out_data[dstStartOffset + pixel] = (depthToD24(depthBits) << 8) | stencil;
+        }
+        else if (mode == 2)
+        {
+            out_data[dstStartOffset + pixel] = (depthBits << 8) | stencil;
+        }
+        else if (mode == 3)
+        {
+            out_data[dstStartOffset + pixel] = depthBits << 8;
+        }
+        else
+        {
+            out_data[dstStartOffset + pixel * 2] = depthBits;
+            out_data[dstStartOffset + pixel * 2 + 1] = stencil;
+        }
+    }
+}

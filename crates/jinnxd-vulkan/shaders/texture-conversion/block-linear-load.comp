@@ -1,0 +1,70 @@
+#version 450
+// Copies one block-linear slice into linear rows, one 16-byte segment of a
+// row per invocation. The addressing follows jinnxd-texture's
+// `TextureLayout::guest_row` and `GobArrangement`: a slice is rows of GOB
+// blocks, each `gobHeight` GOBs of 64 bytes by 8 rows high, laid out column
+// after column; a GOB places its 16-byte segments by the Tegra or the Turing
+// arrangement.
+//
+// Invocation (x, y) reads segment x of block row y and writes it to segment
+// x of row y of the output, whose rows are `rowSegments` segments long. A
+// segment past the end of the source reads as zero, as the CPU path reads
+// bytes outside guest memory: a region's last row of GOB blocks may end past
+// the memory that holds the texture.
+
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std140) uniform Parameters {
+    // The slice's first byte in the source, a multiple of 16.
+    uint base;
+    uint rows;
+    uint rowSegments;
+    uint gobHeight;
+    // Bytes from one row of GOB blocks to the next.
+    uint rowOfGobs;
+    // Bytes from one GOB column of a row to the next.
+    uint columnStride;
+    // Zero for the Tegra arrangement, one for the Turing arrangement.
+    uint turing;
+} parameters;
+
+layout(set = 0, binding = 1, std430) readonly buffer Source {
+    uvec4 source[];
+};
+
+layout(set = 0, binding = 2, std430) writeonly buffer Linear {
+    uvec4 linear[];
+};
+
+const uint GOB_BYTES = 512u;
+const uint GOB_ROWS = 8u;
+const uint GOB_ROW_BYTES = 64u;
+
+void main() {
+    uint segment = gl_GlobalInvocationID.x;
+    uint y = gl_GlobalInvocationID.y;
+    if (segment >= parameters.rowSegments || y >= parameters.rows) {
+        return;
+    }
+    uint x = segment * 16u;
+    uint gobRow = y % GOB_ROWS;
+    uint columnSegment = (x % 32u) / 16u;
+    uint rowOffset;
+    uint columnOffset;
+    if (parameters.turing != 0u) {
+        rowOffset = (gobRow / 4u) * 128u + ((gobRow % 4u) / 2u) * 32u + (gobRow % 2u) * 16u;
+        columnOffset = (x % GOB_ROW_BYTES / 32u) * 256u + columnSegment * 64u;
+    } else {
+        rowOffset = (gobRow / 2u) * 64u + (gobRow % 2u) * 16u;
+        columnOffset = (x % GOB_ROW_BYTES / 32u) * 256u + columnSegment * 32u;
+    }
+    uint offset = parameters.base
+        + (y / (GOB_ROWS * parameters.gobHeight)) * parameters.rowOfGobs
+        + ((y / GOB_ROWS) % parameters.gobHeight) * GOB_BYTES
+        + rowOffset
+        + (x / GOB_ROW_BYTES) * parameters.columnStride
+        + columnOffset;
+    uint index = offset / 16u;
+    linear[y * parameters.rowSegments + segment] =
+        index < uint(source.length()) ? source[index] : uvec4(0u);
+}

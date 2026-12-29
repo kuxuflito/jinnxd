@@ -1,0 +1,4 @@
+*.o
+plugin.nro
+plugin.nrr
+manifest.json

@@ -1,0 +1,40 @@
+# Licence policy for every crate in Cargo.lock that the workspace builds for
+# the shipped targets, dev-dependencies included. CI runs `cargo deny --frozen
+# check licenses` in the Linux check stage.
+#
+# jinnxd is Apache-2.0 with the Commons Clause and ships no GPL code. A crate
+# whose declared licence is missing from `allow`, among them every GPL, AGPL and
+# LGPL variant, fails the check. The check reads only the licence a crate's
+# manifest declares; files inside a crate under other terms need review, and
+# third-party/README.md records the notices kept for them. FFmpeg (LGPL-2.1-or-later) is
+# not a crate: jinnxd-codec loads its shared libraries at run time and each
+# release carries their source.
+
+[graph]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
+
+[licenses]
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "IJG",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+# MPL-2.0 is file-level copyleft: accepted for these unmodified crates, whose
+# source location third-party/dynasmrt/NOTICE.md gives.
+exceptions = [
+    { crate = "dynasm", allow = ["MPL-2.0"] },
+    { crate = "dynasmrt", allow = ["MPL-2.0"] },
+]
+
+[licenses.private]
+# Workspace crates are unpublished; LICENSE.txt and NOTICE cover them.
+ignore = true

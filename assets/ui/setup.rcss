@@ -1,0 +1,49 @@
+
+.setup .modal-hint, .system-files .modal-hint, .data-folder .modal-hint { bottom: 36dp; font-size: 14dp; color: #cbcdd4; white-space: nowrap; }
+/* Long data-folder paths can break across lines under the title. */
+.data-folder h1 { line-height: 44dp; }
+.data-folder-path { margin-top: 8dp; font-size: 18dp; color: #b9bbc4; word-break: break-word; }
+.data-folder-reason { margin-top: 8dp; font-size: 18dp; line-height: 1.3; color: #eecb9d; }
+.data-folder-rows { margin-top: 18dp; }
+.data-folder .control { line-height: 32dp; }
+/* Setup steps share a heading with progress dots. The name-and-avatar page places a 260dp picture
+   beside the rows. */
+.setup-heading { display: flex; align-items: center; }
+.setup-heading h1 { flex: 1 1 0dp; min-width: 0dp; line-height: 44dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.setup-dots { display: flex; flex: 0 0 auto; }
+.setup-dot { display: block; width: 14dp; height: 14dp; margin-left: 12dp; border-radius: 7dp; background-color: #2a2c35; }
+.setup-dot.done { background-color: #a8461a; }
+.setup-dot.current { background-color: #e65c1f; }
+.setup-line { margin-top: 10dp; font-size: 20dp; line-height: 1.3; color: #b9bbc4; }
+/* The body margin and first row margin add to a 26dp gap. */
+.setup-body { margin-top: 18dp; }
+.setup-nameandavatar .setup-body { display: flex; margin-top: 26dp; }
+.setup-picture { flex: 0 0 260dp; width: 260dp; height: 260dp; }
+.setup-picture .user-picture, .setup-picture .user-placeholder { display: block; width: 260dp; height: 260dp; }
+.setup-picture .user-placeholder { font-size: 104dp; line-height: 260dp; }
+.setup-nameandavatar .setup-rows { flex: 1 1 0dp; min-width: 0dp; margin: -8dp 0 0 44dp; }
+.setup .setup-row { box-sizing: border-box; display: flex; align-items: center; padding: 14dp 20dp; margin: 8dp 0; font-size: 24dp; line-height: 32dp; white-space: nowrap; }
+.setup .scenery.setup-row { background-color: #1e1f26; color: #f2f2f4; }
+.setup .scenery.setup-row.row-disabled { color: #7c7f8a; }
+.setup .scenery.setup-row.selected { background-color: #e65c1f; color: #0b0b0e; }
+.setup-label { flex: 1 1 0dp; min-width: 0dp; overflow: hidden; text-overflow: ellipsis; }
+.setup-value { flex: 0 0 auto; margin-left: 16dp; font-size: 22dp; color: #b9bbc4; }
+.setup-row.selected .setup-value { color: #0b0b0e; }
+/* Results use the status colour; failed results use the failure colour. */
+.setup-result, .system-files-result { margin-top: 6dp; font-size: 20dp; line-height: 1.3; color: #b9bbc4; }
+.setup-result.failed, .system-files-result.failed { color: #eecb9d; }
+.setup-path, .system-files-path { margin-top: 4dp; font-size: 17dp; color: #b9bbc4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Keys and firmware rows keep their label and value on one line. */
+.settings.system-files h1 { font-size: 32dp; line-height: 44dp; white-space: nowrap; }
+.system-files-rows { margin-top: 18dp; }
+.system-files .setting-row { box-sizing: border-box; display: flex; align-items: center; height: auto; padding: 14dp 20dp; margin: 8dp 0; font-size: 24dp; line-height: 32dp; }
+.system-files .setting-label { display: block; flex: 1 1 0dp; width: auto; min-width: 0dp; }
+.system-files .setting-value { display: block; flex: 0 0 auto; width: auto; margin-left: 16dp; font-size: 22dp; color: #b9bbc4; }
+.system-files .setting-row.selected .setting-value { color: #0b0b0e; }
+.system-files .scenery.setting-row { background-color: #1e1f26; color: #f2f2f4; }
+.system-files .scenery.setting-row.selected { background-color: #e65c1f; color: #0b0b0e; }
+/* Launch prompts size to content and stack actions across the full width. */
+.sheet.launch-prompt { height: auto; margin-top: -180dp; padding-bottom: 72dp; }
+.launch-reason { margin-top: 16dp; font-size: 20dp; color: #f2f2f4; }
+.launch-actions { margin-top: 18dp; }
+.launch-actions .control { text-align: center; }

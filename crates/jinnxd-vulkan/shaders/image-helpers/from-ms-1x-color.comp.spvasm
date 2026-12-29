@@ -1,0 +1,105 @@
+; Maintained native-1x sampler adapter: requested-grid shift, ordinary fetch LOD zero.
+; SPIR-V
+; Version: 1.0
+; Generator: Khronos SPIR-V Tools Assembler; 0
+; Bound: 85
+; Schema: 0
+               OpCapability Shader
+               OpCapability ImageQuery
+               OpCapability StorageImageWriteWithoutFormat
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gl_GlobalInvocationID
+               OpExecutionMode %main LocalSize 32 32 1
+               OpSource GLSL 450
+               OpName %main "main"
+               OpName %gl_GlobalInvocationID "gl_GlobalInvocationID"
+               OpName %dst "dst"
+               OpName %sample_counts_log2_in "sample_counts_log2_in"
+               OpMemberName %sample_counts_log2_in 0 "sample_counts_log2"
+               OpName %_ ""
+               OpName %srcMS "srcMS"
+               OpDecorate %gl_GlobalInvocationID BuiltIn GlobalInvocationId
+               OpDecorate %dst DescriptorSet 3
+               OpDecorate %dst Binding 0
+               OpDecorate %dst NonReadable
+               OpMemberDecorate %sample_counts_log2_in 0 Offset 0
+               OpDecorate %sample_counts_log2_in Block
+               OpDecorate %_ DescriptorSet 0
+               OpDecorate %_ Binding 0
+               OpDecorate %srcMS DescriptorSet 2
+               OpDecorate %srcMS Binding 0
+       %void = OpTypeVoid
+         %10 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+     %v2uint = OpTypeVector %uint 2
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%gl_GlobalInvocationID = OpVariable %_ptr_Input_v3uint Input
+        %int = OpTypeInt 32 1
+      %v2int = OpTypeVector %int 2
+         %17 = OpTypeImage %uint 2D 0 0 0 2 Unknown
+%_ptr_UniformConstant_17 = OpTypePointer UniformConstant %17
+        %dst = OpVariable %_ptr_UniformConstant_17 UniformConstant
+       %bool = OpTypeBool
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+      %v4int = OpTypeVector %int 4
+%sample_counts_log2_in = OpTypeStruct %v4int
+%_ptr_Uniform_sample_counts_log2_in = OpTypePointer Uniform %sample_counts_log2_in
+          %_ = OpVariable %_ptr_Uniform_sample_counts_log2_in Uniform
+      %int_0 = OpConstant %int 0
+%_ptr_Uniform_int = OpTypePointer Uniform %int
+         %29 = OpTypeImage %uint 2D 0 0 0 1 Unknown
+         %30 = OpTypeSampledImage %29
+%_ptr_UniformConstant_30 = OpTypePointer UniformConstant %30
+      %srcMS = OpVariable %_ptr_UniformConstant_30 UniformConstant
+     %v4uint = OpTypeVector %uint 4
+       %main = OpFunction %void None %10
+         %34 = OpLabel
+               OpSelectionMerge %35 None
+               OpSwitch %uint_0 %36
+         %36 = OpLabel
+         %37 = OpLoad %v3uint %gl_GlobalInvocationID
+         %38 = OpVectorShuffle %v2uint %37 %37 0 1
+         %39 = OpLoad %17 %dst
+         %40 = OpImageQuerySize %v2int %39
+         %41 = OpCompositeExtract %uint %37 0
+         %42 = OpBitcast %int %41
+         %43 = OpCompositeExtract %int %40 0
+         %44 = OpSGreaterThanEqual %bool %42 %43
+         %45 = OpLogicalNot %bool %44
+               OpSelectionMerge %46 None
+               OpBranchConditional %45 %47 %46
+         %47 = OpLabel
+         %48 = OpCompositeExtract %uint %37 1
+         %49 = OpBitcast %int %48
+         %50 = OpCompositeExtract %int %40 1
+         %51 = OpSGreaterThanEqual %bool %49 %50
+               OpBranch %46
+         %46 = OpLabel
+         %52 = OpPhi %bool %44 %36 %51 %47
+               OpSelectionMerge %53 None
+               OpBranchConditional %52 %54 %53
+         %54 = OpLabel
+               OpBranch %35
+         %53 = OpLabel
+         %55 = OpAccessChain %_ptr_Uniform_int %_ %int_0 %uint_0
+         %56 = OpLoad %int %55
+         %60 = OpAccessChain %_ptr_Uniform_int %_ %int_0 %uint_1
+         %61 = OpLoad %int %60
+         %70 = OpCompositeExtract %uint %37 1
+         %71 = OpBitcast %int %70
+         %77 = OpShiftRightArithmetic %int %42 %56
+         %78 = OpShiftRightArithmetic %int %71 %61
+         %79 = OpCompositeConstruct %v2int %77 %78
+         %80 = OpLoad %17 %dst
+         %81 = OpBitcast %v2int %38
+         %82 = OpLoad %30 %srcMS
+         %83 = OpImage %29 %82
+         %84 = OpImageFetch %v4uint %83 %79 Lod %int_0
+               OpImageWrite %80 %81 %84
+               OpBranch %35
+         %35 = OpLabel
+               OpReturn
+               OpFunctionEnd

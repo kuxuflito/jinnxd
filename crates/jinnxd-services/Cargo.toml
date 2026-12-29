@@ -1,0 +1,74 @@
+[package]
+name = "jinnxd-services"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[features]
+# Isolated service constructors and scoped native-startup fault hooks for tests.
+test-support = []
+
+[dependencies]
+jinnxd-common = { path = "../jinnxd-common" }
+jinnxd-codec = { path = "../jinnxd-codec" }
+jinnxd-nvdec = { path = "../jinnxd-nvdec" }
+jinnxd-vp9 = { path = "../jinnxd-vp9" }
+jinnxd-vic = { path = "../jinnxd-vic" }
+jinnxd-gpu = { path = "../jinnxd-gpu" }
+jinnxd-texture = { path = "../jinnxd-texture" }
+jinnxd-audio = { path = "../jinnxd-audio" }
+jinnxd-ipc = { path = "../jinnxd-ipc" }
+jinnxd-kernel = { path = "../jinnxd-kernel" }
+jinnxd-memory = { path = "../jinnxd-memory" }
+jinnxd-content = { path = "../jinnxd-content" }
+jinnxd-catalog = { path = "../jinnxd-catalog" }
+jinnxd-filesystem = { path = "../jinnxd-filesystem" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+log = "0.4"
+rmpv = { version = "1", features = ["with-serde"] }
+rmp-serde = "1"
+sha2 = { version = "0.11", default-features = false }
+sha1 = "=0.11.0"
+jpeg-encoder = "=0.7.1"
+getrandom = "0.2"
+socket2 = { version = "0.6.5", features = ["all"] }
+polling = "3.11"
+parking_lot = "=0.12.5"
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-platform-verifier = "=0.7.1"
+ureq.workspace = true
+quick-xml.workspace = true
+url = "=2.5.8"
+dns-lookup = "4.0.2"
+netdev = { version = "0.46.3", default-features = false }
+flate2 = { version = "1.1.10", default-features = false, features = ["rust_backend"] }
+unicode-normalization = "0.1"
+unicode-general-category = "1.1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+base64ct = { version = "1.8", features = ["alloc"] }
+rsa = { version = "=0.9.10", default-features = false, features = ["std", "sha2"] }
+sha2_legacy = { package = "sha2", version = "0.10.9", default-features = false, features = ["oid"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+aes = { version = "=0.9.3", default-features = false, features = ["zeroize"] }
+ctr = { version = "=0.10.1", default-features = false, features = ["zeroize"] }
+hmac = { version = "=0.13.0", default-features = false }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "=0.2.190"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Networking_WinSock", "Win32_System_IO", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Foundation", "Win32_System_Time"] }
+
+[dev-dependencies]
+ttf-parser = "0.25.1"
+jpeg-decoder = { version = "=0.3.2", default-features = false }
+jinnxd-audio = { path = "../jinnxd-audio", features = ["test-support"] }
+jinnxd-cpu = { path = "../jinnxd-cpu" }
+jinnxd-vulkan = { path = "../jinnxd-vulkan" }
+jinnxd-services = { path = ".", features = ["test-support"] }
+
+[lints]
+workspace = true

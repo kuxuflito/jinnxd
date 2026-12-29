@@ -1,0 +1,20 @@
+[package]
+name = "jinnxd-texture"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+log = "0.4"
+rayon = "1.12"
+texture2ddecoder = "=0.1.2"
+bcdec_rs = "=0.2.0"
+texpresso = "=2.0.2"
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[lints]
+workspace = true

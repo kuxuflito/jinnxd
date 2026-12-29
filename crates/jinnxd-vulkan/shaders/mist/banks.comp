@@ -1,0 +1,34 @@
+#version 450
+// Three banks of mist at different depths, one in each colour channel. They
+// drift at different speeds and change their shape slowly. The image is small
+// because mist has no fine detail; light.frag enlarges it.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set = 0, binding = 0, rgba8) uniform writeonly image2D banks;
+layout(push_constant) uniform Constants {
+    float time;     // seconds
+    float aspect;   // the window's width over its height
+} c;
+
+#include "../noise.glsl"
+const int DETAIL = 5;
+
+// Noise that bends noise twice, which folds the mist into strands.
+float bank(vec2 p, float scale, float speed) {
+    p = p * scale - vec2(c.time * speed, 0.0);
+    vec2 first = vec2(octaves(p * 0.9 + vec2(0.0, c.time * 0.021), DETAIL),
+                      octaves(p * 0.9 + vec2(5.2, 1.3 - c.time * 0.017), DETAIL));
+    vec2 bent = p * vec2(0.8, 1.7) + first * 2.4;
+    vec2 second = vec2(octaves(bent + vec2(1.7, 9.2), DETAIL),
+                       octaves(bent + vec2(8.3, 2.8 + c.time * 0.01), DETAIL));
+    float density = octaves(p * vec2(0.7, 2.0) + second * 2.1, DETAIL);
+    return smoothstep(0.50, 0.82, density) * (0.30 + 2.2 * second.x * second.x);
+}
+void main() {
+    ivec2 texel = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 size = imageSize(banks);
+    if (any(greaterThanEqual(texel, size))) return;
+    vec2 uv = (vec2(texel) + 0.5) / vec2(size);
+    vec2 p = vec2(uv.x * c.aspect, 1.0 - uv.y);
+    imageStore(banks, texel, vec4(bank(p, 1.2, 0.030), bank(p + 7.0, 1.6, 0.052),
+                                  bank(p + 19.0, 2.1, 0.085), 1.0));
+}

@@ -1,0 +1,29 @@
+// Each of 32 invocations t writes four words: the integer 0x00800000 + t
+// converted toward zero (exactly representable), the high halfword of (t << 16 | 7) converted, and
+// t odd ? -x : x and t odd ? -x : 1.0 for x = t + 0.5.
+.version 7.8
+.target sm_86
+.address_size 64
+.visible .entry conversions(.param .u64 out)
+{
+  .reg .u64 %a, %o; .reg .u32 %t, %v, %w; .reg .u16 %lo, %hi;
+  .reg .f32 %f, %g, %x, %n, %s, %u; .reg .pred %odd;
+  ld.param.u64 %a, [out];
+  mov.u32 %t, %tid.x;
+  mul.wide.u32 %o, %t, 4; add.u64 %a, %a, %o;
+  add.u32 %v, %t, 0x00800000;
+  cvt.rz.f32.u32 %f, %v;
+  st.global.f32 [%a], %f;
+  shl.b32 %w, %t, 16; or.b32 %w, %w, 7;
+  mov.b32 {%lo, %hi}, %w;
+  cvt.rn.f32.u16 %g, %hi;
+  st.global.f32 [%a+128], %g;
+  cvt.rn.f32.u32 %x, %t; add.f32 %x, %x, 0f3F000000;
+  and.b32 %w, %t, 1; setp.ne.u32 %odd, %w, 0;
+  neg.f32 %n, %x;
+  selp.f32 %s, %n, %x, %odd;
+  st.global.f32 [%a+256], %s;
+  selp.f32 %u, %n, 0f3F800000, %odd;
+  st.global.f32 [%a+384], %u;
+  ret;
+}

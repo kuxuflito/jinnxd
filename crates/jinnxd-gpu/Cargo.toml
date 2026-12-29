@@ -1,0 +1,47 @@
+[package]
+name = "jinnxd-gpu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+jinnxd-shader = { path = "../jinnxd-shader" }
+ash = "0.38"
+bytemuck = { version = "1.25", features = ["extern_crate_alloc"] }
+half = "2.7.1"
+xxhash-rust = { version = "0.8.19", features = ["xxh3"] }
+rspirv = "0.13"
+jinnxd-common = { path = "../jinnxd-common" }
+jinnxd-kernel = { path = "../jinnxd-kernel" }
+jinnxd-memory = { path = "../jinnxd-memory" }
+jinnxd-texture = { path = "../jinnxd-texture" }
+jinnxd-vulkan = { path = "../jinnxd-vulkan" }
+log = "0.4"
+flate2 = { version = "1.1.10", default-features = false, features = ["rust_backend"] }
+lz4_flex = { version = "0.14.0", default-features = false, features = ["std", "safe-decode"] }
+oozextract = { version = "0.5", default-features = false }
+ruzstd = { version = "0.8.3", default-features = false, features = ["std"] }
+smallvec = "1.16"
+rayon = "1.12"
+serde_json = "1"
+rand_mt = { version = "=6.1.0", default-features = false }
+zip = { version = "=9.0.0", default-features = false, features = ["deflate-flate2"] }
+
+[dev-dependencies]
+jinnxd-content = { path = "../jinnxd-content" }
+jinnxd-vulkan = { path = "../jinnxd-vulkan", features = ["fault-injection"] }
+log = "0.4"
+
+[target.'cfg(all(target_arch = "x86_64", any(target_os = "linux", target_os = "windows")))'.dependencies]
+dynasmrt = "=5.1.0"
+
+[target.'cfg(all(target_arch = "x86_64", target_os = "windows"))'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Diagnostics_Debug", "Win32_System_Threading", "Win32_System_Kernel"] }
+
+[features]
+fault-injection = ["jinnxd-vulkan/fault-injection"]
+
+[lints]
+workspace = true

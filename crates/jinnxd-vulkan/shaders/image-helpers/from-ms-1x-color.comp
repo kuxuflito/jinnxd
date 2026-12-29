@@ -1,0 +1,28 @@
+#version 450 core
+
+// Native 1x host adapter: source sample index is zero; requested tile coordinates stay unchanged.
+
+layout (std140, binding = 0) uniform sample_counts_log2_in
+{
+    ivec4 sample_counts_log2;
+};
+
+layout (set = 2, binding = 0) uniform usampler2D srcMS;
+layout (set = 3, binding = 0) writeonly uniform uimage2D dst;
+
+layout (local_size_x = 32, local_size_y = 32, local_size_z = 1) in;
+
+void main()
+{
+    uvec2 coords = gl_GlobalInvocationID.xy;
+    ivec2 imageSz = imageSize(dst);
+
+    if (int(coords.x) >= imageSz.x || int(coords.y) >= imageSz.y)
+    {
+        return;
+    }
+
+    ivec2 shiftedCoords = ivec2(int(coords.x) >> sample_counts_log2.x, int(coords.y) >> sample_counts_log2.y);
+
+    imageStore(dst, ivec2(coords), texelFetch(srcMS, shiftedCoords, 0));
+}

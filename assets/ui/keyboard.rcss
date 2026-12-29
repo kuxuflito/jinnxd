@@ -1,0 +1,16 @@
+
+/* The caret is the "|" glyph, whose left side bearing in Noto Sans is 0.239 em, about a space. The negative margin puts it
+   against the text. */
+#entry-caret { margin-left: -0.24em; margin-right: -0.24em; }
+.keyboard .subtitle { font-size: 16dp; margin-top: 4dp; }
+.keyboard .guide { font-size: 16dp; color: #b9bbc4; margin-top: 4dp; }
+.keyboard #entry-value { overflow: auto; }
+.keyboard.multiline #entry-value { height: 72dp; white-space: nowrap; }
+.keyboard-heading { height: 88dp; overflow: hidden; }
+.keyboard-heading h1 { font-size: 28dp; line-height: 1.15; white-space: nowrap; }
+.keyboard-heading .subtitle, .keyboard-heading .guide { white-space: nowrap; }
+.keyboard-editor #entry-value { height: 96dp; white-space: nowrap; overflow: auto; }
+.editor-actions { margin-top: 28dp; }
+.choice-message { margin-top: 22dp; height: 230dp; font-size: 22dp; line-height: 1.4; }
+.choice-actions { display: flex; flex-wrap: wrap; }
+.choice-actions .control { width: 31.3%; margin: 5dp 1%; font-size: 20dp; text-align: center; }

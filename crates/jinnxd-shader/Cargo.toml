@@ -1,0 +1,21 @@
+[package]
+name = "jinnxd-shader"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+autotests = false
+
+[dependencies]
+half = { version = "2.7.1", default-features = false }
+rspirv = "0.13"
+spirv = { version = "0.4", features = ["serialize", "deserialize"] }
+serde = { version = "1", features = ["derive", "rc"] }
+
+[dev-dependencies]
+jinnxd-vulkan = { path = "../jinnxd-vulkan", features = ["fault-injection"] }
+serde_json = "1.0"
+
+[lints]
+workspace = true

@@ -1,0 +1,59 @@
+RmlUi frontend assets
+
+The RmlUi documents and stylesheets are derived from Ryubing's RmlUi
+frontend assets. The MIT notice is retained in SOURCE-LICENSE.txt.
+The screen documents link style.rcss for shared rules and screen-specific
+stylesheets for the library, pause menu, settings, content, services, saves,
+setup, users, applets, keyboard, amiibo and dialogs.
+
+Frontend fonts:
+font.ttf: Noto Sans Regular; copyright The Noto Project Authors. License: OFL.txt.
+font-bold.ttf: Noto Sans Bold, version 2.015, hinted with ttfautohint 1.8.4.7;
+copyright The Noto Project Authors. License: OFL.txt. SHA-256
+1df075a380fc7cb898acf64c1f7b3b4dd780de3caa860178bf929de35817a913. It is the
+member NotoSans/hinted/ttf/NotoSans-Bold.ttf of release NotoSans-v2.015 of
+https://github.com/notofonts/latin-greek-cyrillic, unchanged.
+emoji.ttf: Noto Emoji; copyright Google LLC. License: emoji-OFL.txt.
+cjk.otf: Noto Sans CJK JP; copyright Adobe, Reserved Font Name Source.
+License: cjk-OFL.txt. All four use the SIL Open Font License, version 1.1.
+
+The boot intro's wordmark faces are converted from WOFF2 to TrueType with
+fontTools and otherwise unchanged:
+cinzel.ttf: Cinzel; copyright The Cinzel Project Authors. License: cinzel-OFL.txt.
+montserrat.ttf: Montserrat, variable weight; copyright The Montserrat Project
+Authors. License: montserrat-OFL.txt. Both use the SIL Open Font License,
+version 1.1.
+
+Distribution: copy this entire directory to assets/ui beside the jinnxd
+executable, or pass --assets PATH. Cargo does not install runtime assets.
+The ui-preview diagnostic shows the Library with keyboard navigation; Esc closes it.
+The ui command connects Library, services, applet and pause-menu controls to
+runtime sessions.
+
+Vector artwork: tools/brand/generate.py writes prep/*.svg from the shapes it
+defines, and controller/*.svg from assets/art/controller.svg, a drawing
+supplied by the user (SHA-256
+94f52576122385cd42045bfad8aa766e9c1db6c981aebcd3dae581d4b9dda153). RmlUi renders
+them with LunaSVG. It also writes icons/mark.svg, the jinnxd mark, from the
+glyph outlines third-party/README.md lists under brand-fonts/. Game artwork is runtime catalog data.
+
+cartridges/*.png are written by tools/brand/generate.py from
+assets/art/cartridges/*.svg. jinnxd compiles them in as the library artwork of
+a game file without its own, by file type.
+
+avatars/*.json are the DiceBear avatar style definitions lorelei, notionists,
+open-peeps, pixel-art, thumbs, rings and waves, unchanged copies of src/<style>.json
+from https://github.com/dicebear/styles at commit
+b50eb1d46445735132e82a6502ccc4199baff628, the revision the DiceBear.Styles
+11.0.0-rc.2 NuGet package embeds; each
+file is byte-identical to that package's copy. Every one is licensed CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/), as its meta block
+states: Lorelei by Lisa Wischofsky, Notionists by Zoish, Open Peeps by Pablo
+Stanley, Pixel Art, Thumbs, Rings and Waves by DiceBear. jinnxd compiles them in
+and renders them with vendor/dicebear-core (MIT).
+
+icons/check.svg, icons/star.svg, icons/actions/*.svg and icons/status/*.svg are
+original jinnxd drawings of common interface symbols, licensed under the project
+licence in LICENSE.txt. RmlUi renders them with LunaSVG; image-color supplies
+the selected and disabled control colours. The driver badges in icons/badges are
+original jinnxd drawings under the same licence. Their SVGs define their colours.

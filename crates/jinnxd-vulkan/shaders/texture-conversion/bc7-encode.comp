@@ -1,0 +1,698 @@
+#version 450
+#extension GL_EXT_control_flow_attributes : require
+// Encodes RGBA8 texels as BC7 blocks, one block per invocation.
+// See README.md for the CPU encoding rules.
+//
+// One dispatch covers the slices of one mip level: invocation (x, y) encodes
+// block column x of block row y, and z selects the slice (layers, then depth
+// slices). Each slice is `width` by `height` texels without row padding.
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std140) uniform Parameters {
+    uint width;
+    uint height;
+    uint blocksX;
+    uint blocksY;
+} parameters;
+
+layout(set = 0, binding = 1, std430) readonly buffer Texels {
+    uint texels[];
+};
+
+layout(set = 0, binding = 2, std430) writeonly buffer EncodedBlocks {
+    uvec4 blocks[];
+};
+
+const int MIN_VARIANCE_FOR_MODE_CHANGE = 160;
+const uint ALPHA = 0xff000000u;
+const int MAX_ERROR = 0x7fffffff;
+
+// The two-subset partitions the encoder tries, in its order, and their
+// subset masks (bit i is the subset of texel i). The anchor of their second
+// subset is texel 15.
+const uint FREQUENT_PARTITIONS[8] = uint[](0u, 13u, 2u, 1u, 15u, 14u, 10u, 23u);
+const uint PARTITION_MASKS[8] = uint[](
+    0xccccu, 0xff00u, 0xeeeeu, 0x8888u, 0xf000u, 0xfff0u, 0xfe80u, 0x8cceu);
+const uint SECOND_ANCHOR = 15u;
+
+// Palette weights for 2, 3 and 4 index bits, at offsets 0, 4 and 12.
+const int WEIGHTS[28] = int[](
+    0, 21, 43, 64,
+    0, 9, 18, 27, 37, 46, 55, 64,
+    0, 4, 9, 13, 17, 21, 26, 30, 34, 38, 43, 47, 51, 55, 60, 64);
+const uint WEIGHT_OFFSETS[3] = uint[](0u, 4u, 12u);
+
+struct ModeInfo {
+    uint subsets;
+    uint partitionBits;
+    uint pBits;
+    uint rotationBits;
+    uint indexModeBits;
+    uint colorIndexBits;
+    uint alphaIndexBits;
+    uint colorDepth;
+    uint alphaDepth;
+};
+
+// The modes the fast encoder selects: 1, 3, 4, 5, 6 and 7.
+ModeInfo modeInfo(uint mode) {
+    switch (mode) {
+    case 1u: return ModeInfo(2u, 6u, 2u, 0u, 0u, 3u, 0u, 6u, 0u);
+    case 3u: return ModeInfo(2u, 6u, 4u, 0u, 0u, 2u, 0u, 7u, 0u);
+    case 4u: return ModeInfo(1u, 0u, 0u, 2u, 1u, 2u, 3u, 5u, 6u);
+    case 5u: return ModeInfo(1u, 0u, 0u, 2u, 0u, 2u, 2u, 7u, 8u);
+    case 6u: return ModeInfo(1u, 0u, 2u, 0u, 0u, 4u, 0u, 7u, 7u);
+    default: return ModeInfo(2u, 6u, 4u, 0u, 0u, 2u, 0u, 5u, 5u);
+    }
+}
+
+// The visible texels of the block, row-major with a row stride of
+// `tileWidth`.
+uint tile[16];
+uint tileWidth;
+uint tileHeight;
+
+bool tileIsFull() {
+    return tileWidth == 4u && tileHeight == 4u;
+}
+
+uint tileCount() {
+    return tileWidth * tileHeight;
+}
+
+uint subsetOf(uint mask, uint texel) {
+    return (mask >> texel) & 1u;
+}
+
+ivec4 channels(uint color) {
+    return ivec4((uvec4(color) >> uvec4(0u, 8u, 16u, 24u)) & 0xffu);
+}
+
+uint packColor(ivec4 color) {
+    uvec4 bytes = uvec4(color) & 0xffu;
+    return bytes.x | (bytes.y << 8) | (bytes.z << 16) | (bytes.w << 24);
+}
+
+int dotProduct(ivec4 a, ivec4 b) {
+    return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+}
+
+int wrappingAbs(int value) {
+    return value < 0 ? -value : value;
+}
+
+// Signed division rounding toward zero.
+int truncatedDivide(int dividend, int divisor) {
+    int quotient = int(uint(wrappingAbs(dividend)) / uint(wrappingAbs(divisor)));
+    return (dividend < 0) != (divisor < 0) ? -quotient : quotient;
+}
+
+// Nearest code for `component` among the codes next to its truncation. With
+// eight bits and a p-bit, the fill shift is -1, which a 32-bit shift masks
+// to 31.
+uint quantizeComponent(uint component, uint bits, int pBit) {
+    int value = int(component);
+    int depth = int(bits);
+    int shift = 8 - depth;
+    int fill = value >> depth;
+    if (pBit >= 0) {
+        fill >>= 1;
+        fill |= pBit << ((shift - 1) & 31);
+    }
+    int q1 = value >> shift;
+    int q2 = q1 > 0 ? q1 - 1 : 0;
+    int q3 = q1 + 1 < (1 << depth) - 1 ? q1 + 1 : (1 << depth) - 1;
+    int delta1 = wrappingAbs(((q1 << shift) | fill) - value);
+    int delta2 = value - ((q2 << shift) | fill);
+    int delta3 = ((q3 << shift) | fill) - value;
+    int code = delta1 < delta2 && delta1 < delta3 ? q1 : delta2 < delta3 ? q2 : q3;
+    return uint(code);
+}
+
+uint unquantizeComponent(uint code, uint bits, int pBit) {
+    int shift = 8 - int(bits);
+    int value = int(code) << shift;
+    if (pBit >= 0) {
+        value |= value >> (int(bits) + 1);
+        value |= pBit << ((shift - 1) & 31);
+    } else {
+        value |= value >> int(bits);
+    }
+    return uint(value) & 0xffu;
+}
+
+// Quantizes and expands `color` back to eight bits per component. Without
+// alpha bits, alpha passes through.
+uint quantize(uint color, uint colorBits, uint alphaBits, int pBit) {
+    uint result = 0u;
+    for (uint c = 0u; c < 4u; c++) {
+        uint component = (color >> (8u * c)) & 0xffu;
+        if (c < 3u || alphaBits != 0u) {
+            uint bits = c < 3u ? colorBits : alphaBits;
+            component = unquantizeComponent(quantizeComponent(component, bits, pBit), bits, pBit);
+        }
+        result |= component << (8u * c);
+    }
+    return result;
+}
+
+// Set when at least two components round up past the quantization step.
+// Zero alpha keeps p-bit 0, and full alpha takes p-bit 1, the only p-bit that
+// decodes it to 255, so opaque texels stay opaque.
+int pBitOf(uint color, uint colorDepth, uint alphaDepth) {
+    uint mask = 0x808080u >> colorDepth;
+    if (alphaDepth != 0u) {
+        if ((color >> 24) == 0u) {
+            return 0;
+        }
+        if ((color >> 24) == 255u) {
+            return 1;
+        }
+        mask |= 0x80000000u >> alphaDepth;
+    }
+    uint rounded = (color & 0x7f7f7f7fu) + (mask >> 1);
+    return bitCount(rounded & mask) >= 2 ? 1 : 0;
+}
+
+// Squared distance clamped to 16 bits.
+int saturatedError(uint color, ivec4 entry) {
+    ivec4 delta = channels(color) - entry;
+    return clamp(dotProduct(delta, delta), 0, 0xffff);
+}
+
+ivec4 paletteEntry(ivec4 c0, ivec4 c1, int weight) {
+    return (c0 * (64 - weight) + c1 * weight + 32) >> 6;
+}
+
+// The palette index with the smallest error for `color`, the first on ties,
+// and that error.
+ivec2 bestEntry(uint color, uint c0, uint c1, uint indexBits) {
+    ivec4 low = channels(c0);
+    ivec4 high = channels(c1);
+    uint offset = WEIGHT_OFFSETS[indexBits - 2u];
+    uint entries = 1u << indexBits;
+    ivec2 best = ivec2(MAX_ERROR, 0);
+    for (uint i = 0u; i < entries; i++) {
+        int error = saturatedError(color, paletteEntry(low, high, WEIGHTS[offset + i]));
+        if (error < best.x) {
+            best = ivec2(error, int(i));
+        }
+    }
+    return best;
+}
+
+// Per-component minimum and maximum of each subset. Tile texel i takes its
+// subset from partition entry i, which in edge blocks is not the texel's
+// block position.
+void subsetRanges(uint mask, uint subsets, out uint minimum[2], out uint maximum[2]) {
+    ivec4 low[2] = ivec4[](ivec4(0xff), ivec4(0xff));
+    ivec4 high[2] = ivec4[](ivec4(0), ivec4(0));
+    for (uint i = 0u; i < tileCount(); i++) {
+        uint subset = subsets == 1u ? 0u : subsetOf(mask, i);
+        ivec4 texel = channels(tile[i]);
+        low[subset] = min(low[subset], texel);
+        high[subset] = max(high[subset], texel);
+    }
+    minimum = uint[](packColor(low[0]), packColor(low[1]));
+    maximum = uint[](packColor(high[0]), packColor(high[1]));
+}
+
+// Full blocks use 16-bit projections with saturating pair sums.
+// Each half-block selects its minimum and maximum, keeping the first texel
+// on ties. The first half wins unless the second is strictly better.
+uvec2 packedExtremes(uint mask, uint subset, ivec4 direction) {
+    ivec4 weights;
+    for (uint c = 0u; c < 4u; c++) {
+        int word = clamp(direction[c], 0, 0xffff);
+        int halfWord = word >= 0x8000 ? word - 0x10000 : word;
+        int byteValue = clamp(halfWord, 0, 255);
+        weights[c] = byteValue >= 128 ? byteValue - 256 : byteValue;
+    }
+    // Lane i of the low and the inverted high search.
+    uint lowLanes[16];
+    uint highLanes[16];
+    for (uint i = 0u; i < 16u; i++) {
+        if (subsetOf(mask, i) != subset) {
+            lowLanes[i] = 0xffffu;
+            highLanes[i] = 0xffffu;
+            continue;
+        }
+        ivec4 texel = channels(tile[i]);
+        int first = clamp(texel.x * weights.x + texel.y * weights.y, -32768, 32767);
+        int second = clamp(texel.z * weights.z + texel.w * weights.w, -32768, 32767);
+        uint projection = uint(first + second) & 0xffffu;
+        lowLanes[i] = projection;
+        highLanes[i] = ~projection & 0xffffu;
+    }
+    uvec2 result;
+    for (uint search = 0u; search < 2u; search++) {
+        uint firstValue = 0xffffffffu;
+        uint firstIndex = 0u;
+        uint secondValue = 0xffffffffu;
+        uint secondIndex = 0u;
+        for (uint i = 0u; i < 8u; i++) {
+            uint lane = search == 0u ? lowLanes[i] : highLanes[i];
+            if (lane < firstValue) {
+                firstValue = lane;
+                firstIndex = i;
+            }
+            lane = search == 0u ? lowLanes[i + 8u] : highLanes[i + 8u];
+            if (lane < secondValue) {
+                secondValue = lane;
+                secondIndex = i + 8u;
+            }
+        }
+        result[search] = secondValue < firstValue ? tile[secondIndex] : tile[firstIndex];
+    }
+    return result;
+}
+
+// The edge-block search: first strict minimum and maximum of the 32-bit
+// projections; an empty subset yields zero.
+uvec2 scalarExtremes(uint mask, uint subset, ivec4 direction) {
+    int lowest = MAX_ERROR;
+    int highest = -MAX_ERROR - 1;
+    uvec2 result = uvec2(0u);
+    for (uint y = 0u; y < tileHeight; y++) {
+        for (uint x = 0u; x < tileWidth; x++) {
+            if (subsetOf(mask, y * 4u + x) != subset) {
+                continue;
+            }
+            uint texel = tile[y * tileWidth + x];
+            int distance = dotProduct(channels(texel), direction);
+            if (lowest > distance) {
+                lowest = distance;
+                result.x = texel;
+            }
+            if (highest < distance) {
+                highest = distance;
+                result.y = texel;
+            }
+        }
+    }
+    return result;
+}
+
+// Sets the endpoints of every subset to its texels with the smallest and
+// largest projection onto the subset's colour range, in the `writeMask`
+// components. `endpoints` holds endpoint e of subset s at 2 * e + s.
+void selectEndpoints(uint mask, uint subsets, uint minimum[2], uint maximum[2],
+    inout uint endpoints[4], uint writeMask) {
+    for (uint subset = 0u; subset < subsets; subset++) {
+        ivec4 direction = channels(maximum[subset]) - channels(minimum[subset]);
+        int sum = direction.x + direction.y + direction.z + direction.w;
+        uvec2 extremes;
+        if (tileIsFull()) {
+            if (sum != 0) {
+                for (uint c = 0u; c < 4u; c++) {
+                    direction[c] = truncatedDivide(direction[c] << 6, sum);
+                }
+            }
+            extremes = packedExtremes(mask, subset, direction);
+        } else {
+            for (uint c = 0u; c < 4u; c++) {
+                direction[c] = sum == 0 ? 0 : truncatedDivide(direction[c] << 6, sum);
+            }
+            extremes = scalarExtremes(mask, subset, direction);
+        }
+        endpoints[subset] = (endpoints[subset] & ~writeMask) | (extremes.x & writeMask);
+        endpoints[2u + subset] = (endpoints[2u + subset] & ~writeMask) | (extremes.y & writeMask);
+    }
+}
+
+// Error estimate used to pick a two-subset partition: endpoints in 6-bit
+// colour with a p-bit, an eight-entry palette, and an early exit once a
+// subset's running total reaches `maxError`.
+int partitionError(uint mask, int maxError) {
+    uint minimum[2];
+    uint maximum[2];
+    subsetRanges(mask, 2u, minimum, maximum);
+    uint endpoints[4] = uint[](0u, 0u, 0u, 0u);
+    selectEndpoints(mask, 2u, minimum, maximum, endpoints, 0xffffffffu);
+    int error = 0;
+    for (uint subset = 0u; subset < 2u; subset++) {
+        uint first = endpoints[subset];
+        uint second = endpoints[2u + subset];
+        uint c0 = quantize(first, 6u, 0u, pBitOf(first, 6u, 0u));
+        uint c1 = quantize(second, 6u, 0u, pBitOf(second, 6u, 0u));
+        for (uint i = 0u; i < tileCount(); i++) {
+            if (subsetOf(mask, i) == subset) {
+                error += bestEntry(tile[i], c0, c1, 3u).x;
+            }
+        }
+        if (error >= maxError) {
+            return MAX_ERROR;
+        }
+    }
+    return error;
+}
+
+// P-bits of the two endpoints of `subset`; -1 when the mode has none.
+ivec2 endpointPBits(ModeInfo info, int pBits[4], uint subset) {
+    if (info.pBits == info.subsets) {
+        return ivec2(pBits[subset]);
+    }
+    if (info.pBits != 0u) {
+        return ivec2(pBits[subset * 2u], pBits[subset * 2u + 1u]);
+    }
+    return ivec2(-1);
+}
+
+// Palette indices of every visible texel, at its block position, and their
+// summed error. `alphaMask` components are forced to 255 in texels and palette.
+int selectIndices(uint mask, ModeInfo info, uint endpoints[4], int pBits[4], uint indexBits,
+    uint alphaMask, out uint indices[16]) {
+    for (uint i = 0u; i < 16u; i++) {
+        indices[i] = 0u;
+    }
+    int error = 0;
+    uint paletteMask = alphaMask | (info.alphaDepth == 0u ? ALPHA : 0u);
+    for (uint subset = 0u; subset < info.subsets; subset++) {
+        ivec2 p = endpointPBits(info, pBits, subset);
+        uint c0 = quantize(endpoints[subset], info.colorDepth, info.alphaDepth, p.x) | paletteMask;
+        uint c1 = quantize(endpoints[2u + subset], info.colorDepth, info.alphaDepth, p.y)
+            | paletteMask;
+        for (uint y = 0u; y < tileHeight; y++) {
+            for (uint x = 0u; x < tileWidth; x++) {
+                uint position = y * 4u + x;
+                if (subsetOf(mask, position) != subset) {
+                    continue;
+                }
+                uint texel = tile[y * tileWidth + x] | alphaMask;
+                ivec2 best = bestEntry(texel, c0, c1, indexBits);
+                indices[position] = uint(best.y);
+                error += best.x;
+            }
+        }
+    }
+    return error;
+}
+
+uvec4 encoded;
+uint encodedBits;
+
+// Appends `value` at the next bit; values never exceed `bits`.
+void put(uint value, uint bits) {
+    uint word = encodedBits >> 5;
+    uint shift = encodedBits & 31u;
+    encoded[word] |= value << shift;
+    if (shift != 0u && shift + bits > 32u && word < 3u) {
+        encoded[word + 1u] |= value >> (32u - shift);
+    }
+    encodedBits += bits;
+}
+
+// Writes component `component` of both endpoints of every subset with
+// `bits` bits, the second first where `swaps` has the subset's bit.
+void putEndpoints(ModeInfo info, uint endpoints[4], int pBits[4], uint component, uint bits,
+    uint swaps) {
+    for (uint subset = 0u; subset < info.subsets; subset++) {
+        ivec2 p = endpointPBits(info, pBits, subset);
+        uint shift = 8u * component;
+        uint code0 = quantizeComponent((endpoints[subset] >> shift) & 0xffu, bits, p.x);
+        uint code1 = quantizeComponent((endpoints[2u + subset] >> shift) & 0xffu, bits, p.y);
+        bool swap = ((swaps >> subset) & 1u) != 0u;
+        put(swap ? code1 : code0, bits);
+        put(swap ? code0 : code1, bits);
+    }
+}
+
+// Encodes the tile with one mode, partition and index mode at rotation 0, and
+// sets `error` to its summed palette error.
+uvec4 encode(uint mode, uint partitionSlot, uint indexMode, out int error) {
+    ModeInfo info = modeInfo(mode);
+    uint mask = info.subsets == 1u ? 0u : PARTITION_MASKS[partitionSlot];
+    uint partitionIndex = info.subsets == 1u ? 0u : FREQUENT_PARTITIONS[partitionSlot];
+    uint anchors[2] = uint[](0u, info.subsets == 1u ? 0u : SECOND_ANCHOR);
+    bool separateAlpha = info.alphaIndexBits != 0u;
+    uint alphaMask = separateAlpha ? ALPHA : 0u;
+    if (indexMode != 0u) {
+        alphaMask = ~alphaMask;
+    }
+
+    uint minimum[2];
+    uint maximum[2];
+    subsetRanges(mask, info.subsets, minimum, maximum);
+    uint endpoints[4] = uint[](0u, 0u, 0u, 0u);
+    uint passes = separateAlpha ? 2u : 1u;
+    for (uint pass = 0u; pass < passes; pass++) {
+        uint writeMask = pass == 0u ? ~alphaMask : alphaMask;
+        uint inverse = ~writeMask;
+        uint low[2] = uint[](minimum[0] | inverse, minimum[1] | inverse);
+        uint high[2] = uint[](maximum[0] | inverse, maximum[1] | inverse);
+        selectEndpoints(mask, info.subsets, low, high, endpoints, writeMask);
+    }
+
+    int pBits[4] = int[](0, 0, 0, 0);
+    for (uint i = 0u; i < info.pBits; i++) {
+        uint color = info.pBits == info.subsets ? endpoints[i] : endpoints[2u * (i & 1u) + (i >> 1)];
+        pBits[i] = pBitOf(color, info.colorDepth, info.alphaDepth);
+    }
+
+    uint colorIndices[16];
+    uint alphaIndices[16];
+    error = selectIndices(mask, info, endpoints, pBits, info.colorIndexBits, alphaMask,
+        colorIndices);
+    if (separateAlpha) {
+        error += selectIndices(mask, info, endpoints, pBits, info.alphaIndexBits, ~alphaMask,
+            alphaIndices);
+    } else {
+        for (uint i = 0u; i < 16u; i++) {
+            alphaIndices[i] = 0u;
+        }
+    }
+
+    uint colorCount = 1u << info.colorIndexBits;
+    uint alphaCount = 1u << info.alphaIndexBits;
+    uint colorSwaps = 0u;
+    for (uint subset = 0u; subset < 2u; subset++) {
+        if (colorIndices[anchors[subset]] >= colorCount >> 1) {
+            colorSwaps |= 1u << subset;
+        }
+    }
+    bool alphaSwap = alphaIndices[0] >= alphaCount >> 1;
+
+    encoded = uvec4(0u);
+    encodedBits = 0u;
+    put(1u << mode, mode + 1u);
+    put(partitionIndex, info.partitionBits);
+    put(0u, info.rotationBits);
+    put(indexMode, info.indexModeBits);
+    uint colorEndpointSwaps = indexMode == 0u ? colorSwaps : (alphaSwap ? 3u : 0u);
+    for (uint component = 0u; component < 3u; component++) {
+        putEndpoints(info, endpoints, pBits, component, info.colorDepth, colorEndpointSwaps);
+    }
+    if (info.alphaDepth != 0u) {
+        uint alphaEndpointSwaps =
+            separateAlpha && indexMode == 0u ? (alphaSwap ? 3u : 0u) : colorSwaps;
+        putEndpoints(info, endpoints, pBits, 3u, info.alphaDepth, alphaEndpointSwaps);
+    }
+    for (uint i = 0u; i < info.pBits; i++) {
+        put(uint(pBits[i]), 1u);
+    }
+    for (uint i = 0u; i < 16u; i++) {
+        uint subset = subsetOf(mask, i);
+        uint index = colorIndices[i];
+        if (((colorSwaps >> subset) & 1u) != 0u) {
+            index ^= colorCount - 1u;
+        }
+        put(index, info.colorIndexBits - (i == anchors[subset] ? 1u : 0u));
+    }
+    if (separateAlpha) {
+        for (uint i = 0u; i < 16u; i++) {
+            uint index = alphaSwap ? alphaIndices[i] ^ (alphaCount - 1u) : alphaIndices[i];
+            put(index, info.alphaIndexBits - (i == 0u ? 1u : 0u));
+        }
+    }
+    return encoded;
+}
+
+// The modes an opaque narrow block of few colours tries, in order, and the
+// colours up to which it tries them: the CPU encoder's `FEW_COLOR_MODES` and
+// `FEW_COLORS`, which state why.
+const uint FEW_COLOR_MODES[3] = uint[](3u, 5u, 6u);
+const uint FEW_COLORS = 4u;
+
+// Whether the tile has at most `FEW_COLORS` distinct colours; it stops at the
+// first colour past them.
+bool hasFewColors() {
+    uint colors[FEW_COLORS];
+    uint count = 0u;
+    for (uint i = 0u; i < tileCount(); i++) {
+        uint color = tile[i] & ~ALPHA;
+        bool seen = false;
+        for (uint j = 0u; j < count; j++) {
+            seen = seen || colors[j] == color;
+        }
+        if (!seen) {
+            if (count == FEW_COLORS) {
+                return false;
+            }
+            colors[count] = color;
+            count++;
+        }
+    }
+    return true;
+}
+
+// Number of distinct values of `texel & valueMask` over the tile.
+uint distinctValues(uint valueMask) {
+    uint count = 0u;
+    for (uint i = 0u; i < tileCount(); i++) {
+        uint value = tile[i] & valueMask;
+        bool seen = false;
+        for (uint j = 0u; j < i; j++) {
+            seen = seen || (tile[j] & valueMask) == value;
+        }
+        count += seen ? 0u : 1u;
+    }
+    return count;
+}
+
+// The slot of the frequent partition of the smallest partition error.
+uint frequentPartitionSlot() {
+    uint partitionSlot = 0u;
+    int lowest = MAX_ERROR;
+    for (uint slot = 0u; slot < 8u; slot++) {
+        int error = partitionError(PARTITION_MASKS[slot], lowest);
+        if (error < lowest) {
+            lowest = error;
+            partitionSlot = slot;
+        }
+    }
+    return partitionSlot;
+}
+
+// The two 7-bit colour endpoint codes of each 8-bit colour value, the first in
+// bits 0-6 and the second in bits 7-13: the CPU encoder's `solid::ENDPOINTS`,
+// which states the rule that generates them.
+const uint SOLID_ENDPOINTS[256] = uint[](
+    0u, 128u, 129u, 257u, 258u, 386u, 387u, 515u, 516u, 644u, 645u, 773u,
+    774u, 902u, 903u, 1031u, 1032u, 1160u, 1161u, 1289u, 1290u, 1418u, 1419u, 1547u,
+    1548u, 1676u, 1677u, 1805u, 1806u, 1934u, 1935u, 2063u, 2064u, 2192u, 2193u, 2321u,
+    2322u, 2450u, 2451u, 2579u, 2580u, 2708u, 2709u, 2837u, 2838u, 2966u, 2967u, 3095u,
+    3096u, 3224u, 3225u, 3353u, 3354u, 3482u, 3483u, 3611u, 3612u, 3740u, 3741u, 3869u,
+    3870u, 3998u, 3999u, 4127u, 4128u, 4256u, 4257u, 4385u, 4386u, 4514u, 4515u, 4643u,
+    4644u, 4772u, 4773u, 4901u, 4902u, 5030u, 5031u, 5159u, 5160u, 5288u, 5289u, 5417u,
+    5418u, 5546u, 5547u, 5675u, 5676u, 5804u, 5805u, 5933u, 5934u, 6062u, 6063u, 6191u,
+    6192u, 6320u, 6321u, 6449u, 6450u, 6578u, 6579u, 6707u, 6708u, 6836u, 6837u, 6965u,
+    6966u, 7094u, 7095u, 7223u, 7224u, 7352u, 7353u, 7481u, 7482u, 7610u, 7611u, 7739u,
+    7740u, 7868u, 7869u, 7997u, 7998u, 8126u, 8127u, 8255u, 8128u, 8256u, 8384u, 8385u,
+    8513u, 8514u, 8642u, 8643u, 8771u, 8772u, 8900u, 8901u, 9029u, 9030u, 9158u, 9159u,
+    9287u, 9288u, 9416u, 9417u, 9545u, 9546u, 9674u, 9675u, 9803u, 9804u, 9932u, 9933u,
+    10061u, 10062u, 10190u, 10191u, 10319u, 10320u, 10448u, 10449u, 10577u, 10578u, 10706u, 10707u,
+    10835u, 10836u, 10964u, 10965u, 11093u, 11094u, 11222u, 11223u, 11351u, 11352u, 11480u, 11481u,
+    11609u, 11610u, 11738u, 11739u, 11867u, 11868u, 11996u, 11997u, 12125u, 12126u, 12254u, 12255u,
+    12383u, 12384u, 12512u, 12513u, 12641u, 12642u, 12770u, 12771u, 12899u, 12900u, 13028u, 13029u,
+    13157u, 13158u, 13286u, 13287u, 13415u, 13416u, 13544u, 13545u, 13673u, 13674u, 13802u, 13803u,
+    13931u, 13932u, 14060u, 14061u, 14189u, 14190u, 14318u, 14319u, 14447u, 14448u, 14576u, 14577u,
+    14705u, 14706u, 14834u, 14835u, 14963u, 14964u, 15092u, 15093u, 15221u, 15222u, 15350u, 15351u,
+    15479u, 15480u, 15608u, 15609u, 15737u, 15738u, 15866u, 15867u, 15995u, 15996u, 16124u, 16125u,
+    16253u, 16254u, 16382u, 16383u);
+
+// The fields of a mode 5 block of one colour, as the CPU encoder's `solid`
+// module names them: the mode field and its bits, the rotation bits, the bits
+// of a colour endpoint code, of an alpha-channel endpoint and of a colour
+// index, and the colour index of every texel.
+const uint SOLID_MODE_FIELD = 1u << 5;
+const uint SOLID_MODE_BITS = 6u;
+const uint SOLID_ROTATION_BITS = 2u;
+const uint SOLID_COLOR_BITS = 7u;
+const uint SOLID_COLOR_MASK = (1u << SOLID_COLOR_BITS) - 1u;
+const uint SOLID_ALPHA_BITS = 8u;
+const uint SOLID_COLOR_INDEX = 1u;
+const uint SOLID_INDEX_BITS = 2u;
+
+// A block whose texels all hold `color`: mode 5 with every colour index at 1,
+// the colour endpoints from `SOLID_ENDPOINTS` and both alpha-channel endpoints
+// at the alpha value, as the CPU encoder's `solid::encode` writes it.
+uvec4 encodeSolid(uint color) {
+    encoded = uvec4(0u);
+    encodedBits = 0u;
+    put(SOLID_MODE_FIELD, SOLID_MODE_BITS);
+    put(0u, SOLID_ROTATION_BITS);
+    for (uint channel = 0u; channel < 3u; channel++) {
+        uint codes = SOLID_ENDPOINTS[(color >> (8u * channel)) & 0xffu];
+        put(codes & SOLID_COLOR_MASK, SOLID_COLOR_BITS);
+        put(codes >> SOLID_COLOR_BITS, SOLID_COLOR_BITS);
+    }
+    uint alpha = color >> 24;
+    put(alpha, SOLID_ALPHA_BITS);
+    put(alpha, SOLID_ALPHA_BITS);
+    // The anchor texel stores its index without the top bit.
+    put(SOLID_COLOR_INDEX, SOLID_INDEX_BITS - 1u);
+    for (uint i = 1u; i < 16u; i++) {
+        put(SOLID_COLOR_INDEX, SOLID_INDEX_BITS);
+    }
+    return encoded;
+}
+
+// Encodes a block of one colour through `encodeSolid`. Otherwise selects a mode
+// from the channel ranges and searches eight partitions for modes 1 and 7. An
+// opaque narrow block of few colours tries `FEW_COLOR_MODES`
+// instead and takes the first of the smallest error; a block without error
+// ends the search.
+uvec4 encodeBlock() {
+    uint minimum[2];
+    uint maximum[2];
+    subsetRanges(0u, 1u, minimum, maximum);
+    uint minAlpha = minimum[0] >> 24;
+    uint maxAlpha = maximum[0] >> 24;
+    if (minimum[0] == maximum[0]) {
+        return encodeSolid(minimum[0]);
+    }
+    ivec4 delta = channels(maximum[0]) - channels(minimum[0]);
+    bool wide = dotProduct(delta, delta) > MIN_VARIANCE_FOR_MODE_CHANGE;
+    bool opaque = minAlpha == 255u && maxAlpha == 255u;
+    uint indexMode = 0u;
+    uint first;
+    if (opaque) {
+        first = wide ? 1u : 6u;
+    } else if (minAlpha == maxAlpha) {
+        first = wide ? 7u : 6u;
+    } else if (wide) {
+        indexMode = distinctValues(~ALPHA) > distinctValues(ALPHA) ? 1u : 0u;
+        first = 4u;
+    } else {
+        first = 5u;
+    }
+    bool fewColors = opaque && !wide && hasFewColors();
+    uint modes = fewColors ? 3u : 1u;
+
+    uvec4 best = uvec4(0u);
+    int bestError = MAX_ERROR;
+    [[dont_unroll]] for (uint i = 0u; i < modes && bestError != 0; i++) {
+        uint mode = fewColors ? FEW_COLOR_MODES[i] : first;
+        uint partitionSlot = mode == 1u || mode == 7u ? frequentPartitionSlot() : 0u;
+        int error;
+        uvec4 candidate = encode(mode, partitionSlot, indexMode, error);
+        if (error < bestError) {
+            best = candidate;
+            bestError = error;
+        }
+    }
+    return best;
+}
+
+void main() {
+    uvec3 id = gl_GlobalInvocationID;
+    if (id.x >= parameters.blocksX || id.y >= parameters.blocksY) {
+        return;
+    }
+    uint x = id.x * 4u;
+    uint y = id.y * 4u;
+    tileWidth = min(parameters.width - x, 4u);
+    tileHeight = min(parameters.height - y, 4u);
+    uint slice = id.z * parameters.width * parameters.height;
+    for (uint row = 0u; row < tileHeight; row++) {
+        for (uint column = 0u; column < tileWidth; column++) {
+            tile[row * tileWidth + column] = texels[slice + (y + row) * parameters.width + x + column];
+        }
+    }
+    for (uint i = tileCount(); i < 16u; i++) {
+        tile[i] = 0u;
+    }
+    uint block = (id.z * parameters.blocksY + id.y) * parameters.blocksX + id.x;
+    blocks[block] = encodeBlock();
+}

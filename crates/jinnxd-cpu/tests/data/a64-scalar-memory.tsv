@@ -1,0 +1,701 @@
+00000000	Und
+1800001f	Ldr_Literal	2	-	31	False	literal,4096,False
+187fffff	Ldr_Literal	2	-	31	False	literal,1052668,False
+1880001f	Ldr_Literal	2	-	31	False	literal,-1044480,False
+18ffffff	Ldr_Literal	2	-	31	False	literal,4092,False
+1c000000	Ldr_Literal
+28007be1	Stp	2	31	1	False	pair,0,False,False,30
+281ffbe1	Stp	2	31	1	False	pair,252,False,False,30
+28207be1	Stp	2	31	1	False	pair,-256,False,False,30
+283ffbe1	Stp	2	31	1	False	pair,-4,False,False,30
+28407be1	Ldp	2	31	1	False	pair,0,False,False,30
+285ffbe1	Ldp	2	31	1	False	pair,252,False,False,30
+28607be1	Ldp	2	31	1	False	pair,-256,False,False,30
+287ffbe1	Ldp	2	31	1	False	pair,-4,False,False,30
+28807be1	Stp	2	31	1	False	pair,0,True,True,30
+289ffbe1	Stp	2	31	1	False	pair,252,True,True,30
+28a07be1	Stp	2	31	1	False	pair,-256,True,True,30
+28bffbe1	Stp	2	31	1	False	pair,-4,True,True,30
+28c07be1	Ldp	2	31	1	False	pair,0,True,True,30
+28dffbe1	Ldp	2	31	1	False	pair,252,True,True,30
+28e07be1	Ldp	2	31	1	False	pair,-256,True,True,30
+28fffbe1	Ldp	2	31	1	False	pair,-4,True,True,30
+29007be1	Stp	2	31	1	False	pair,0,False,False,30
+291ffbe1	Stp	2	31	1	False	pair,252,False,False,30
+29207be1	Stp	2	31	1	False	pair,-256,False,False,30
+293ffbe1	Stp	2	31	1	False	pair,-4,False,False,30
+29407be1	Ldp	2	31	1	False	pair,0,False,False,30
+295ffbe1	Ldp	2	31	1	False	pair,252,False,False,30
+29607be1	Ldp	2	31	1	False	pair,-256,False,False,30
+297ffbe1	Ldp	2	31	1	False	pair,-4,False,False,30
+29807be1	Stp	2	31	1	False	pair,0,True,False,30
+299ffbe1	Stp	2	31	1	False	pair,252,True,False,30
+29a07be1	Stp	2	31	1	False	pair,-256,True,False,30
+29bffbe1	Stp	2	31	1	False	pair,-4,True,False,30
+29c07be1	Ldp	2	31	1	False	pair,0,True,False,30
+29dffbe1	Ldp	2	31	1	False	pair,252,True,False,30
+29e07be1	Ldp	2	31	1	False	pair,-256,True,False,30
+29fffbe1	Ldp	2	31	1	False	pair,-4,True,False,30
+380003e1	Str	0	31	1	False	immediate,0,False,False
+380007e1	Str	0	31	1	False	immediate,0,True,True
+38000be1	Str	0	31	1	False	immediate,0,False,False
+38000fe1	Str	0	31	1	False	immediate,0,True,False
+380ff3e1	Str	0	31	1	False	immediate,255,False,False
+380ff7e1	Str	0	31	1	False	immediate,255,True,True
+380ffbe1	Str	0	31	1	False	immediate,255,False,False
+380fffe1	Str	0	31	1	False	immediate,255,True,False
+381003e1	Str	0	31	1	False	immediate,-256,False,False
+381007e1	Str	0	31	1	False	immediate,-256,True,True
+38100be1	Str	0	31	1	False	immediate,-256,False,False
+38100fe1	Str	0	31	1	False	immediate,-256,True,False
+381ff3e1	Str	0	31	1	False	immediate,-1,False,False
+381ff7e1	Str	0	31	1	False	immediate,-1,True,True
+381ffbe1	Str	0	31	1	False	immediate,-1,False,False
+381fffe1	Str	0	31	1	False	immediate,-1,True,False
+383e0be1	Str	0	31	1	False	register,30,0,False
+383e1be1	Str	0	31	1	False	register,30,0,True
+383e2be1	Str	0	31	1	False	register,30,1,False
+383e3be1	Str	0	31	1	False	register,30,1,True
+383e4be1	Str	0	31	1	False	register,30,2,False
+383e5be1	Str	0	31	1	False	register,30,2,True
+383e6be1	Str	0	31	1	False	register,30,3,False
+383e7be1	Str	0	31	1	False	register,30,3,True
+383e8be1	Str	0	31	1	False	register,30,4,False
+383e9be1	Str	0	31	1	False	register,30,4,True
+383eabe1	Str	0	31	1	False	register,30,5,False
+383ebbe1	Str	0	31	1	False	register,30,5,True
+383ecbe1	Str	0	31	1	False	register,30,6,False
+383edbe1	Str	0	31	1	False	register,30,6,True
+383eebe1	Str	0	31	1	False	register,30,7,False
+383efbe1	Str	0	31	1	False	register,30,7,True
+384003e1	Ldr	0	31	1	False	immediate,0,False,False
+384007e1	Ldr	0	31	1	False	immediate,0,True,True
+38400be1	Ldr	0	31	1	False	immediate,0,False,False
+38400fe1	Ldr	0	31	1	False	immediate,0,True,False
+384ff3e1	Ldr	0	31	1	False	immediate,255,False,False
+384ff7e1	Ldr	0	31	1	False	immediate,255,True,True
+384ffbe1	Ldr	0	31	1	False	immediate,255,False,False
+384fffe1	Ldr	0	31	1	False	immediate,255,True,False
+385003e1	Ldr	0	31	1	False	immediate,-256,False,False
+385007e1	Ldr	0	31	1	False	immediate,-256,True,True
+38500be1	Ldr	0	31	1	False	immediate,-256,False,False
+38500fe1	Ldr	0	31	1	False	immediate,-256,True,False
+385ff3e1	Ldr	0	31	1	False	immediate,-1,False,False
+385ff7e1	Ldr	0	31	1	False	immediate,-1,True,True
+385ffbe1	Ldr	0	31	1	False	immediate,-1,False,False
+385fffe1	Ldr	0	31	1	False	immediate,-1,True,False
+387e0be1	Ldr	0	31	1	False	register,30,0,False
+387e1be1	Ldr	0	31	1	False	register,30,0,True
+387e2be1	Ldr	0	31	1	False	register,30,1,False
+387e3be1	Ldr	0	31	1	False	register,30,1,True
+387e4be1	Ldr	0	31	1	False	register,30,2,False
+387e5be1	Ldr	0	31	1	False	register,30,2,True
+387e6be1	Ldr	0	31	1	False	register,30,3,False
+387e7be1	Ldr	0	31	1	False	register,30,3,True
+387e8be1	Ldr	0	31	1	False	register,30,4,False
+387e9be1	Ldr	0	31	1	False	register,30,4,True
+387eabe1	Ldr	0	31	1	False	register,30,5,False
+387ebbe1	Ldr	0	31	1	False	register,30,5,True
+387ecbe1	Ldr	0	31	1	False	register,30,6,False
+387edbe1	Ldr	0	31	1	False	register,30,6,True
+387eebe1	Ldr	0	31	1	False	register,30,7,False
+387efbe1	Ldr	0	31	1	False	register,30,7,True
+388003e1	Ldrs	0	31	1	True	immediate,0,False,False
+388007e1	Ldrs	0	31	1	True	immediate,0,True,True
+38800be1	Ldrs	0	31	1	True	immediate,0,False,False
+38800fe1	Ldrs	0	31	1	True	immediate,0,True,False
+388ff3e1	Ldrs	0	31	1	True	immediate,255,False,False
+388ff7e1	Ldrs	0	31	1	True	immediate,255,True,True
+388ffbe1	Ldrs	0	31	1	True	immediate,255,False,False
+388fffe1	Ldrs	0	31	1	True	immediate,255,True,False
+389003e1	Ldrs	0	31	1	True	immediate,-256,False,False
+389007e1	Ldrs	0	31	1	True	immediate,-256,True,True
+38900be1	Ldrs	0	31	1	True	immediate,-256,False,False
+38900fe1	Ldrs	0	31	1	True	immediate,-256,True,False
+389ff3e1	Ldrs	0	31	1	True	immediate,-1,False,False
+389ff7e1	Ldrs	0	31	1	True	immediate,-1,True,True
+389ffbe1	Ldrs	0	31	1	True	immediate,-1,False,False
+389fffe1	Ldrs	0	31	1	True	immediate,-1,True,False
+38be0be1	Ldrs	0	31	1	True	register,30,0,False
+38be1be1	Ldrs	0	31	1	True	register,30,0,True
+38be2be1	Ldrs	0	31	1	True	register,30,1,False
+38be3be1	Ldrs	0	31	1	True	register,30,1,True
+38be4be1	Ldrs	0	31	1	True	register,30,2,False
+38be5be1	Ldrs	0	31	1	True	register,30,2,True
+38be6be1	Ldrs	0	31	1	True	register,30,3,False
+38be7be1	Ldrs	0	31	1	True	register,30,3,True
+38be8be1	Ldrs	0	31	1	True	register,30,4,False
+38be9be1	Ldrs	0	31	1	True	register,30,4,True
+38beabe1	Ldrs	0	31	1	True	register,30,5,False
+38bebbe1	Ldrs	0	31	1	True	register,30,5,True
+38becbe1	Ldrs	0	31	1	True	register,30,6,False
+38bedbe1	Ldrs	0	31	1	True	register,30,6,True
+38beebe1	Ldrs	0	31	1	True	register,30,7,False
+38befbe1	Ldrs	0	31	1	True	register,30,7,True
+38c003e1	Ldrs	0	31	1	False	immediate,0,False,False
+38c007e1	Ldrs	0	31	1	False	immediate,0,True,True
+38c00be1	Ldrs	0	31	1	False	immediate,0,False,False
+38c00fe1	Ldrs	0	31	1	False	immediate,0,True,False
+38cff3e1	Ldrs	0	31	1	False	immediate,255,False,False
+38cff7e1	Ldrs	0	31	1	False	immediate,255,True,True
+38cffbe1	Ldrs	0	31	1	False	immediate,255,False,False
+38cfffe1	Ldrs	0	31	1	False	immediate,255,True,False
+38d003e1	Ldrs	0	31	1	False	immediate,-256,False,False
+38d007e1	Ldrs	0	31	1	False	immediate,-256,True,True
+38d00be1	Ldrs	0	31	1	False	immediate,-256,False,False
+38d00fe1	Ldrs	0	31	1	False	immediate,-256,True,False
+38dff3e1	Ldrs	0	31	1	False	immediate,-1,False,False
+38dff7e1	Ldrs	0	31	1	False	immediate,-1,True,True
+38dffbe1	Ldrs	0	31	1	False	immediate,-1,False,False
+38dfffe1	Ldrs	0	31	1	False	immediate,-1,True,False
+38fe0be1	Ldrs	0	31	1	False	register,30,0,False
+38fe1be1	Ldrs	0	31	1	False	register,30,0,True
+38fe2be1	Ldrs	0	31	1	False	register,30,1,False
+38fe3be1	Ldrs	0	31	1	False	register,30,1,True
+38fe4be1	Ldrs	0	31	1	False	register,30,2,False
+38fe5be1	Ldrs	0	31	1	False	register,30,2,True
+38fe6be1	Ldrs	0	31	1	False	register,30,3,False
+38fe7be1	Ldrs	0	31	1	False	register,30,3,True
+38fe8be1	Ldrs	0	31	1	False	register,30,4,False
+38fe9be1	Ldrs	0	31	1	False	register,30,4,True
+38feabe1	Ldrs	0	31	1	False	register,30,5,False
+38febbe1	Ldrs	0	31	1	False	register,30,5,True
+38fecbe1	Ldrs	0	31	1	False	register,30,6,False
+38fedbe1	Ldrs	0	31	1	False	register,30,6,True
+38feebe1	Ldrs	0	31	1	False	register,30,7,False
+38fefbe1	Ldrs	0	31	1	False	register,30,7,True
+390003e1	Str	0	31	1	False	immediate,0,False,False
+393fffe1	Str	0	31	1	False	immediate,4095,False,False
+394003e1	Ldr	0	31	1	False	immediate,0,False,False
+397fffe1	Ldr	0	31	1	False	immediate,4095,False,False
+398003e1	Ldrs	0	31	1	True	immediate,0,False,False
+39bfffe1	Ldrs	0	31	1	True	immediate,4095,False,False
+39c003e1	Ldrs	0	31	1	False	immediate,0,False,False
+39ffffe1	Ldrs	0	31	1	False	immediate,4095,False,False
+3d400000	Ldr	0	0	0	False	immediate,0,False,False
+5800001f	Ldr_Literal	3	-	31	False	literal,4096,False
+587fffff	Ldr_Literal	3	-	31	False	literal,1052668,False
+5880001f	Ldr_Literal	3	-	31	False	literal,-1044480,False
+58ffffff	Ldr_Literal	3	-	31	False	literal,4092,False
+68007be1	Und
+681ffbe1	Und
+68207be1	Und
+683ffbe1	Und
+68407be1	Ldp	2	31	1	True	pair,0,False,False,30
+685ffbe1	Ldp	2	31	1	True	pair,252,False,False,30
+68607be1	Ldp	2	31	1	True	pair,-256,False,False,30
+687ffbe1	Ldp	2	31	1	True	pair,-4,False,False,30
+68807be1	Und
+689ffbe1	Und
+68a07be1	Und
+68bffbe1	Und
+68c07be1	Ldp	2	31	1	True	pair,0,True,True,30
+68dffbe1	Ldp	2	31	1	True	pair,252,True,True,30
+68e07be1	Ldp	2	31	1	True	pair,-256,True,True,30
+68fffbe1	Ldp	2	31	1	True	pair,-4,True,True,30
+69007be1	Und
+691ffbe1	Und
+69207be1	Und
+693ffbe1	Und
+69407be1	Ldp	2	31	1	True	pair,0,False,False,30
+695ffbe1	Ldp	2	31	1	True	pair,252,False,False,30
+69607be1	Ldp	2	31	1	True	pair,-256,False,False,30
+697ffbe1	Ldp	2	31	1	True	pair,-4,False,False,30
+69807be1	Und
+699ffbe1	Und
+69a07be1	Und
+69bffbe1	Und
+69c07be1	Ldp	2	31	1	True	pair,0,True,False,30
+69dffbe1	Ldp	2	31	1	True	pair,252,True,False,30
+69e07be1	Ldp	2	31	1	True	pair,-256,True,False,30
+69fffbe1	Ldp	2	31	1	True	pair,-4,True,False,30
+780003e1	Str	1	31	1	False	immediate,0,False,False
+780007e1	Str	1	31	1	False	immediate,0,True,True
+78000be1	Str	1	31	1	False	immediate,0,False,False
+78000fe1	Str	1	31	1	False	immediate,0,True,False
+780ff3e1	Str	1	31	1	False	immediate,255,False,False
+780ff7e1	Str	1	31	1	False	immediate,255,True,True
+780ffbe1	Str	1	31	1	False	immediate,255,False,False
+780fffe1	Str	1	31	1	False	immediate,255,True,False
+781003e1	Str	1	31	1	False	immediate,-256,False,False
+781007e1	Str	1	31	1	False	immediate,-256,True,True
+78100be1	Str	1	31	1	False	immediate,-256,False,False
+78100fe1	Str	1	31	1	False	immediate,-256,True,False
+781ff3e1	Str	1	31	1	False	immediate,-1,False,False
+781ff7e1	Str	1	31	1	False	immediate,-1,True,True
+781ffbe1	Str	1	31	1	False	immediate,-1,False,False
+781fffe1	Str	1	31	1	False	immediate,-1,True,False
+783e0be1	Str	1	31	1	False	register,30,0,False
+783e1be1	Str	1	31	1	False	register,30,0,True
+783e2be1	Str	1	31	1	False	register,30,1,False
+783e3be1	Str	1	31	1	False	register,30,1,True
+783e4be1	Str	1	31	1	False	register,30,2,False
+783e5be1	Str	1	31	1	False	register,30,2,True
+783e6be1	Str	1	31	1	False	register,30,3,False
+783e7be1	Str	1	31	1	False	register,30,3,True
+783e8be1	Str	1	31	1	False	register,30,4,False
+783e9be1	Str	1	31	1	False	register,30,4,True
+783eabe1	Str	1	31	1	False	register,30,5,False
+783ebbe1	Str	1	31	1	False	register,30,5,True
+783ecbe1	Str	1	31	1	False	register,30,6,False
+783edbe1	Str	1	31	1	False	register,30,6,True
+783eebe1	Str	1	31	1	False	register,30,7,False
+783efbe1	Str	1	31	1	False	register,30,7,True
+784003e1	Ldr	1	31	1	False	immediate,0,False,False
+784007e1	Ldr	1	31	1	False	immediate,0,True,True
+78400be1	Ldr	1	31	1	False	immediate,0,False,False
+78400fe1	Ldr	1	31	1	False	immediate,0,True,False
+784ff3e1	Ldr	1	31	1	False	immediate,255,False,False
+784ff7e1	Ldr	1	31	1	False	immediate,255,True,True
+784ffbe1	Ldr	1	31	1	False	immediate,255,False,False
+784fffe1	Ldr	1	31	1	False	immediate,255,True,False
+785003e1	Ldr	1	31	1	False	immediate,-256,False,False
+785007e1	Ldr	1	31	1	False	immediate,-256,True,True
+78500be1	Ldr	1	31	1	False	immediate,-256,False,False
+78500fe1	Ldr	1	31	1	False	immediate,-256,True,False
+785ff3e1	Ldr	1	31	1	False	immediate,-1,False,False
+785ff7e1	Ldr	1	31	1	False	immediate,-1,True,True
+785ffbe1	Ldr	1	31	1	False	immediate,-1,False,False
+785fffe1	Ldr	1	31	1	False	immediate,-1,True,False
+787e0be1	Ldr	1	31	1	False	register,30,0,False
+787e1be1	Ldr	1	31	1	False	register,30,0,True
+787e2be1	Ldr	1	31	1	False	register,30,1,False
+787e3be1	Ldr	1	31	1	False	register,30,1,True
+787e4be1	Ldr	1	31	1	False	register,30,2,False
+787e5be1	Ldr	1	31	1	False	register,30,2,True
+787e6be1	Ldr	1	31	1	False	register,30,3,False
+787e7be1	Ldr	1	31	1	False	register,30,3,True
+787e8be1	Ldr	1	31	1	False	register,30,4,False
+787e9be1	Ldr	1	31	1	False	register,30,4,True
+787eabe1	Ldr	1	31	1	False	register,30,5,False
+787ebbe1	Ldr	1	31	1	False	register,30,5,True
+787ecbe1	Ldr	1	31	1	False	register,30,6,False
+787edbe1	Ldr	1	31	1	False	register,30,6,True
+787eebe1	Ldr	1	31	1	False	register,30,7,False
+787efbe1	Ldr	1	31	1	False	register,30,7,True
+788003e1	Ldrs	1	31	1	True	immediate,0,False,False
+788007e1	Ldrs	1	31	1	True	immediate,0,True,True
+78800be1	Ldrs	1	31	1	True	immediate,0,False,False
+78800fe1	Ldrs	1	31	1	True	immediate,0,True,False
+788ff3e1	Ldrs	1	31	1	True	immediate,255,False,False
+788ff7e1	Ldrs	1	31	1	True	immediate,255,True,True
+788ffbe1	Ldrs	1	31	1	True	immediate,255,False,False
+788fffe1	Ldrs	1	31	1	True	immediate,255,True,False
+789003e1	Ldrs	1	31	1	True	immediate,-256,False,False
+789007e1	Ldrs	1	31	1	True	immediate,-256,True,True
+78900be1	Ldrs	1	31	1	True	immediate,-256,False,False
+78900fe1	Ldrs	1	31	1	True	immediate,-256,True,False
+789ff3e1	Ldrs	1	31	1	True	immediate,-1,False,False
+789ff7e1	Ldrs	1	31	1	True	immediate,-1,True,True
+789ffbe1	Ldrs	1	31	1	True	immediate,-1,False,False
+789fffe1	Ldrs	1	31	1	True	immediate,-1,True,False
+78be0be1	Ldrs	1	31	1	True	register,30,0,False
+78be1be1	Ldrs	1	31	1	True	register,30,0,True
+78be2be1	Ldrs	1	31	1	True	register,30,1,False
+78be3be1	Ldrs	1	31	1	True	register,30,1,True
+78be4be1	Ldrs	1	31	1	True	register,30,2,False
+78be5be1	Ldrs	1	31	1	True	register,30,2,True
+78be6be1	Ldrs	1	31	1	True	register,30,3,False
+78be7be1	Ldrs	1	31	1	True	register,30,3,True
+78be8be1	Ldrs	1	31	1	True	register,30,4,False
+78be9be1	Ldrs	1	31	1	True	register,30,4,True
+78beabe1	Ldrs	1	31	1	True	register,30,5,False
+78bebbe1	Ldrs	1	31	1	True	register,30,5,True
+78becbe1	Ldrs	1	31	1	True	register,30,6,False
+78bedbe1	Ldrs	1	31	1	True	register,30,6,True
+78beebe1	Ldrs	1	31	1	True	register,30,7,False
+78befbe1	Ldrs	1	31	1	True	register,30,7,True
+78c003e1	Ldrs	1	31	1	False	immediate,0,False,False
+78c007e1	Ldrs	1	31	1	False	immediate,0,True,True
+78c00be1	Ldrs	1	31	1	False	immediate,0,False,False
+78c00fe1	Ldrs	1	31	1	False	immediate,0,True,False
+78cff3e1	Ldrs	1	31	1	False	immediate,255,False,False
+78cff7e1	Ldrs	1	31	1	False	immediate,255,True,True
+78cffbe1	Ldrs	1	31	1	False	immediate,255,False,False
+78cfffe1	Ldrs	1	31	1	False	immediate,255,True,False
+78d003e1	Ldrs	1	31	1	False	immediate,-256,False,False
+78d007e1	Ldrs	1	31	1	False	immediate,-256,True,True
+78d00be1	Ldrs	1	31	1	False	immediate,-256,False,False
+78d00fe1	Ldrs	1	31	1	False	immediate,-256,True,False
+78dff3e1	Ldrs	1	31	1	False	immediate,-1,False,False
+78dff7e1	Ldrs	1	31	1	False	immediate,-1,True,True
+78dffbe1	Ldrs	1	31	1	False	immediate,-1,False,False
+78dfffe1	Ldrs	1	31	1	False	immediate,-1,True,False
+78fe0be1	Ldrs	1	31	1	False	register,30,0,False
+78fe1be1	Ldrs	1	31	1	False	register,30,0,True
+78fe2be1	Ldrs	1	31	1	False	register,30,1,False
+78fe3be1	Ldrs	1	31	1	False	register,30,1,True
+78fe4be1	Ldrs	1	31	1	False	register,30,2,False
+78fe5be1	Ldrs	1	31	1	False	register,30,2,True
+78fe6be1	Ldrs	1	31	1	False	register,30,3,False
+78fe7be1	Ldrs	1	31	1	False	register,30,3,True
+78fe8be1	Ldrs	1	31	1	False	register,30,4,False
+78fe9be1	Ldrs	1	31	1	False	register,30,4,True
+78feabe1	Ldrs	1	31	1	False	register,30,5,False
+78febbe1	Ldrs	1	31	1	False	register,30,5,True
+78fecbe1	Ldrs	1	31	1	False	register,30,6,False
+78fedbe1	Ldrs	1	31	1	False	register,30,6,True
+78feebe1	Ldrs	1	31	1	False	register,30,7,False
+78fefbe1	Ldrs	1	31	1	False	register,30,7,True
+790003e1	Str	1	31	1	False	immediate,0,False,False
+793fffe1	Str	1	31	1	False	immediate,8190,False,False
+794003e1	Ldr	1	31	1	False	immediate,0,False,False
+797fffe1	Ldr	1	31	1	False	immediate,8190,False,False
+798003e1	Ldrs	1	31	1	True	immediate,0,False,False
+79bfffe1	Ldrs	1	31	1	True	immediate,8190,False,False
+79c003e1	Ldrs	1	31	1	False	immediate,0,False,False
+79ffffe1	Ldrs	1	31	1	False	immediate,8190,False,False
+9800001f	Ldr_Literal	2	-	31	True	literal,4096,False
+987fffff	Ldr_Literal	2	-	31	True	literal,1052668,False
+9880001f	Ldr_Literal	2	-	31	True	literal,-1044480,False
+98ffffff	Ldr_Literal	2	-	31	True	literal,4092,False
+a8007be1	Stp	3	31	1	False	pair,0,False,False,30
+a81ffbe1	Stp	3	31	1	False	pair,504,False,False,30
+a8207be1	Stp	3	31	1	False	pair,-512,False,False,30
+a83ffbe1	Stp	3	31	1	False	pair,-8,False,False,30
+a8407be1	Ldp	3	31	1	False	pair,0,False,False,30
+a85ffbe1	Ldp	3	31	1	False	pair,504,False,False,30
+a8607be1	Ldp	3	31	1	False	pair,-512,False,False,30
+a87ffbe1	Ldp	3	31	1	False	pair,-8,False,False,30
+a8807be1	Stp	3	31	1	False	pair,0,True,True,30
+a89ffbe1	Stp	3	31	1	False	pair,504,True,True,30
+a8a07be1	Stp	3	31	1	False	pair,-512,True,True,30
+a8bffbe1	Stp	3	31	1	False	pair,-8,True,True,30
+a8c07be1	Ldp	3	31	1	False	pair,0,True,True,30
+a8dffbe1	Ldp	3	31	1	False	pair,504,True,True,30
+a8e07be1	Ldp	3	31	1	False	pair,-512,True,True,30
+a8fffbe1	Ldp	3	31	1	False	pair,-8,True,True,30
+a9007be1	Stp	3	31	1	False	pair,0,False,False,30
+a91ffbe1	Stp	3	31	1	False	pair,504,False,False,30
+a9207be1	Stp	3	31	1	False	pair,-512,False,False,30
+a93ffbe1	Stp	3	31	1	False	pair,-8,False,False,30
+a9407be1	Ldp	3	31	1	False	pair,0,False,False,30
+a95ffbe1	Ldp	3	31	1	False	pair,504,False,False,30
+a9607be1	Ldp	3	31	1	False	pair,-512,False,False,30
+a97ffbe1	Ldp	3	31	1	False	pair,-8,False,False,30
+a9807be1	Stp	3	31	1	False	pair,0,True,False,30
+a99ffbe1	Stp	3	31	1	False	pair,504,True,False,30
+a9a07be1	Stp	3	31	1	False	pair,-512,True,False,30
+a9bffbe1	Stp	3	31	1	False	pair,-8,True,False,30
+a9c07be1	Ldp	3	31	1	False	pair,0,True,False,30
+a9dffbe1	Ldp	3	31	1	False	pair,504,True,False,30
+a9e07be1	Ldp	3	31	1	False	pair,-512,True,False,30
+a9fffbe1	Ldp	3	31	1	False	pair,-8,True,False,30
+ad400000	Ldp	4	0	0	False	pair,0,False,False,0
+b80003e1	Str	2	31	1	False	immediate,0,False,False
+b80007e1	Str	2	31	1	False	immediate,0,True,True
+b8000be1	Str	2	31	1	False	immediate,0,False,False
+b8000fe1	Str	2	31	1	False	immediate,0,True,False
+b80ff3e1	Str	2	31	1	False	immediate,255,False,False
+b80ff7e1	Str	2	31	1	False	immediate,255,True,True
+b80ffbe1	Str	2	31	1	False	immediate,255,False,False
+b80fffe1	Str	2	31	1	False	immediate,255,True,False
+b81003e1	Str	2	31	1	False	immediate,-256,False,False
+b81007e1	Str	2	31	1	False	immediate,-256,True,True
+b8100be1	Str	2	31	1	False	immediate,-256,False,False
+b8100fe1	Str	2	31	1	False	immediate,-256,True,False
+b81ff3e1	Str	2	31	1	False	immediate,-1,False,False
+b81ff7e1	Str	2	31	1	False	immediate,-1,True,True
+b81ffbe1	Str	2	31	1	False	immediate,-1,False,False
+b81fffe1	Str	2	31	1	False	immediate,-1,True,False
+b83e0be1	Str	2	31	1	False	register,30,0,False
+b83e1be1	Str	2	31	1	False	register,30,0,True
+b83e2be1	Str	2	31	1	False	register,30,1,False
+b83e3be1	Str	2	31	1	False	register,30,1,True
+b83e4be1	Str	2	31	1	False	register,30,2,False
+b83e5be1	Str	2	31	1	False	register,30,2,True
+b83e6be1	Str	2	31	1	False	register,30,3,False
+b83e7be1	Str	2	31	1	False	register,30,3,True
+b83e8be1	Str	2	31	1	False	register,30,4,False
+b83e9be1	Str	2	31	1	False	register,30,4,True
+b83eabe1	Str	2	31	1	False	register,30,5,False
+b83ebbe1	Str	2	31	1	False	register,30,5,True
+b83ecbe1	Str	2	31	1	False	register,30,6,False
+b83edbe1	Str	2	31	1	False	register,30,6,True
+b83eebe1	Str	2	31	1	False	register,30,7,False
+b83efbe1	Str	2	31	1	False	register,30,7,True
+b84003e1	Ldr	2	31	1	False	immediate,0,False,False
+b84007e1	Ldr	2	31	1	False	immediate,0,True,True
+b8400be1	Ldr	2	31	1	False	immediate,0,False,False
+b8400fe1	Ldr	2	31	1	False	immediate,0,True,False
+b84ff3e1	Ldr	2	31	1	False	immediate,255,False,False
+b84ff7e1	Ldr	2	31	1	False	immediate,255,True,True
+b84ffbe1	Ldr	2	31	1	False	immediate,255,False,False
+b84fffe1	Ldr	2	31	1	False	immediate,255,True,False
+b85003e1	Ldr	2	31	1	False	immediate,-256,False,False
+b85007e1	Ldr	2	31	1	False	immediate,-256,True,True
+b8500be1	Ldr	2	31	1	False	immediate,-256,False,False
+b8500fe1	Ldr	2	31	1	False	immediate,-256,True,False
+b85ff3e1	Ldr	2	31	1	False	immediate,-1,False,False
+b85ff7e1	Ldr	2	31	1	False	immediate,-1,True,True
+b85ffbe1	Ldr	2	31	1	False	immediate,-1,False,False
+b85fffe1	Ldr	2	31	1	False	immediate,-1,True,False
+b87e0be1	Ldr	2	31	1	False	register,30,0,False
+b87e1be1	Ldr	2	31	1	False	register,30,0,True
+b87e2be1	Ldr	2	31	1	False	register,30,1,False
+b87e3be1	Ldr	2	31	1	False	register,30,1,True
+b87e4be1	Ldr	2	31	1	False	register,30,2,False
+b87e5be1	Ldr	2	31	1	False	register,30,2,True
+b87e6be1	Ldr	2	31	1	False	register,30,3,False
+b87e7be1	Ldr	2	31	1	False	register,30,3,True
+b87e8be1	Ldr	2	31	1	False	register,30,4,False
+b87e9be1	Ldr	2	31	1	False	register,30,4,True
+b87eabe1	Ldr	2	31	1	False	register,30,5,False
+b87ebbe1	Ldr	2	31	1	False	register,30,5,True
+b87ecbe1	Ldr	2	31	1	False	register,30,6,False
+b87edbe1	Ldr	2	31	1	False	register,30,6,True
+b87eebe1	Ldr	2	31	1	False	register,30,7,False
+b87efbe1	Ldr	2	31	1	False	register,30,7,True
+b88003e1	Ldrs	2	31	1	True	immediate,0,False,False
+b88007e1	Ldrs	2	31	1	True	immediate,0,True,True
+b8800be1	Ldrs	2	31	1	True	immediate,0,False,False
+b8800fe1	Ldrs	2	31	1	True	immediate,0,True,False
+b88ff3e1	Ldrs	2	31	1	True	immediate,255,False,False
+b88ff7e1	Ldrs	2	31	1	True	immediate,255,True,True
+b88ffbe1	Ldrs	2	31	1	True	immediate,255,False,False
+b88fffe1	Ldrs	2	31	1	True	immediate,255,True,False
+b89003e1	Ldrs	2	31	1	True	immediate,-256,False,False
+b89007e1	Ldrs	2	31	1	True	immediate,-256,True,True
+b8900be1	Ldrs	2	31	1	True	immediate,-256,False,False
+b8900fe1	Ldrs	2	31	1	True	immediate,-256,True,False
+b89ff3e1	Ldrs	2	31	1	True	immediate,-1,False,False
+b89ff7e1	Ldrs	2	31	1	True	immediate,-1,True,True
+b89ffbe1	Ldrs	2	31	1	True	immediate,-1,False,False
+b89fffe1	Ldrs	2	31	1	True	immediate,-1,True,False
+b8be0be1	Ldrs	2	31	1	True	register,30,0,False
+b8be1be1	Ldrs	2	31	1	True	register,30,0,True
+b8be2be1	Ldrs	2	31	1	True	register,30,1,False
+b8be3be1	Ldrs	2	31	1	True	register,30,1,True
+b8be4be1	Ldrs	2	31	1	True	register,30,2,False
+b8be5be1	Ldrs	2	31	1	True	register,30,2,True
+b8be6be1	Ldrs	2	31	1	True	register,30,3,False
+b8be7be1	Ldrs	2	31	1	True	register,30,3,True
+b8be8be1	Ldrs	2	31	1	True	register,30,4,False
+b8be9be1	Ldrs	2	31	1	True	register,30,4,True
+b8beabe1	Ldrs	2	31	1	True	register,30,5,False
+b8bebbe1	Ldrs	2	31	1	True	register,30,5,True
+b8becbe1	Ldrs	2	31	1	True	register,30,6,False
+b8bedbe1	Ldrs	2	31	1	True	register,30,6,True
+b8beebe1	Ldrs	2	31	1	True	register,30,7,False
+b8befbe1	Ldrs	2	31	1	True	register,30,7,True
+b8c003e1	Und
+b8c007e1	Und
+b8c00be1	Und
+b8c00fe1	Und
+b8cff3e1	Und
+b8cff7e1	Und
+b8cffbe1	Und
+b8cfffe1	Und
+b8d003e1	Und
+b8d007e1	Und
+b8d00be1	Und
+b8d00fe1	Und
+b8dff3e1	Und
+b8dff7e1	Und
+b8dffbe1	Und
+b8dfffe1	Und
+b8fe0be1	Und
+b8fe1be1	Und
+b8fe2be1	Und
+b8fe3be1	Und
+b8fe4be1	Und
+b8fe5be1	Und
+b8fe6be1	Und
+b8fe7be1	Und
+b8fe8be1	Und
+b8fe9be1	Und
+b8feabe1	Und
+b8febbe1	Und
+b8fecbe1	Und
+b8fedbe1	Und
+b8feebe1	Und
+b8fefbe1	Und
+b90003e1	Str	2	31	1	False	immediate,0,False,False
+b93fffe1	Str	2	31	1	False	immediate,16380,False,False
+b94003e1	Ldr	2	31	1	False	immediate,0,False,False
+b97fffe1	Ldr	2	31	1	False	immediate,16380,False,False
+b98003e1	Ldrs	2	31	1	True	immediate,0,False,False
+b9bfffe1	Ldrs	2	31	1	True	immediate,16380,False,False
+b9c003e1	Und
+b9ffffe1	Und
+c85f7c00	Ldxr	3	0	0	False	other
+c8dffc00	Ldar	3	0	0	False	other
+d800001f	Ldr_Literal	0	-	31	False	literal,4096,True
+d87fffff	Ldr_Literal	0	-	31	False	literal,1052668,True
+d880001f	Ldr_Literal	0	-	31	False	literal,-1044480,True
+d8ffffff	Ldr_Literal	0	-	31	False	literal,4092,True
+e8007be1	Und
+e81ffbe1	Und
+e8207be1	Und
+e83ffbe1	Und
+e8407be1	Und
+e85ffbe1	Und
+e8607be1	Und
+e87ffbe1	Und
+e8807be1	Und
+e89ffbe1	Und
+e8a07be1	Und
+e8bffbe1	Und
+e8c07be1	Und
+e8dffbe1	Und
+e8e07be1	Und
+e8fffbe1	Und
+e9007be1	Und
+e91ffbe1	Und
+e9207be1	Und
+e93ffbe1	Und
+e9407be1	Und
+e95ffbe1	Und
+e9607be1	Und
+e97ffbe1	Und
+e9807be1	Und
+e99ffbe1	Und
+e9a07be1	Und
+e9bffbe1	Und
+e9c07be1	Und
+e9dffbe1	Und
+e9e07be1	Und
+e9fffbe1	Und
+f80003e1	Str	3	31	1	False	immediate,0,False,False
+f80007e1	Str	3	31	1	False	immediate,0,True,True
+f8000be1	Str	3	31	1	False	immediate,0,False,False
+f8000fe1	Str	3	31	1	False	immediate,0,True,False
+f80ff3e1	Str	3	31	1	False	immediate,255,False,False
+f80ff7e1	Str	3	31	1	False	immediate,255,True,True
+f80ffbe1	Str	3	31	1	False	immediate,255,False,False
+f80fffe1	Str	3	31	1	False	immediate,255,True,False
+f81003e1	Str	3	31	1	False	immediate,-256,False,False
+f81007e1	Str	3	31	1	False	immediate,-256,True,True
+f8100be1	Str	3	31	1	False	immediate,-256,False,False
+f8100fe1	Str	3	31	1	False	immediate,-256,True,False
+f81ff3e1	Str	3	31	1	False	immediate,-1,False,False
+f81ff7e1	Str	3	31	1	False	immediate,-1,True,True
+f81ffbe1	Str	3	31	1	False	immediate,-1,False,False
+f81fffe1	Str	3	31	1	False	immediate,-1,True,False
+f8200000	Und
+f83e0be1	Str	3	31	1	False	register,30,0,False
+f83e1be1	Str	3	31	1	False	register,30,0,True
+f83e2be1	Str	3	31	1	False	register,30,1,False
+f83e3be1	Str	3	31	1	False	register,30,1,True
+f83e4be1	Str	3	31	1	False	register,30,2,False
+f83e5be1	Str	3	31	1	False	register,30,2,True
+f83e6be1	Str	3	31	1	False	register,30,3,False
+f83e7be1	Str	3	31	1	False	register,30,3,True
+f83e8be1	Str	3	31	1	False	register,30,4,False
+f83e9be1	Str	3	31	1	False	register,30,4,True
+f83eabe1	Str	3	31	1	False	register,30,5,False
+f83ebbe1	Str	3	31	1	False	register,30,5,True
+f83ecbe1	Str	3	31	1	False	register,30,6,False
+f83edbe1	Str	3	31	1	False	register,30,6,True
+f83eebe1	Str	3	31	1	False	register,30,7,False
+f83efbe1	Str	3	31	1	False	register,30,7,True
+f84003e1	Ldr	3	31	1	False	immediate,0,False,False
+f84007e1	Ldr	3	31	1	False	immediate,0,True,True
+f8400be1	Ldr	3	31	1	False	immediate,0,False,False
+f8400fe1	Ldr	3	31	1	False	immediate,0,True,False
+f84ff3e1	Ldr	3	31	1	False	immediate,255,False,False
+f84ff7e1	Ldr	3	31	1	False	immediate,255,True,True
+f84ffbe1	Ldr	3	31	1	False	immediate,255,False,False
+f84fffe1	Ldr	3	31	1	False	immediate,255,True,False
+f85003e1	Ldr	3	31	1	False	immediate,-256,False,False
+f85007e1	Ldr	3	31	1	False	immediate,-256,True,True
+f8500be1	Ldr	3	31	1	False	immediate,-256,False,False
+f8500fe1	Ldr	3	31	1	False	immediate,-256,True,False
+f85ff3e1	Ldr	3	31	1	False	immediate,-1,False,False
+f85ff7e1	Ldr	3	31	1	False	immediate,-1,True,True
+f85ffbe1	Ldr	3	31	1	False	immediate,-1,False,False
+f85fffe1	Ldr	3	31	1	False	immediate,-1,True,False
+f87e0be1	Ldr	3	31	1	False	register,30,0,False
+f87e1be1	Ldr	3	31	1	False	register,30,0,True
+f87e2be1	Ldr	3	31	1	False	register,30,1,False
+f87e3be1	Ldr	3	31	1	False	register,30,1,True
+f87e4be1	Ldr	3	31	1	False	register,30,2,False
+f87e5be1	Ldr	3	31	1	False	register,30,2,True
+f87e6be1	Ldr	3	31	1	False	register,30,3,False
+f87e7be1	Ldr	3	31	1	False	register,30,3,True
+f87e8be1	Ldr	3	31	1	False	register,30,4,False
+f87e9be1	Ldr	3	31	1	False	register,30,4,True
+f87eabe1	Ldr	3	31	1	False	register,30,5,False
+f87ebbe1	Ldr	3	31	1	False	register,30,5,True
+f87ecbe1	Ldr	3	31	1	False	register,30,6,False
+f87edbe1	Ldr	3	31	1	False	register,30,6,True
+f87eebe1	Ldr	3	31	1	False	register,30,7,False
+f87efbe1	Ldr	3	31	1	False	register,30,7,True
+f88003e1	Prfm	3	31	1	True	immediate,0,False,False
+f88007e1	Und
+f8800be1	Und
+f8800fe1	Und
+f88ff3e1	Prfm	3	31	1	True	immediate,255,False,False
+f88ff7e1	Und
+f88ffbe1	Und
+f88fffe1	Und
+f89003e1	Prfm	3	31	1	True	immediate,-256,False,False
+f89007e1	Und
+f8900be1	Und
+f8900fe1	Und
+f89ff3e1	Prfm	3	31	1	True	immediate,-1,False,False
+f89ff7e1	Und
+f89ffbe1	Und
+f89fffe1	Und
+f8be0be1	Prfm	3	31	1	True	register,30,0,False
+f8be1be1	Prfm	3	31	1	True	register,30,0,True
+f8be2be1	Prfm	3	31	1	True	register,30,1,False
+f8be3be1	Prfm	3	31	1	True	register,30,1,True
+f8be4be1	Prfm	3	31	1	True	register,30,2,False
+f8be5be1	Prfm	3	31	1	True	register,30,2,True
+f8be6be1	Prfm	3	31	1	True	register,30,3,False
+f8be7be1	Prfm	3	31	1	True	register,30,3,True
+f8be8be1	Prfm	3	31	1	True	register,30,4,False
+f8be9be1	Prfm	3	31	1	True	register,30,4,True
+f8beabe1	Prfm	3	31	1	True	register,30,5,False
+f8bebbe1	Prfm	3	31	1	True	register,30,5,True
+f8becbe1	Prfm	3	31	1	True	register,30,6,False
+f8bedbe1	Prfm	3	31	1	True	register,30,6,True
+f8beebe1	Prfm	3	31	1	True	register,30,7,False
+f8befbe1	Prfm	3	31	1	True	register,30,7,True
+f8c003e1	Und
+f8c007e1	Und
+f8c00be1	Und
+f8c00fe1	Und
+f8cff3e1	Und
+f8cff7e1	Und
+f8cffbe1	Und
+f8cfffe1	Und
+f8d003e1	Und
+f8d007e1	Und
+f8d00be1	Und
+f8d00fe1	Und
+f8dff3e1	Und
+f8dff7e1	Und
+f8dffbe1	Und
+f8dfffe1	Und
+f8fe0be1	Und
+f8fe1be1	Und
+f8fe2be1	Und
+f8fe3be1	Und
+f8fe4be1	Und
+f8fe5be1	Und
+f8fe6be1	Und
+f8fe7be1	Und
+f8fe8be1	Und
+f8fe9be1	Und
+f8feabe1	Und
+f8febbe1	Und
+f8fecbe1	Und
+f8fedbe1	Und
+f8feebe1	Und
+f8fefbe1	Und
+f90003e1	Str	3	31	1	False	immediate,0,False,False
+f93fffe1	Str	3	31	1	False	immediate,32760,False,False
+f94003e1	Ldr	3	31	1	False	immediate,0,False,False
+f97fffe1	Ldr	3	31	1	False	immediate,32760,False,False
+f98003e1	Prfm	3	31	1	True	immediate,0,False,False
+f9bfffe1	Prfm	3	31	1	True	immediate,32760,False,False
+f9c003e1	Und
+f9ffffe1	Und
+f8408421	Ldr	3	1	1	False	immediate,8,True,True
+f8008c21	Str	3	1	1	False	immediate,8,True,False
+a8c10421	Ldp	3	1	1	False	pair,16,True,True,1
+a9c10421	Ldp	3	1	1	False	pair,16,True,False,1
+a8810421	Stp	3	1	1	False	pair,16,True,True,1
+a9c10441	Ldp	3	2	1	False	pair,16,True,False,1

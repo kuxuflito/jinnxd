@@ -1,0 +1,41 @@
+// Each of 32 invocations takes two jump table branches on the parameter
+// sel: one indexed by sel masked to four cases, stored at word t, and one
+// bounded to five cases with a default, stored at word 32+t.
+.version 7.8
+.target sm_86
+.address_size 64
+.visible .entry jumps(.param .u64 out, .param .u64 unused, .param .u32 sel)
+{
+  .reg .b32 t, s, k;
+  .reg .b64 a<3>;
+  .reg .pred p;
+  ld.param.u64 a0, [out];
+  cvta.to.global.u64 a0, a0;
+  ld.param.u32 k, [sel];
+  mov.u32 t, %tid.x;
+  mul.wide.u32 a1, t, 4;
+  add.s64 a1, a0, a1;
+  and.b32 k, k, 3;
+  masked: .branchtargets m0, m1, m2, m3;
+  brx.idx k, masked;
+m0: mov.u32 s, 10; bra.uni stored;
+m1: mov.u32 s, 20; bra.uni stored;
+m2: mov.u32 s, 30; bra.uni stored;
+m3: mov.u32 s, 40; bra.uni stored;
+stored:
+  st.global.u32 [a1], s;
+  ld.param.u32 k, [sel];
+  setp.gt.u32 p, k, 4;
+  @p bra other;
+  bounded: .branchtargets c0, c1, c2, c3, c4;
+  brx.idx k, bounded;
+c0: mov.u32 s, 50; bra.uni done;
+c1: mov.u32 s, 60; bra.uni done;
+c2: mov.u32 s, 70; bra.uni done;
+c3: mov.u32 s, 80; bra.uni done;
+c4: mov.u32 s, 90; bra.uni done;
+other: mov.u32 s, 99;
+done:
+  st.global.u32 [a1+128], s;
+  ret;
+}

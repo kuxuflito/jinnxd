@@ -1,0 +1,114 @@
+/* Guest applet sheets. Over the running game (#modal.inline) the sheet gives way to #applet-layer, which holds the
+   inline keyboard's dock or the error screen; RmlUi inherits opacity instead of multiplying it, so the layer,
+   which sets its own, draws inside the closed #modal. */
+#applet-layer { display: none; }
+#modal.inline #applet-sheet { display: none; }
+#modal.inline #applet-layer { display: block; }
+.applet-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 1; }
+/* The inline keyboard docks at the bottom with a 90% opaque background and 40dp keys.
+   Numeric mode uses a narrower 520dp dock. */
+.inline-dock { box-sizing: border-box; position: absolute; left: 50%; bottom: 0dp; width: 1040dp; height: 310dp; margin-left: -520dp; padding: 14dp 24dp 0; background-color: #121318e6; }
+.inline-dock.numeric { width: 520dp; height: 217dp; margin-left: -260dp; }
+.inline-count { height: 22dp; text-align: right; font-size: 16dp; line-height: 22dp; color: #b9bbc4; white-space: nowrap; }
+.keys.inline-keys { margin: 4dp -3dp 0; }
+.inline-dock .key { height: 40dp; padding: 7dp 0; font-size: 20dp; line-height: 26dp; }
+/* Without Cancel, OK takes two places. */
+.key.double { flex: 2 1 0dp; }
+.inline-dock .modal-hint { position: static; margin-top: 6dp; font-size: 14dp; color: #cbcdd4; white-space: nowrap; }
+/* Paged error text keeps six lines of height so the actions stay in place between pages. */
+.sheet.error-screen { position: relative; top: 0; left: 0; margin: 0; width: 640dp; height: auto; padding: 36dp 44dp 28dp; transform: none; }
+.error-title { font-size: 30dp; line-height: 38dp; text-align: center; white-space: nowrap; overflow: hidden; }
+.error-details-label { margin-top: 4dp; text-align: center; font-size: 18dp; color: #b9bbc4; }
+.error-text { margin-top: 18dp; font-size: 19dp; }
+.error-text.paged { min-height: 168dp; }
+.error-line { line-height: 28dp; }
+.error-page { margin-top: 4dp; text-align: right; font-size: 16dp; color: #b9bbc4; }
+.error-actions { display: flex; justify-content: center; margin-top: 22dp; }
+.error-actions .control { margin: 0 6dp; padding: 12dp 32dp; font-size: 22dp; white-space: nowrap; }
+.error-screen .modal-hint { position: static; margin-top: 24dp; text-align: center; font-size: 14dp; color: #cbcdd4; white-space: nowrap; }
+.applet-message { white-space: pre-wrap; margin: 12dp 0; max-height: 260dp; overflow: hidden; font-size: 20dp; }
+.applet-actions { display: flex; flex-wrap: wrap; margin-top: 12dp; }
+.applet-actions .control { margin: 4dp 8dp 4dp 0; padding: 10dp 20dp; font-size: 20dp; }
+
+
+.applet-slots { display: flex; margin-top: 26dp; }
+.applet-slots.single { width: 300dp; }
+.controller-applet .applet-slot { position: relative; flex: 1; height: 230dp; margin: 0 12dp 0 0; padding: 0 16dp 16dp; border: 2dp #ffffff00; background-color: #17181e; color: #f2f2f4; font-size: 22dp; transition: background-color 0.12s, border-color 0.12s; }
+.controller-applet .applet-slot:last-child { margin-right: 0; }
+.controller-applet .applet-slot.selected { background-color: #17181e; color: #f2f2f4; border-color: #e65c1f; }
+/* Dimmed by colour, not opacity: an element with its own opacity keeps drawing after #modal fades out. Each value is
+   the normal one at 60 % over the sheet; the game's bar colour gets 60 % alpha in the markup. */
+.controller-applet .applet-slot.optional { background-color: #15161b; }
+.controller-applet .applet-slot.optional.selected { background-color: #15161b; border-color: #b8501f; }
+.applet-slot.optional .applet-bar { background-color: #262730; }
+.applet-slot.optional .applet-player, .applet-slot.optional .applet-explain { color: #858894; }
+.controller-applet .applet-slot.optional .applet-name { color: #696c77; }
+.applet-slot.optional .applet-tile.free { background-color: #14151a; }
+.applet-bar { display: block; height: 6dp; margin: 0 -16dp 16dp; background-color: #393b46; }
+.applet-player { display: block; font-size: 16dp; color: #b9bbc4; }
+.applet-tag { margin-right: 8dp; font-size: 14dp; color: #e65c1f; }
+.controller-applet .applet-slot.disconnected .applet-tag { color: #eecb9d; }
+/* The tile: the controller inside the slot's fixed frame. Opaque, and positioned with a z-index so every tile draws
+   above every frame (the .sheet transform makes the sheet the stacking context; nothing between it and the tiles may
+   get a transform, filter or z-index of its own, or the tiles would stack inside it). The raised tile, the one being
+   moved, draws above the others: on a swap it passes over its neighbour and covers it. */
+.applet-tile { display: block; position: relative; z-index: 1; box-sizing: border-box; height: 96dp; margin-top: 14dp; padding: 10dp 12dp; border: 2dp #ffffff00; border-radius: 4dp; background-color: #22232b; }
+.applet-tile.raised { z-index: 2; top: -6dp; background-color: #3a1e10; border-color: #e65c1f; }
+/* A free slot's tile: recessed, it slides like any other tile. */
+.applet-tile.free { background-color: #14151a; }
+.applet-name { display: block; font-size: 22dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* RmlUi measures the ellipsis from the start of the text's own box, so the name after the icon gets a box of its own. */
+.applet-name.filled { display: flex; align-items: center; }
+.applet-label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.applet-slot.empty .applet-name { color: #9c9ea8; }
+.applet-icon { display: inline-block; flex: 0 0 auto; width: 30dp; height: 20dp; margin-right: 8dp; border: 2dp #b9bbc4; border-radius: 6dp; vertical-align: middle; }
+.applet-type { display: block; margin-top: 4dp; font-size: 15dp; color: #b9bbc4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.applet-player { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Four cards or more: a name gets the icon's room and a smaller line; one that still doesn't fit ends in an ellipsis. */
+.slots-4 .applet-icon, .slots-5 .applet-icon, .slots-6 .applet-icon, .slots-7 .applet-icon, .slots-8 .applet-icon { display: none; }
+.slots-4 .applet-name, .slots-5 .applet-name, .slots-6 .applet-name, .slots-7 .applet-name, .slots-8 .applet-name { font-size: 18dp; }
+.applet-explain { position: absolute; left: 16dp; right: 16dp; bottom: 16dp; font-size: 15dp; color: #b9bbc4; }
+/* A swap slides the two tiles past each other by one slot stride; the frames stay put. RmlUi resolves a
+   percentage translate against the box before layout (0px), so each slot count has its own stride in dp, derived
+   from the .sheet width: (1040dp - 2 x 44dp padding + 12dp card gap) / N = 964dp / N. Resizing the sheet, its padding
+   or the card gap means updating these keyframes. Single mode never swaps. */
+@keyframes applet-from-left-2 { from { transform: translateX(-482dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-right-2 { from { transform: translateX(482dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-left-3 { from { transform: translateX(-321.33dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-right-3 { from { transform: translateX(321.33dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-left-4 { from { transform: translateX(-241dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-right-4 { from { transform: translateX(241dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-left-5 { from { transform: translateX(-192.8dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-right-5 { from { transform: translateX(192.8dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-left-6 { from { transform: translateX(-160.67dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-right-6 { from { transform: translateX(160.67dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-left-7 { from { transform: translateX(-137.71dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-right-7 { from { transform: translateX(137.71dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-left-8 { from { transform: translateX(-120.5dp); } to { transform: translateX(0dp); } }
+@keyframes applet-from-right-8 { from { transform: translateX(120.5dp); } to { transform: translateX(0dp); } }
+.slots-2 .applet-slot.swap-right .applet-tile { animation: 0.15s cubic-out applet-from-left-2; }
+.slots-2 .applet-slot.swap-left .applet-tile { animation: 0.15s cubic-out applet-from-right-2; }
+.slots-3 .applet-slot.swap-right .applet-tile { animation: 0.15s cubic-out applet-from-left-3; }
+.slots-3 .applet-slot.swap-left .applet-tile { animation: 0.15s cubic-out applet-from-right-3; }
+.slots-4 .applet-slot.swap-right .applet-tile { animation: 0.15s cubic-out applet-from-left-4; }
+.slots-4 .applet-slot.swap-left .applet-tile { animation: 0.15s cubic-out applet-from-right-4; }
+.slots-5 .applet-slot.swap-right .applet-tile { animation: 0.15s cubic-out applet-from-left-5; }
+.slots-5 .applet-slot.swap-left .applet-tile { animation: 0.15s cubic-out applet-from-right-5; }
+.slots-6 .applet-slot.swap-right .applet-tile { animation: 0.15s cubic-out applet-from-left-6; }
+.slots-6 .applet-slot.swap-left .applet-tile { animation: 0.15s cubic-out applet-from-right-6; }
+.slots-7 .applet-slot.swap-right .applet-tile { animation: 0.15s cubic-out applet-from-left-7; }
+.slots-7 .applet-slot.swap-left .applet-tile { animation: 0.15s cubic-out applet-from-right-7; }
+.slots-8 .applet-slot.swap-right .applet-tile { animation: 0.15s cubic-out applet-from-left-8; }
+.slots-8 .applet-slot.swap-left .applet-tile { animation: 0.15s cubic-out applet-from-right-8; }
+.controller-applet .applet-actions { display: flex; flex-wrap: nowrap; margin-top: 28dp; }
+.controller-applet .applet-actions .control { flex: 1; margin: 0 12dp 0 0; padding: 12dp 20dp; font-size: 22dp; text-align: center; white-space: nowrap; }
+.controller-applet .applet-actions .control:last-child { margin-right: 0; }
+.controller-applet .applet-actions .control.disabled { color: #7c7f8a; background-color: #191a20; }
+.controller-applet .applet-actions .control.disabled.selected { color: #191a20; background-color: #7c7f8a; }
+/* Reorder cards are shorter than the game-requested controller cards. */
+.controller-applet.reorder h1 { line-height: 44dp; }
+.controller-applet.reorder .subtitle { font-size: 18dp; line-height: 24dp; }
+.controller-applet.reorder .applet-actions .control { line-height: 30dp; }
+.controller-applet.reorder .modal-hint { bottom: 36dp; font-size: 14dp; color: #cbcdd4; white-space: nowrap; }
+.controller-applet.reorder .applet-slot { height: 160dp; }
+.controller-applet.reorder .applet-tile { margin-top: 12dp; }

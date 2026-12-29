@@ -1,0 +1,59 @@
+; Uniform input at set 1 binding 5; storage output at set 3 binding 7.
+; The storage access is bounded by OpArrayLength; the uniform requires 4 bytes.
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %main "main" %global
+OpExecutionMode %main LocalSize 1 1 1
+OpDecorate %global BuiltIn GlobalInvocationId
+OpDecorate %array ArrayStride 4
+OpMemberDecorate %block 0 Offset 0
+OpDecorate %block Block
+OpDecorate %buffer DescriptorSet 3
+OpDecorate %buffer Binding 7
+OpMemberDecorate %uniform_block 0 Offset 0
+OpDecorate %uniform_block Block
+OpDecorate %uniform_buffer DescriptorSet 1
+OpDecorate %uniform_buffer Binding 5
+%void = OpTypeVoid
+%bool = OpTypeBool
+%uint = OpTypeInt 32 0
+%vec3 = OpTypeVector %uint 3
+%array = OpTypeRuntimeArray %uint
+%block = OpTypeStruct %array
+%ptr_input = OpTypePointer Input %vec3
+%ptr_block = OpTypePointer StorageBuffer %block
+%ptr_uint = OpTypePointer StorageBuffer %uint
+%uniform_block = OpTypeStruct %uint
+%ptr_uniform_block = OpTypePointer Uniform %uniform_block
+%ptr_uniform_uint = OpTypePointer Uniform %uint
+%fn = OpTypeFunction %void
+%zero = OpConstant %uint 0
+%three = OpConstant %uint 3
+%seven = OpConstant %uint 7
+%global = OpVariable %ptr_input Input
+%buffer = OpVariable %ptr_block StorageBuffer
+%uniform_buffer = OpVariable %ptr_uniform_block Uniform
+%main = OpFunction %void None %fn
+%entry = OpLabel
+%xyz = OpLoad %vec3 %global
+%x = OpCompositeExtract %uint %xyz 0
+%y = OpCompositeExtract %uint %xyz 1
+%z = OpCompositeExtract %uint %xyz 2
+%yz = OpBitwiseOr %uint %y %z
+%first_row = OpIEqual %bool %yz %zero
+%length = OpArrayLength %uint %buffer 0
+%inside = OpULessThan %bool %x %length
+%write_enabled = OpLogicalAnd %bool %inside %first_row
+OpSelectionMerge %done None
+OpBranchConditional %write_enabled %write %done
+%write = OpLabel
+%scaled = OpIMul %uint %x %three
+%uniform_element = OpAccessChain %ptr_uniform_uint %uniform_buffer %zero
+%addend = OpLoad %uint %uniform_element
+%value = OpIAdd %uint %scaled %addend
+%element = OpAccessChain %ptr_uint %buffer %zero %x
+OpStore %element %value
+OpBranch %done
+%done = OpLabel
+OpReturn
+OpFunctionEnd

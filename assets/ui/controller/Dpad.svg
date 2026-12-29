@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1020" viewBox="65 365 1460 1020" fill="none"><g id="directional-pad">
+    <path d="M548 766 H600 Q610 766 610 777 V839 H673 Q683 839 683 850 V900 Q683 911 672 911 H610 V974 Q610 984 600 984 H548 Q537 984 537 974 V911 H475 Q465 911 465 900 V850 Q465 839 475 839 H537 V777 Q537 766 548 766 Z" fill="#E65C1F" stroke="#E65C1F" stroke-width="7" />
+    <path d="M574 798 L566 812 H582 Z M497 875 L511 867 V883 Z M651 875 L637 867 V883 Z M574 952 L566 938 H582 Z" fill="#0B0B0E" />
+  </g>
+  </svg>

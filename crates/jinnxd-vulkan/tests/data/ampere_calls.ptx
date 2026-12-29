@@ -1,0 +1,66 @@
+// Each of 32 invocations calls a function twice, the second time only on
+// odd lanes, and stores the results at words 2t and 2t+1. The function
+// calls a second function, so a callee's call returns inside the callee. A tree reduction
+// with a barrier in each loop iteration then stores the lane sum at word 64+t.
+.version 7.8
+.target sm_86
+.address_size 64
+
+.func (.reg .b32 r) bias(.reg .b32 a)
+{
+  xor.b32 r, a, 0x55;
+  ret;
+}
+
+.func (.reg .b32 r) scale(.reg .b32 a, .reg .b32 b)
+{
+  .reg .b32 c;
+  call (c), bias, (a);
+  mad.lo.u32 r, a, b, c;
+  ret;
+}
+
+.visible .entry calls(.param .u64 out)
+{
+  .reg .b32 t, v, w, stride, mine, other, addr;
+  .reg .b64 a<3>;
+  .reg .pred odd, active, more;
+  .shared .align 4 .b32 sums[32];
+  ld.param.u64 a0, [out];
+  cvta.to.global.u64 a0, a0;
+  mov.u32 t, %tid.x;
+  mul.wide.u32 a1, t, 8;
+  add.s64 a1, a0, a1;
+  call (v), scale, (t, 3);
+  and.b32 w, t, 1;
+  setp.ne.u32 odd, w, 0;
+  @!odd bra skip;
+  call (w), scale, (v, t);
+skip:
+  st.global.v2.u32 [a1], {v, w};
+  mov.u32 addr, sums;
+  shl.b32 w, t, 2;
+  add.u32 addr, addr, w;
+  st.shared.u32 [addr], t;
+  mov.u32 stride, 16;
+loop:
+  bar.sync 0;
+  setp.lt.u32 active, t, stride;
+  @!active bra next;
+  ld.shared.u32 mine, [addr];
+  shl.b32 w, stride, 2;
+  add.u32 w, addr, w;
+  ld.shared.u32 other, [w];
+  add.u32 mine, mine, other;
+  st.shared.u32 [addr], mine;
+next:
+  shr.u32 stride, stride, 1;
+  setp.ne.u32 more, stride, 0;
+  @more bra loop;
+  bar.sync 0;
+  ld.shared.u32 mine, [sums];
+  mul.wide.u32 a2, t, 4;
+  add.s64 a2, a0, a2;
+  st.global.u32 [a2+256], mine;
+  ret;
+}

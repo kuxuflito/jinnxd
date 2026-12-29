@@ -1,0 +1,157 @@
+// One warp exercises the half-precision matrix instructions. Lane t builds
+// its fragments of A (16x16), B (16x8) and C (16x8) from the element
+// coordinates, so that sums need rounding, and writes words t*32..t*32+19 of
+// the output buffer: the m16n8k8 and m16n8k16 results, ldmatrix x1, x2, x4
+// and x2.trans of a shared tile whose halfword h holds h, the movmatrix
+// transpose of the matrix whose element (r, c) is 8r + c, an m16n8k16 result
+// whose sums overflow or round to subnormal halves, an ldmatrix x1 through
+// an immediate offset and the m16n8k8 result with a zero C.
+.version 7.8
+.target sm_86
+.address_size 64
+
+// Half-precision bits of element (x, y): a magnitude in [base, 2 base) with
+// mantissa x*p + y*q, negative when x + y is odd.
+.func (.reg .b32 r) element(.reg .b32 x, .reg .b32 y, .reg .b32 p, .reg .b32 q,
+                            .reg .b32 base)
+{
+  .reg .b32 m, s;
+  mad.lo.u32 m, x, p, 0;
+  mad.lo.u32 m, y, q, m;
+  and.b32 m, m, 0x3ff;
+  add.u32 r, base, m;
+  add.u32 s, x, y;
+  and.b32 s, s, 1;
+  shl.b32 s, s, 15;
+  or.b32 r, r, s;
+  ret;
+}
+
+// Elements (x, y) and (x, y + 1) in one register, the first in the low half.
+.func (.reg .b32 r) pair(.reg .b32 x, .reg .b32 y, .reg .b32 p, .reg .b32 q,
+                         .reg .b32 base)
+{
+  .reg .b32 low, high, y1;
+  call (low), element, (x, y, p, q, base);
+  add.u32 y1, y, 1;
+  call (high), element, (x, y1, p, q, base);
+  shl.b32 high, high, 16;
+  or.b32 r, low, high;
+  ret;
+}
+
+// Elements (x, y) and (x + 1, y), for the B fragment's column pairs.
+.func (.reg .b32 r) column(.reg .b32 x, .reg .b32 y, .reg .b32 p, .reg .b32 q,
+                           .reg .b32 base)
+{
+  .reg .b32 low, high, x1;
+  call (low), element, (x, y, p, q, base);
+  add.u32 x1, x, 1;
+  call (high), element, (x1, y, p, q, base);
+  shl.b32 high, high, 16;
+  or.b32 r, low, high;
+  ret;
+}
+
+.visible .entry matrix(.param .u64 out)
+{
+  .reg .b32 t, g, g8, q2, q28, k, a<4>, b<2>, c<2>, d<2>, e<2>, f<9>, w, addr, row, m;
+  .reg .b32 wide, x<4>, y<2>, z<2>, h<2>, j<2>, zero, u;
+  .reg .pred low;
+  .reg .b64 o<2>;
+  .shared .align 16 .b32 tile[128];
+
+  ld.param.u64 o0, [out];
+  cvta.to.global.u64 o0, o0;
+  mov.u32 t, %tid.x;
+  mul.wide.u32 o1, t, 128;
+  add.s64 o0, o0, o1;
+
+  shr.u32 g, t, 2;
+  add.u32 g8, g, 8;
+  and.b32 q2, t, 3;
+  shl.b32 q2, q2, 1;
+  add.u32 q28, q2, 8;
+  // A row-major: element (row, k) with p = 37, q = 11 in [1, 2).
+  call (a0), pair, (g, q2, 37, 11, 0x3c00);
+  call (a1), pair, (g8, q2, 37, 11, 0x3c00);
+  call (a2), pair, (g, q28, 37, 11, 0x3c00);
+  call (a3), pair, (g8, q28, 37, 11, 0x3c00);
+  // B: element (k, column) with p = 23, q = 101 in [0.5, 1).
+  call (b0), column, (q2, g, 23, 101, 0x3800);
+  call (b1), column, (q28, g, 23, 101, 0x3800);
+  // C: element (row, column) with p = 59, q = 7 in [2, 4).
+  call (c0), pair, (g, q2, 59, 7, 0x4000);
+  call (c1), pair, (g8, q2, 59, 7, 0x4000);
+
+  mma.sync.aligned.m16n8k8.row.col.f16.f16.f16.f16 {d0, d1}, {a0, a1}, {b0}, {c0, c1};
+  mma.sync.aligned.m16n8k16.row.col.f16.f16.f16.f16 {e0, e1}, {a0, a1, a2, a3}, {b0, b1}, {c0, c1};
+  st.global.v4.u32 [o0], {d0, d1, e0, e1};
+  // The same m16n8k8 product with a zero C.
+  mov.u32 zero, 0;
+  mma.sync.aligned.m16n8k8.row.col.f16.f16.f16.f16 {j0, j1}, {a0, a1}, {b0}, {zero, zero};
+  st.global.v2.u32 [o0+68], {j0, j1};
+
+  // Word i of the tile holds halfwords 2i and 2i + 1.
+  mov.u32 addr, tile;
+  shl.b32 w, t, 4;
+  add.u32 addr, addr, w;
+  mad.lo.u32 w, t, 0x80008, 0x10000;
+  st.shared.u32 [addr], w;
+  add.u32 w, w, 0x20002;
+  st.shared.u32 [addr+4], w;
+  add.u32 w, w, 0x20002;
+  st.shared.u32 [addr+8], w;
+  add.u32 w, w, 0x20002;
+  st.shared.u32 [addr+12], w;
+  bar.sync 0;
+  // Lane t addresses row (3t + 5) % 32 of the 16-byte rows.
+  mad.lo.u32 row, t, 3, 5;
+  and.b32 row, row, 31;
+  mov.u32 addr, tile;
+  mad.lo.u32 addr, row, 16, addr;
+  ldmatrix.sync.aligned.m8n8.x1.shared.b16 {f0}, [addr];
+  ldmatrix.sync.aligned.m8n8.x2.shared.b16 {f1, f2}, [addr];
+  ldmatrix.sync.aligned.m8n8.x4.shared.b16 {f4, f5, f6, f7}, [addr];
+  ldmatrix.sync.aligned.m8n8.x2.trans.shared.b16 {f3, m}, [addr];
+  st.global.v4.u32 [o0+16], {f0, f1, f2, f3};
+  st.global.v4.u32 [o0+32], {f4, f5, f6, f7};
+
+  // Lane t holds elements 2t and 2t + 1 of the matrix 8r + c.
+  shl.b32 w, t, 1;
+  add.u32 k, w, 1;
+  shl.b32 k, k, 16;
+  or.b32 w, w, k;
+  movmatrix.sync.aligned.m8n8.trans.b16 w, w;
+  st.global.v2.u32 [o0+48], {m, w};
+
+  // Rows 0..7 of A and columns 0..3 of B in [128, 256), the others in
+  // [2^-12, 2^-11), and C subnormal: each product of a term keeps the sign
+  // (row + column) & 1, so the large sums overflow and the small ones round
+  // to subnormal halves.
+  call (x0), pair, (g, q2, 37, 11, 0x5800);
+  call (x1), pair, (g8, q2, 37, 11, 0x0c00);
+  call (x2), pair, (g, q28, 37, 11, 0x5800);
+  call (x3), pair, (g8, q28, 37, 11, 0x0c00);
+  setp.lt.u32 low, g, 4;
+  selp.b32 wide, 0x5800, 0x0c00, low;
+  call (y0), column, (q2, g, 23, 101, wide);
+  call (y1), column, (q28, g, 23, 101, wide);
+  call (z0), pair, (g, q2, 59, 7, 0);
+  call (z1), pair, (g8, q2, 59, 7, 0);
+  mma.sync.aligned.m16n8k16.row.col.f16.f16.f16.f16 {h0, h1}, {x0, x1, x2, x3}, {y0, y1}, {z0, z1};
+
+  // Lane t addresses row (3t + 5) % 16 past a uniform base, the workgroup
+  // index times 16 bytes (zero), and four rows of offset.
+  mov.u32 u, %ctaid.x;
+  shl.b32 u, u, 4;
+  mad.lo.u32 row, t, 3, 5;
+  and.b32 row, row, 15;
+  mov.u32 addr, tile;
+  mad.lo.u32 addr, row, 16, addr;
+  add.u32 addr, addr, u;
+  ldmatrix.sync.aligned.m8n8.x1.shared.b16 {f8}, [addr+64];
+  st.global.v2.u32 [o0+56], {h0, h1};
+  st.global.u32 [o0+64], f8;
+  ret;
+}

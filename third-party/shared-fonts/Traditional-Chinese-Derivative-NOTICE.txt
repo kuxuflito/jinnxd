@@ -1,0 +1,88 @@
+Jinnxd Chinese Traditional is a modified font derivative distributed under the
+SIL Open Font License, Version 1.1.
+
+The font uses IBM Plex Sans TC outlines with licensed Noto and M PLUS
+supplements. jinnxd subsets character coverage, maps public legacy identifiers
+to Unicode characters and source glyph names, retains default and Traditional
+Chinese layout forms, merges selected glyphs and layout tables, removes
+hinting, scales outlines and metrics to 1024 units per em, normalizes line
+metrics, adds empty control glyphs, and changes family names and metadata.
+
+IBM Plex Sans TC Regular, unhinted TrueType source:
+https://github.com/IBM/plex/blob/71f558992315a12ca1f06a2215d57962a1992162/packages/plex-sans-tc/fonts/complete/ttf/unhinted/IBMPlexSansTC-Regular.ttf
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
+IBM-Plex-OFL.txt preserves its full source licence.
+
+
+Legacy character mapping data:
+https://github.com/adobe-type-tools/cmap-resources/blob/f5cf3bca7fdfeaceb77aa82847e974f2306c20b4/Adobe-CNS1-7/cid2code.txt
+The Unicode and ETen columns identify character semantics; Adobe-CMap-LICENSE.txt
+preserves the mapping data's licence. The Adobe-CNS1 glyph specification supplies
+public glyph identities for ETen symbols:
+https://github.com/adobe-type-tools/Adobe-CNS1
+Adobe-CNS1-LICENSE.txt preserves the specification's permission notice.
+This font and its mapping data are derivative works, not a copy or version of
+the Adobe specification. All outlines come from the licensed font sources.
+
+U+F001 and U+F002 use the fi/fl ligature identities documented in Microsoft's
+WGL4 character-range footnote:
+https://learn.microsoft.com/en-us/typography/develop/wgl4e
+U+F6EE and U+F6EF are the ditto-mark variant and 全 shown in the source foundry's
+public chart, page 123:
+https://ifontcloud.com/index/doc/arfangxinshuh7b5hk_hv.pdf
+These references identify characters; no Microsoft or Arphic font outlines are
+included. U+F6DF, U+F6E3, U+F6E5 and U+F6E7 use radical identities shared by the
+measured cmap and the public Adobe CNS1 rows 553, 557, 559 and 561.
+
+The modified family name identifies the derivative. Source names identify
+origin and do not imply endorsement. Source copyrights and licence texts are
+preserved in the font metadata and accompanying notices.
+
+Original source credits and metadata:
+
+IBMPlexSansTC-Regular.ttf
+Copyright: Copyright 2018 IBM Corp. All rights reserved.
+Trademark: IBM Plex® is a trademark of IBM Corp, registered in many jurisdictions worldwide.
+Manufacturer: Sandoll Inc.
+Designer: Mike Abbink; Paul van der Laan; Pieter van Rosmalen; Eunyou Noh; Wujin Sim; Yejin We; Jinhee Kim; Yona Kim; Zheng Chuyang; Xue Tianmeng; Wang Yingqiao; Cai Huan; Li Jian; Hsuan Hao Chang; Sueh Li Tan; Hsin Yin Low;
+Vendor URL: http://www.sandoll.co.kr
+Designer URL: http://www.ibm.com
+
+NotoSansTC-VF.ttf
+Copyright: © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Trademark: Source is a trademark of Adobe in the United States and/or other countries.
+Manufacturer: Adobe
+Designer: Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)
+Description: Dr. Ken Lunde (project architect, glyph set definition & overall production); Masataka HATTORI 服部正貴 (production & ideograph elements)
+Vendor URL: http://www.adobe.com/type/
+
+assets/ui/font.ttf
+Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+Trademark: Noto is a trademark of Google LLC.
+Manufacturer: Monotype Imaging Inc.
+Designer: Monotype Design Team
+Description: Designed by Monotype design team, Irene Vlachou.
+Vendor URL: http://www.google.com/get/noto/
+Designer URL: http://www.monotype.com/studio
+
+NotoSansMath-Regular.ttf
+Copyright: Copyright 2018 Google LLC. All Rights Reserved.
+Trademark: Noto is a trademark of Google Inc.
+Manufacturer: Monotype Imaging Inc.
+Designer: Monotype Design Team
+Description: Designed by Monotype design team.
+Vendor URL: http://www.google.com/get/noto/
+Designer URL: http://www.monotype.com/studio
+
+NotoSansSymbols2-Regular.ttf
+Copyright: Copyright 2017 Google Inc. All Rights Reserved.
+Trademark: Noto is a trademark of Google Inc.
+Manufacturer: Monotype Imaging Inc.
+Designer: Monotype Design Team
+Description: Designed by Monotype design team.
+Vendor URL: http://www.google.com/get/noto/
+Designer URL: http://www.monotype.com/studio
+
+MPLUS1p-Regular.ttf
+Copyright: Copyright 2016 The M+ Project Authors.
+Vendor URL: http://mplus-fonts.osdn.jp

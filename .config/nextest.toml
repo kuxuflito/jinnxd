@@ -1,0 +1,26 @@
+# Test runner configuration (cargo-nextest). Every test runs in its own process,
+# so native Vulkan tests that cannot share a process run in parallel safely.
+
+[test-groups]
+# Native GPU tests create a device on lavapipe, which spends CPU per device;
+# cap how many run at once so they do not oversubscribe the host.
+native-gpu = { max-threads = 6 }
+# Session fixtures use large native mappings and fixed local wireless ports;
+# the lifecycle tests' emulators open the same ports, each on a lavapipe
+# device that takes many cores.
+runtime-sessions = { max-threads = 1 }
+
+[profile.default]
+test-threads = "num-cpus"
+slow-timeout = { period = "60s", terminate-after = 10 }
+fail-fast = false
+status-level = "fail"
+final-status-level = "flaky"
+
+[[profile.default.overrides]]
+filter = "package(jinnxd-gpu) | package(jinnxd-vulkan) | package(jinnxd-host) | package(jinnxd-nvn) | (package(jinnxd-shader) & test(tests::native_compute::))"
+test-group = "native-gpu"
+
+[[profile.default.overrides]]
+filter = "package(jinnxd-runtime) | (package(jinnxd-services) & binary(ldn)) | (package(jinnxd) & binary(lifecycle))"
+test-group = "runtime-sessions"

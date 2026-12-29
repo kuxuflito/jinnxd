@@ -1,0 +1,8 @@
+#include "common.glsl"
+// input0: mask. The word's obstacle, condensing over time.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+void main() {
+    ivec2 texel; vec2 uv;
+    if (!cell(imageSize(result), texel, uv)) return;
+    imageStore(result, texel, vec4(at(input0, uv).g * c.solid_strength, 0.0, 0.0, 1.0));
+}

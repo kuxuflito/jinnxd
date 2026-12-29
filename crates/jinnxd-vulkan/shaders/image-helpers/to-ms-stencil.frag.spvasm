@@ -1,0 +1,102 @@
+; SPIR-V
+; Version: 1.0
+; Generator: Khronos Glslang Reference Front End; 11
+; Bound: 94
+; Schema: 0
+               OpCapability Shader
+               OpCapability SampleRateShading
+               OpCapability StencilExportEXT
+               OpExtension "SPV_EXT_shader_stencil_export"
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %gl_SampleID %gl_FragCoord %gl_FragStencilRefARB
+               OpExecutionMode %main OriginUpperLeft
+               OpExecutionMode %main StencilRefReplacingEXT
+               OpSource GLSL 450
+               OpSourceExtension "GL_ARB_shader_stencil_export"
+               OpName %main "main"
+               OpName %sample_counts_log2_in "sample_counts_log2_in"
+               OpMemberName %sample_counts_log2_in 0 "sample_counts_log2"
+               OpName %_ ""
+               OpName %gl_SampleID "gl_SampleID"
+               OpName %gl_FragCoord "gl_FragCoord"
+               OpName %gl_FragStencilRefARB "gl_FragStencilRefARB"
+               OpName %src "src"
+               OpMemberDecorate %sample_counts_log2_in 0 Offset 0
+               OpDecorate %sample_counts_log2_in Block
+               OpDecorate %_ DescriptorSet 0
+               OpDecorate %_ Binding 0
+               OpDecorate %gl_SampleID Flat
+               OpDecorate %gl_SampleID BuiltIn SampleId
+               OpDecorate %gl_FragCoord BuiltIn FragCoord
+               OpDecorate %gl_FragStencilRefARB BuiltIn FragStencilRefEXT
+               OpDecorate %src DescriptorSet 2
+               OpDecorate %src Binding 0
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+      %v4int = OpTypeVector %int 4
+%sample_counts_log2_in = OpTypeStruct %v4int
+%_ptr_Uniform_sample_counts_log2_in = OpTypePointer Uniform %sample_counts_log2_in
+          %_ = OpVariable %_ptr_Uniform_sample_counts_log2_in Uniform
+      %int_0 = OpConstant %int 0
+       %uint = OpTypeInt 32 0
+%stencil_uvec4 = OpTypeVector %uint 4
+     %uint_0 = OpConstant %uint 0
+%_ptr_Uniform_int = OpTypePointer Uniform %int
+     %uint_2 = OpConstant %uint 2
+     %uint_1 = OpConstant %uint 1
+     %uint_3 = OpConstant %uint 3
+      %int_1 = OpConstant %int 1
+%_ptr_Input_int = OpTypePointer Input %int
+%gl_SampleID = OpVariable %_ptr_Input_int Input
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+%_ptr_Input_v4float = OpTypePointer Input %v4float
+%gl_FragCoord = OpVariable %_ptr_Input_v4float Input
+%_ptr_Input_float = OpTypePointer Input %float
+%_ptr_Output_int = OpTypePointer Output %int
+%gl_FragStencilRefARB = OpVariable %_ptr_Output_int Output
+         %82 = OpTypeImage %uint 2D 0 0 0 1 Unknown
+         %83 = OpTypeSampledImage %82
+%_ptr_UniformConstant_83 = OpTypePointer UniformConstant %83
+        %src = OpVariable %_ptr_UniformConstant_83 UniformConstant
+      %v2int = OpTypeVector %int 2
+       %main = OpFunction %void None %3
+          %5 = OpLabel
+         %17 = OpAccessChain %_ptr_Uniform_int %_ %int_0 %uint_0
+         %18 = OpLoad %int %17
+         %20 = OpAccessChain %_ptr_Uniform_int %_ %int_0 %uint_2
+         %21 = OpLoad %int %20
+         %22 = OpISub %int %18 %21
+         %25 = OpAccessChain %_ptr_Uniform_int %_ %int_0 %uint_1
+         %26 = OpLoad %int %25
+         %28 = OpAccessChain %_ptr_Uniform_int %_ %int_0 %uint_3
+         %29 = OpLoad %int %28
+         %30 = OpISub %int %26 %29
+         %40 = OpShiftLeftLogical %int %int_1 %21
+         %47 = OpLoad %int %gl_SampleID
+         %54 = OpAccessChain %_ptr_Input_float %gl_FragCoord %uint_0
+         %55 = OpLoad %float %54
+         %56 = OpConvertFToS %int %55
+         %59 = OpShiftLeftLogical %int %56 %18
+         %62 = OpISub %int %40 %int_1
+         %63 = OpBitwiseAnd %int %47 %62
+         %65 = OpShiftLeftLogical %int %63 %22
+         %66 = OpBitwiseOr %int %59 %65
+         %68 = OpAccessChain %_ptr_Input_float %gl_FragCoord %uint_1
+         %69 = OpLoad %float %68
+         %70 = OpConvertFToS %int %69
+         %73 = OpShiftLeftLogical %int %70 %26
+         %76 = OpShiftRightArithmetic %int %47 %21
+         %78 = OpShiftLeftLogical %int %76 %30
+         %79 = OpBitwiseOr %int %73 %78
+         %86 = OpLoad %83 %src
+         %90 = OpCompositeConstruct %v2int %66 %79
+         %91 = OpImage %82 %86
+         %92 = OpImageFetch %stencil_uvec4 %91 %90 Lod %int_0
+         %93 = OpCompositeExtract %uint %92 0
+%stencil_signed = OpBitcast %int %93
+               OpStore %gl_FragStencilRefARB %stencil_signed
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,165 @@
+#include "common.glsl"
+// input0: the shown dye with its mip chain, input1: velocity, input2: mask,
+// input3: the stage line. One frame of the intro, top row first: smoke lit
+// through its own density by the ember below and a dim key light above, a glow
+// in the smoke behind the word, and the word seen through the smoke, unlit
+// until the patchy front light and the gold sweep reach it. While a game
+// loads, a thin ember bar and the stage line sit under the word.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+// Four-tap cubic B-spline filter using hardware bilinear samples; strictly
+// non-negative weights avoid ringing on dye density and heat.
+vec4 sample_cubic(sampler2D image, vec2 uv) {
+    vec2 tex_size = vec2(textureSize(image, 0));
+    vec2 pos = uv * tex_size - 0.5;
+    vec2 f = fract(pos);
+    vec2 i = pos - f;
+    vec2 f2 = f * f;
+    vec2 f3 = f2 * f;
+    vec2 w0 = (1.0 / 6.0) * (-f3 + 3.0 * f2 - 3.0 * f + 1.0);
+    vec2 w1 = (1.0 / 6.0) * (3.0 * f3 - 6.0 * f2 + 4.0);
+    vec2 w2 = (1.0 / 6.0) * (-3.0 * f3 + 3.0 * f2 + 3.0 * f + 1.0);
+    vec2 w3 = (1.0 / 6.0) * f3;
+    vec2 s0 = w0 + w1;
+    vec2 s1 = w2 + w3;
+    vec2 o0 = (i - 0.5 + w1 / s0) / tex_size;
+    vec2 o1 = (i + 1.5 + w3 / s1) / tex_size;
+    return (at(image, vec2(o0.x, o0.y)) * s0.x + at(image, vec2(o1.x, o0.y)) * s1.x) * s0.y
+         + (at(image, vec2(o0.x, o1.y)) * s0.x + at(image, vec2(o1.x, o1.y)) * s1.x) * s1.y;
+}
+// Smoke density summed over `taps` steps of `stride` from uv towards a light.
+// Each tap reads the dye's mip level whose texel spans one stride, so the sum
+// covers the path between taps; full-resolution taps would repeat any edge
+// narrower than a stride, such as the word's cut in the smoke, once per tap.
+float optical_depth(vec2 uv, vec2 stride, int taps) {
+    float lod = log2(length(stride * vec2(textureSize(input0, 0))));
+    float depth = 0.0;
+    for (int i = 1; i <= taps; i++) depth += textureLod(input0, uv + stride * float(i), lod).x;
+    return depth;
+}
+// Seconds a layer of the detail noise moves with the flow before it starts again.
+const float DETAIL_CYCLE = 1.0;
+const float DETAIL_SCALE = 7.0;
+// Scale of the noise that offsets the cycle's phase across the frame.
+const float DETAIL_PHASE_SCALE = 2.0;
+// Fine density variation that moves with the smoke at p, where the flow is
+// `velocity` in frame heights per second, as the dye is advected. Two layers
+// each drift along the flow for one cycle and start again half a cycle apart;
+// each is blended out as it restarts. Half way between restarts, an even
+// blend of two unrelated layers has less contrast than either; the cycle's
+// phase varies across the frame so that this does not reach the whole frame
+// at once. Where the flow stops, both layers are the same, still pattern.
+float flowing_detail(vec2 p, vec2 velocity) {
+    vec2 rest = p * DETAIL_SCALE + velocity * 0.4 + vec2(c.time * 0.04, -c.time * 0.09);
+    float phase = fract(c.time / DETAIL_CYCLE + noise(p * DETAIL_PHASE_SCALE));
+    float other = fract(phase + 0.5);
+    float first = fbm(rest - velocity * (phase * DETAIL_CYCLE * DETAIL_SCALE));
+    float second = fbm(rest - velocity * (other * DETAIL_CYCLE * DETAIL_SCALE));
+    return mix(first, second, abs(2.0 * phase - 1.0));
+}
+void main() {
+    ivec2 texel; vec2 uv;
+    ivec2 size = imageSize(result);
+    if (!cell(size, texel, uv)) return;
+    uv.y = 1.0 - uv.y;
+    vec2 resolution = vec2(size);
+    vec4 dd = sample_cubic(input0, uv);
+    float D = dd.x, T = dd.y;
+    float lamp = smoothstep(0.2, 2.6, c.time);
+    vec2 p = (uv - 0.5) * vec2(c.aspect, 1.0);
+    float od = optical_depth(uv, vec2(0.0, -0.04), 6);
+    float ember = exp(-od * 0.35) * ramp(0.85, 0.0, uv.y) * lamp;
+    float od2 = optical_depth(uv, vec2(-0.015, 0.03), 5);
+    float key = exp(-od2 * 0.3);
+    float detail = flowing_detail(p, at(input1, uv).xy);
+    float dens = 1.0 - exp(-D * 0.9 * (0.55 + 0.9 * detail));
+    vec3 grey = mix(vec3(0.05, 0.055, 0.07), vec3(0.36, 0.39, 0.46), key) * (0.25 + 0.75 * max(c.condense, lamp * 0.6));
+    float heat = clamp(T * 0.6, 0.0, 1.0);
+    vec3 hot = mix(vec3(0.45, 0.13, 0.04), vec3(1.0, 0.55, 0.2), heat);
+    vec3 smoke = mix(grey, hot * 0.5, smoothstep(0.15, 1.0, heat) * 0.7) + vec3(0.9, 0.36, 0.12) * ember * 0.45;
+    vec3 col = vec3(0.02, 0.02, 0.028) + smoke * dens;
+    col += vec3(0.10, 0.025, 0.008) * ramp(0.35, 0.0, uv.y) * lamp * (1.0 - c.exit_fade);
+    // A faint ambient haze so the frame is not empty around the plume.
+    float haze = fbm(p * 1.6 + vec2(c.time * 0.03, -c.time * 0.05)) * smoothstep(0.0, 3.0, c.time) * (1.0 - c.exit_fade);
+    col += vec3(0.035, 0.038, 0.048) * smoothstep(0.35, 0.8, haze) * 1.4;
+    // The teal core glowing in the smoke behind the word: one pulse, then a dim hold.
+    vec2 pc = p * vec2(0.75, 1.9);
+    float glow = exp(-dot(pc, pc) * 3.2);
+    float pulse = (c.time - 3.8) * 1.3;
+    float core = c.condense * (0.4 + 0.6 * exp(-pulse * pulse)) * (1.0 - c.exit_fade);
+    vec3 core_colour = mix(vec3(0.10, 0.48, 0.56), vec3(0.38, 0.16, 0.62), 0.3 + 0.2 * sin(c.time * 0.5 + D * 2.0));
+    col += core_colour * glow * core * (0.12 + 1.1 * dens);
+    // The word wavers with the flow until lit.
+    float l = lit_at(uv);
+    vec2 wuv = uv - at(input1, uv).xy * 0.035 * (1.0 - l);
+    if (c.glitch > 0.5) {
+        float band = floor(uv.y * 42.0);
+        wuv.x += (hash(vec2(band, floor(c.time * 30.0))) - 0.5) * 0.05 * step(0.6, hash(vec2(band, 7.0)));
+    }
+    float m = at(input2, wuv).r;
+    const float blur_w[5] = float[5](1.0, 4.0, 6.0, 4.0, 1.0);
+    // Three pixels of a 720-row frame, as a fraction of the height, so the
+    // ghost blur keeps its size relative to the frame at any resolution.
+    vec2 blur_step = vec2(1.0 / c.aspect, 1.0) * (3.0 / 720.0);
+    float m_blur = 0.0;
+    for (int i = -2; i <= 2; i++) {
+        for (int j = -2; j <= 2; j++) {
+            float w = blur_w[i + 2] * blur_w[j + 2];
+            m_blur += at(input2, wuv + vec2(float(i), float(j)) * blur_step).r * w;
+        }
+    }
+    m_blur /= 256.0;
+    float front = smoothstep(0.25, 0.75, dens);
+    // Behind the smoke: an unlit dim shape seen through the density in front of
+    // it, blurred where the smoke is thick and sharp where it thins.
+    float Ds = 0.0;
+    for (int i = -1; i <= 1; i++)
+        for (int j = -1; j <= 1; j++) Ds += at(input0, uv + vec2(float(i), float(j)) * 0.006).x;
+    Ds /= 9.0;
+    float trans = exp(-Ds * 3.2);
+    float m_seen = mix(m, m_blur * 1.3, clamp(Ds * 1.4, 0.0, 1.0));
+    vec3 ghost = vec3(0.20, 0.205, 0.215);
+    col = mix(col, ghost + col * 0.3, clamp(m_seen, 0.0, 1.0) * c.appear * 0.6 * trans * (1.0 - l) * (1.0 - c.exit_fade));
+    float sx = (uv.x - 0.18) / 0.64;
+    float sweep = (sx - c.sweep) * 9.0;
+    float band = exp(-sweep * sweep);
+    vec3 wc = vec3(0.80, 0.82, 0.86) * 0.84 * l * (1.0 - 0.45 * band) + vec3(1.0, 0.70, 0.32) * band * 0.9 * l;
+    float px = 1.0 / resolution.x;
+    float nx = smoothstep(c.nx_span.x - px, c.nx_span.x + px, wuv.x)
+             * (1.0 - smoothstep(c.nx_span.y - px, c.nx_span.y + px, wuv.x));
+    wc = mix(wc, wc * vec3(0.88, 0.97, 1.04), nx * 0.8);
+    if (c.glitch > 0.5) wc = vec3(0.92) + vec3(0.06, 0.0, -0.04) * sin(uv.y * 900.0);
+    col = mix(col, wc + col * 0.2, m * max(l * (1.0 - 0.35 * front) * (0.45 + 0.55 * trans), c.glitch) * (1.0 - c.exit_fade));
+    col += m * l * (1.0 - l) * 4.0 * vec3(0.95, 0.55, 0.22) * 0.55 * (1.0 - c.exit_fade);   // smouldering edge of the light
+    // The vignette is circular in pixels up to 16:9; wider frames stretch it so
+    // their side edges darken as a 16:9 frame's do.
+    vec2 vp = (uv - 0.5) * vec2(min(c.aspect, 16.0 / 9.0), 1.0);
+    col *= max(0.0, 1.0 - 0.55 * dot(vp, vp));
+    float caption = c.caption * (1.0 - c.exit_fade);
+    if (caption > 0.0) {
+        vec2 pixel = vec2(texel) + 0.5;
+        float along = (pixel.x - (resolution.x - c.bar_width) * 0.5) / c.bar_width;
+        float half_h = c.bar_thickness * 0.5;
+        float half_w = c.bar_width * 0.5;
+        float bar_x = abs(pixel.x - resolution.x * 0.5);
+        float on_bar = (1.0 - smoothstep(half_h - 0.5, half_h + 0.5, abs(pixel.y - c.bar_row)))
+                     * (1.0 - smoothstep(half_w - 0.5, half_w + 0.5, bar_x));
+        float fill;
+        if (c.progress >= 0.0) {
+            fill = clamp((c.progress - along) * c.bar_width + 0.5, 0.0, 1.0);
+        } else {
+            float head = fract(c.time * 0.45) * 1.5 - 0.25;
+            float offset = (along - head) / 0.14;
+            fill = exp(-offset * offset);
+        }
+        vec3 bar = mix(vec3(0.11, 0.11, 0.13), vec3(0.902, 0.361, 0.122), fill);   // track, ember #E65C1F
+        col = mix(col, bar, on_bar * caption);
+        ivec2 line = ivec2(texel.x, texel.y - int(c.line_row));
+        if (line.y >= 0 && line.y < textureSize(input3, 0).y) {
+            col = mix(col, vec3(0.62, 0.63, 0.67), texelFetch(input3, line, 0).r * caption);
+        }
+    }
+    uint grain_frame = uint(max(floor(c.time * 60.0), 0.0));
+    float grain = float(pcg(uint(texel.x) ^ pcg(uint(texel.y) ^ pcg(grain_frame)))) * (1.0 / 4294967296.0);
+    col += (grain - 0.5) * 0.018;
+    imageStore(result, texel, vec4(col, 1.0));
+}

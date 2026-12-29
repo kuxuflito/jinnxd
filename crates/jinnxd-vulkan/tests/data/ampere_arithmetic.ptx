@@ -1,0 +1,41 @@
+// Each of 32 invocations stores ten words from its lane t, at word 16t:
+// the high words of an unsigned and a signed 32x32 product plus an addend,
+// a negated 64-bit value, a 64-bit subtraction with borrow, the negation of
+// the 64-bit value the output buffer held at words 16t+6 and 16t+7, and a
+// multiply-add carried into a second multiply-add.
+.version 7.8
+.target sm_86
+.address_size 64
+
+.visible .entry arithmetic(.param .u64 out)
+{
+  .reg .b32 t, a, b, c, h, lo, hi, s0, s1;
+  .reg .b64 o, w, n, x;
+  ld.param.u64 o, [out];
+  cvta.to.global.u64 o, o;
+  mov.u32 t, %tid.x;
+  mul.wide.u32 w, t, 64;
+  add.s64 o, o, w;
+  ld.global.u64 x, [o+24];
+  mad.lo.u32 a, t, 0x9e3779b9, 0x7f4a7c15;
+  mad.lo.u32 b, t, 0x85ebca6b, 0xc2b2ae35;
+  xor.b32 c, a, b;
+  mad.hi.u32 h, a, b, c;
+  st.global.u32 [o], h;
+  mad.hi.s32 h, a, b, c;
+  st.global.u32 [o+4], h;
+  mov.b64 w, {a, b};
+  neg.s64 n, w;
+  st.global.u64 [o+8], n;
+  sub.cc.u32 s0, a, c;
+  subc.u32 s1, b, t;
+  st.global.u32 [o+16], s0;
+  st.global.u32 [o+20], s1;
+  neg.s64 n, x;
+  st.global.u64 [o+24], n;
+  mad.lo.cc.u32 lo, t, 3, 0xffffff00;
+  madc.lo.u32 hi, t, 5, 7;
+  st.global.u32 [o+32], lo;
+  st.global.u32 [o+36], hi;
+  ret;
+}

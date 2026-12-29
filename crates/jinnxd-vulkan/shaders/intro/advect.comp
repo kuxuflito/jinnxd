@@ -1,0 +1,12 @@
+#include "common.glsl"
+// input0: velocity, input1: advected field, input2: solid. Semi-Lagrangian
+// transport with per-channel dissipation; solid cells absorb the field.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+void main() {
+    ivec2 texel; vec2 uv;
+    if (!cell(imageSize(result), texel, uv)) return;
+    vec2 v = at(input0, uv).xy;
+    vec4 r = at(input1, uv - c.dt * v * vec2(1.0 / c.aspect, 1.0));
+    r /= 1.0 + c.dissipation * c.dt;
+    imageStore(result, texel, r * (1.0 - clamp(at(input2, uv).r * c.solid_decay, 0.0, 1.0)));
+}

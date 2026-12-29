@@ -1,0 +1,49 @@
+#version 450
+layout(local_size_x = 64) in;
+layout(set = 1, binding = 0, std430) readonly buffer Indices { uint words[]; } source;
+layout(set = 1, binding = 1, std430) writeonly buffer Rates { uint words[]; } outputRate;
+layout(set = 1, binding = 2, std430) readonly buffer Parameters {
+    uint sourceWidth, sourceHeight, width, height, tile, viewportCount;
+    // Each viewport holds a half-open pixel rectangle followed by its sixteen packed rates.
+    uint viewport[];
+} params;
+
+uint rateAt(uvec2 pos) {
+    uvec2 pixel = pos * params.tile;
+    uvec2 cell = pixel / 16u;
+    uint index = 0;
+    if (cell.x < params.sourceWidth && cell.y < params.sourceHeight) {
+        uint byteOffset = cell.x + cell.y * params.sourceWidth;
+        index = bitfieldExtract(source.words[byteOffset / 4u], int(byteOffset % 4u) * 8, 8);
+    }
+    if (index >= 16u) return 0u;
+    uint result = 0u;
+    bool selected = false;
+    for (uint i = 0; i < params.viewportCount; ++i) {
+        uint base = i * 6u;
+        if (params.viewportCount > 1u) {
+            uvec2 clipMin = uvec2(params.viewport[base], params.viewport[base + 1u]);
+            uvec2 clipMax = uvec2(params.viewport[base + 2u], params.viewport[base + 3u]);
+            if (any(greaterThanEqual(pixel, clipMax)) || any(lessThanEqual(pixel + params.tile, clipMin))) continue;
+        }
+        uint packed = params.viewport[base + 4u + index / 8u];
+        uint rate = bitfieldExtract(packed, int(index % 8u) * 4, 4);
+        // A single attachment texel cannot choose two different viewport rates.
+        if (selected && result != rate) return 0u;
+        selected = true;
+        result = rate;
+    }
+    return result;
+}
+void main() {
+    uint word = gl_GlobalInvocationID.x + gl_GlobalInvocationID.y * gl_NumWorkGroups.x * gl_WorkGroupSize.x;
+    uint first = 4u * word;
+    uint size = params.width * params.height;
+    if (first >= size) return;
+    uint rates = 0u;
+    for (uint i = 0u; i < 4u && first + i < size; ++i) {
+        uint offset = first + i;
+        rates |= rateAt(uvec2(offset % params.width, offset / params.width)) << (i * 8u);
+    }
+    outputRate.words[word] = rates;
+}

@@ -1,0 +1,10 @@
+#include "common.glsl"
+// input0: the dye one step before the current one, input1: the current dye.
+// The dye the frame shows, `step_fraction` of the way from the first to the
+// second.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+void main() {
+    ivec2 texel; vec2 uv;
+    if (!cell(imageSize(result), texel, uv)) return;
+    imageStore(result, texel, mix(at(input0, uv), at(input1, uv), c.step_fraction));
+}

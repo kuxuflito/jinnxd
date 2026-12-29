@@ -1,0 +1,82 @@
+; Compute samples array element one, writes storage image element one and a buffer.
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %main "main" %global
+OpExecutionMode %main LocalSize 1 1 1
+OpDecorate %global BuiltIn GlobalInvocationId
+OpDecorate %input DescriptorSet 2
+OpDecorate %input Binding 7
+OpDecorate %output DescriptorSet 1
+OpDecorate %output Binding 3
+OpDecorate %values DescriptorSet 3
+OpDecorate %values Binding 11
+OpDecorate %words ArrayStride 4
+OpDecorate %buffer Block
+OpMemberDecorate %buffer 0 Offset 0
+OpDecorate %params Block
+OpMemberDecorate %params 0 Offset 0
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%uint = OpTypeInt 32 0
+%int = OpTypeInt 32 1
+%float = OpTypeFloat 32
+%u3 = OpTypeVector %uint 3
+%i2 = OpTypeVector %int 2
+%f2 = OpTypeVector %float 2
+%f4 = OpTypeVector %float 4
+%zero = OpConstant %uint 0
+%one = OpConstant %uint 1
+%two = OpConstant %uint 2
+%width = OpConstant %uint 16
+%half = OpConstant %float 0.5
+%fzero = OpConstant %float 0
+%scale = OpConstant %float 255
+%coord = OpConstantComposite %f2 %half %half
+%sample_image = OpTypeImage %float 2D 0 0 0 1 Unknown
+%sampled = OpTypeSampledImage %sample_image
+%sample_array = OpTypeArray %sampled %two
+%sample_ptr = OpTypePointer UniformConstant %sample_array
+%sample_element = OpTypePointer UniformConstant %sampled
+%input = OpVariable %sample_ptr UniformConstant
+%storage_image = OpTypeImage %float 2D 0 0 0 2 Rgba8
+%storage_array = OpTypeArray %storage_image %two
+%storage_ptr = OpTypePointer UniformConstant %storage_array
+%storage_element = OpTypePointer UniformConstant %storage_image
+%output = OpVariable %storage_ptr UniformConstant
+%words = OpTypeRuntimeArray %uint
+%buffer = OpTypeStruct %words
+%buffer_ptr = OpTypePointer StorageBuffer %buffer
+%word_ptr = OpTypePointer StorageBuffer %uint
+%values = OpVariable %buffer_ptr StorageBuffer
+%params = OpTypeStruct %uint
+%params_ptr = OpTypePointer PushConstant %params
+%push_word = OpTypePointer PushConstant %uint
+%push = OpVariable %params_ptr PushConstant
+%global_ptr = OpTypePointer Input %u3
+%global = OpVariable %global_ptr Input
+%main = OpFunction %void None %fn
+%entry = OpLabel
+%gid = OpLoad %u3 %global
+%x = OpCompositeExtract %uint %gid 0
+%y = OpCompositeExtract %uint %gid 1
+%ix = OpBitcast %int %x
+%iy = OpBitcast %int %y
+%xy = OpCompositeConstruct %i2 %ix %iy
+%selected = OpAccessChain %sample_element %input %one
+%texture = OpLoad %sampled %selected
+%pixel = OpImageSampleExplicitLod %f4 %texture %coord Lod %fzero
+%destination = OpAccessChain %storage_element %output %one
+%image = OpLoad %storage_image %destination
+OpImageWrite %image %xy %pixel
+%green = OpCompositeExtract %float %pixel 1
+%scaled = OpFMul %float %green %scale
+%converted = OpConvertFToU %uint %scaled
+%parameter = OpAccessChain %push_word %push %zero
+%add = OpLoad %uint %parameter
+%value = OpIAdd %uint %converted %add
+%row = OpIMul %uint %y %width
+%index = OpIAdd %uint %row %x
+%word = OpAccessChain %word_ptr %values %zero %index
+OpStore %word %value
+OpReturn
+OpFunctionEnd

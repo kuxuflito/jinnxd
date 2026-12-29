@@ -1,0 +1,34 @@
+; Two 32-bit specialization values written to native storage.
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %main "main"
+OpExecutionMode %main LocalSize 1 1 1
+OpDecorate %integer SpecId 0
+OpDecorate %metric SpecId 1
+OpDecorate %output DescriptorSet 0
+OpDecorate %output Binding 0
+OpDecorate %Output BufferBlock
+OpMemberDecorate %Output 0 Offset 0
+OpDecorate %Array ArrayStride 4
+%void = OpTypeVoid
+%function = OpTypeFunction %void
+%uint = OpTypeInt 32 0
+%float = OpTypeFloat 32
+%Array = OpTypeRuntimeArray %uint
+%Output = OpTypeStruct %Array
+%output_pointer = OpTypePointer Uniform %Output
+%word_pointer = OpTypePointer Uniform %uint
+%output = OpVariable %output_pointer Uniform
+%zero = OpConstant %uint 0
+%one = OpConstant %uint 1
+%integer = OpSpecConstant %uint 0
+%metric = OpSpecConstant %float 0
+%main = OpFunction %void None %function
+%entry = OpLabel
+%metric_bits = OpBitcast %uint %metric
+%first = OpAccessChain %word_pointer %output %zero %zero
+%second = OpAccessChain %word_pointer %output %zero %one
+OpStore %first %integer
+OpStore %second %metric_bits
+OpReturn
+OpFunctionEnd

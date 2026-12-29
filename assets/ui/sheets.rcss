@@ -1,0 +1,68 @@
+/* The library stays in view, dimmed, under its sheets. */
+.sheet-dim { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #000000a6; }
+
+/* The panels that slide in from the sides: the menu from the left, a game's details from the right. */
+.panel { box-sizing: border-box; position: absolute; top: 0; height: 100%; display: flex; flex-direction: column; padding: 32dp 36dp 0; background-color: #0a0a0d; transition: transform 0.18s cubic-out; }
+.panel.menu { left: 0; width: 620dp; border-right: 2dp #a3a5af70; transform: translateX(-620dp); }
+.panel.details { right: 0; width: 470dp; border-left: 2dp #a3a5af70; transform: translateX(470dp); }
+.open .panel.menu, .open .panel.details { transform: translateX(0dp); }
+.panel-row { display: flex; }
+.panel-group { margin-bottom: 22dp; }
+.panel-rows { flex: 0 1 auto; min-height: 0dp; overflow-y: auto; }
+.control.panel-item { display: flex; align-items: center; flex: 1 1 0dp; min-width: 0dp; height: 52dp; margin: 0 0 6dp; padding: 0 18dp; font-size: 19dp; white-space: nowrap; }
+.control.panel-item.second { margin-left: 6dp; }
+.control.panel-item.icon-only { flex: 0 0 60dp; width: 60dp; padding: 0; justify-content: center; }
+.icon-only .action-icon { margin-right: 0; }
+.panel-text { flex: 1 1 0dp; min-width: 0dp; overflow: hidden; text-overflow: ellipsis; }
+.panel-value { flex: 0 0 auto; display: flex; align-items: center; margin-left: 14dp; color: #adafb9; font-size: 16dp; }
+.panel-value svg { display: block; width: 26dp; height: 26dp; margin-left: 10dp; }
+.selected .panel-value { color: #24252c; }
+.panel-hints { display: flex; align-items: center; height: 56dp; margin-top: auto; font-size: 15dp; }
+.panel-hint { display: flex; align-items: center; margin-right: 22dp; }
+.panel-hint svg { display: block; width: 24dp; height: 24dp; margin-left: 8dp; }
+.selected .action-icon.gold { image-color: #0b0b0e; }
+.panel.details .series { font-family: Cinzel; font-size: 16dp; line-height: 24dp; color: #d6d6dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel.details .details-title { font-family: Cinzel; font-size: 28dp; line-height: 34dp; }
+.panel.details .details-title .marquee { white-space: normal; }
+.panel.details .played { display: flex; align-items: center; margin: 10dp 0 16dp; color: #c9cad1; font-size: 16dp; white-space: nowrap; }
+.panel.details .played-icon { display: block; width: 20dp; height: 20dp; margin-right: 8dp; image-color: #c9cad1; }
+.panel.details .last-played { margin-left: 16dp; }
+.details-modes { display: flex; align-items: center; margin-bottom: 24dp; color: #dcdce2; font-size: 16dp; }
+.details-modes svg { display: block; width: 24dp; height: 24dp; margin-right: 9dp; }
+.details-modes span { display: block; margin-right: 16dp; }
+.details .prep-reason, .details .operation-error { margin: -8dp 0 16dp; font-size: 16dp; }
+.prep-rows { margin-top: 14dp; }
+.prep-row { display: flex; align-items: center; height: 20dp; margin: 8dp 0; font-size: 20dp; }
+.prep-label { width: 150dp; }
+.prep-row .bar { flex: 1; height: 12dp; margin: 0 18dp; background-color: #1e1f26; }
+.prep-row .fill { height: 12dp; background-color: #7cc4f5; }
+.prep-row.muted .fill { background-color: #393b46; }
+.prep-count { width: 260dp; text-align: right; color: #b9bbc4; font-size: 18dp; }
+.prep-reason { display: flex; align-items: center; margin-top: 10dp; color: #ffb352; font-size: 20dp; }
+.prep-reason svg { width: 22dp; height: 22dp; margin-right: 10dp; }
+.prep-reason.failed { color: #ef7a6a; }
+.prep-jobs { margin-top: 22dp; height: 400dp; overflow-y: auto; }
+.prep-job { display: flex; align-items: center; padding: 10dp 20dp; }
+.prep-job svg { width: 26dp; height: 26dp; margin-right: 14dp; flex-shrink: 0; }
+.prep-job-name { flex: 1; }
+.prep-job-status { color: #b9bbc4; font-size: 18dp; margin-left: 14dp; }
+.prep-job.selected .prep-job-status { color: #0b0b0e; }
+.mini { display: block; width: 160dp; height: 8dp; margin-left: 18dp; background-color: #17181e; }
+.mini-fill { display: block; height: 8dp; background-color: #7cc4f5; }
+.prep-job.selected .mini { background-color: #f29a6e; }
+.prep-job.selected .mini-fill { background-color: #0b0b0e; }
+
+/* Compact launch prompts (stop precompiling / not fully precompiled): size to content instead of the
+   fixed 610dp sheet height, and stack the two actions full-width instead of side by side. */
+.sheet.launch-prompt { height: auto; margin-top: -180dp; padding-bottom: 72dp; }
+.launch-reason { margin-top: 16dp; font-size: 20dp; color: #f2f2f4; }
+.launch-actions { margin-top: 18dp; }
+.launch-actions .control { text-align: center; }
+
+/* The local servers scroll in a fixed box under the title. */
+.server-actions { margin-top: 24dp; height: 420dp; overflow-y: auto; }
+
+/* Problems place three actions on each line. */
+.choice-message { margin-top: 22dp; height: 230dp; font-size: 22dp; line-height: 1.4; }
+.choice-actions { display: flex; flex-wrap: wrap; }
+.choice-actions .control { width: 31.3%; margin: 5dp 1%; font-size: 20dp; text-align: center; }

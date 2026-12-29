@@ -1,0 +1,55 @@
+[package]
+name = "jinnxd-host"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+jinnxd-gpu = { path = "../jinnxd-gpu" }
+jinnxd-services = { path = "../jinnxd-services" }
+jinnxd-diagnostics = { path = "../jinnxd-diagnostics", optional = true }
+jinnxd-audio = { path = "../jinnxd-audio", optional = true }
+jinnxd-ipc = { path = "../jinnxd-ipc" }
+jinnxd-kernel = { path = "../jinnxd-kernel" }
+jinnxd-common = { path = "../jinnxd-common" }
+jinnxd-content = { path = "../jinnxd-content" }
+jinnxd-vulkan = { path = "../jinnxd-vulkan" }
+jinnxd-rmlui = { path = "../jinnxd-rmlui", optional = true, features = ["native"] }
+ash = "0.38"
+raw-window-handle = "0.6.2"
+ctrlc = "3.5.2"
+rspirv = "0.13"
+sdl3 = { version = "0.20.0", features = ["build-from-source-static", "hidapi", "raw-window-handle", "ash"] }
+sdl3-sys = { version = "0.7.2", features = ["no-sdl-audio", "no-sdl-gpu", "no-sdl-render", "no-sdl-camera", "no-sdl-dialog", "no-sdl-tray"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+crc32fast = "1"
+log = "0.4"
+libloading = "0.8.9"
+unicode-segmentation = "=1.13.3"
+ureq.workspace = true
+url = "=2.5.8"
+chrono = { version = "0.4", default-features = false, features = ["clock"], optional = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Performance", "Win32_System_Threading"] }
+
+[features]
+rmlui = ["dep:jinnxd-rmlui", "dep:jinnxd-diagnostics", "jinnxd-diagnostics/saves", "dep:jinnxd-audio", "dep:chrono"]
+test-support = ["jinnxd-vulkan/fault-injection", "jinnxd-rmlui?/inspect"]
+
+[dev-dependencies]
+jinnxd-memory = { path = "../jinnxd-memory" }
+jinnxd-vulkan = { path = "../jinnxd-vulkan", features = ["fault-injection"] }
+
+[[test]]
+name = "guest_presentation"
+harness = false
+
+[lints]
+workspace = true

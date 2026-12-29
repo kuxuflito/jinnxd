@@ -1,0 +1,3951 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Shaderc over Glslang; 11
+; Bound: 10630
+; Schema: 0
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %4 "main" %gl_GlobalInvocationID
+               OpExecutionMode %4 LocalSize 8 8 1
+               OpDecorate %_struct_2005 Block
+               OpMemberDecorate %_struct_2005 0 Offset 0
+               OpMemberDecorate %_struct_2005 1 Offset 4
+               OpMemberDecorate %_struct_2005 2 Offset 8
+               OpMemberDecorate %_struct_2005 3 Offset 12
+               OpMemberDecorate %_struct_2005 4 Offset 16
+               OpMemberDecorate %_struct_2005 5 Offset 20
+               OpDecorate %2007 Binding 0
+               OpDecorate %2007 DescriptorSet 0
+               OpDecorate %_runtimearr_uint ArrayStride 4
+               OpDecorate %_struct_2452 Block
+               OpMemberDecorate %_struct_2452 0 NonReadable
+               OpMemberDecorate %_struct_2452 0 Offset 0
+               OpDecorate %2454 NonReadable
+               OpDecorate %2454 Binding 2
+               OpDecorate %2454 DescriptorSet 0
+               OpDecorate %gl_GlobalInvocationID BuiltIn GlobalInvocationId
+               OpDecorate %_runtimearr_v4uint ArrayStride 16
+               OpDecorate %_struct_3128 Block
+               OpMemberDecorate %_struct_3128 0 NonWritable
+               OpMemberDecorate %_struct_3128 0 Offset 0
+               OpDecorate %3130 NonWritable
+               OpDecorate %3130 Binding 1
+               OpDecorate %3130 DescriptorSet 0
+               OpDecorate %gl_WorkGroupSize BuiltIn WorkgroupSize
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+     %v4uint = OpTypeVector %uint 4
+%_ptr_Function_v4uint = OpTypePointer Function %v4uint
+%_ptr_Function_uint = OpTypePointer Function %uint
+     %v2uint = OpTypeVector %uint 2
+     %uint_8 = OpConstant %uint 8
+%_arr_uint_uint_8 = OpTypeArray %uint %uint_8
+%_ptr_Function__arr_uint_uint_8 = OpTypePointer Function %_arr_uint_uint_8
+       %bool = OpTypeBool
+        %int = OpTypeInt 32 1
+%_ptr_Function_int = OpTypePointer Function %int
+      %v4int = OpTypeVector %int 4
+     %uint_0 = OpConstant %uint 0
+      %int_5 = OpConstant %int 5
+    %uint_31 = OpConstant %uint 31
+     %uint_3 = OpConstant %uint 3
+     %uint_1 = OpConstant %uint 1
+    %uint_32 = OpConstant %uint 32
+     %uint_2 = OpConstant %uint 2
+     %uint_5 = OpConstant %uint 5
+      %int_1 = OpConstant %int 1
+      %int_0 = OpConstant %int 0
+     %uint_4 = OpConstant %uint 4
+     %uint_7 = OpConstant %uint 7
+      %int_2 = OpConstant %int 2
+%_arr_uint_uint_5 = OpTypeArray %uint %uint_5
+%_ptr_Function__arr_uint_uint_5 = OpTypePointer Function %_arr_uint_uint_5
+%_arr_uint_uint_3 = OpTypeArray %uint %uint_3
+%_ptr_Function__arr_uint_uint_3 = OpTypePointer Function %_arr_uint_uint_3
+      %int_3 = OpConstant %int 3
+      %int_4 = OpConstant %int 4
+      %int_7 = OpConstant %int 7
+        %662 = OpConstantComposite %_arr_uint_uint_5 %uint_0 %uint_2 %uint_4 %uint_5 %uint_7
+        %741 = OpConstantComposite %_arr_uint_uint_3 %uint_0 %uint_3 %uint_5
+   %uint_255 = OpConstant %uint 255
+      %false = OpConstantFalse %bool
+    %uint_11 = OpConstant %uint 11
+   %uint_128 = OpConstant %uint 128
+   %uint_511 = OpConstant %uint 511
+   %uint_508 = OpConstant %uint 508
+  %uint_1024 = OpConstant %uint 1024
+   %uint_512 = OpConstant %uint 512
+    %uint_15 = OpConstant %uint 15
+   %uint_448 = OpConstant %uint 448
+   %uint_256 = OpConstant %uint 256
+     %uint_6 = OpConstant %uint 6
+     %uint_9 = OpConstant %uint 9
+    %uint_12 = OpConstant %uint 12
+    %uint_10 = OpConstant %uint 10
+      %int_9 = OpConstant %int 9
+%_arr_uint_uint_6 = OpTypeArray %uint %uint_6
+    %uint_19 = OpConstant %uint 19
+    %uint_23 = OpConstant %uint 23
+       %1072 = OpConstantComposite %_arr_uint_uint_6 %uint_9 %uint_11 %uint_15 %uint_19 %uint_23 %uint_31
+%_ptr_Function__arr_uint_uint_6 = OpTypePointer Function %_arr_uint_uint_6
+       %1080 = OpConstantComposite %_arr_uint_uint_6 %uint_1 %uint_2 %uint_3 %uint_4 %uint_5 %uint_7
+    %uint_21 = OpConstant %uint 21
+%_arr_uint_uint_21 = OpTypeArray %uint %uint_21
+   %uint_191 = OpConstant %uint 191
+   %uint_159 = OpConstant %uint 159
+   %uint_127 = OpConstant %uint 127
+    %uint_95 = OpConstant %uint 95
+    %uint_79 = OpConstant %uint 79
+    %uint_63 = OpConstant %uint 63
+    %uint_47 = OpConstant %uint 47
+    %uint_39 = OpConstant %uint 39
+       %1122 = OpConstantComposite %_arr_uint_uint_21 %uint_255 %uint_191 %uint_159 %uint_127 %uint_95 %uint_79 %uint_63 %uint_47 %uint_39 %uint_31 %uint_23 %uint_19 %uint_15 %uint_11 %uint_9 %uint_7 %uint_5 %uint_4 %uint_3 %uint_2 %uint_1
+%_ptr_Function__arr_uint_uint_21 = OpTypePointer Function %_arr_uint_uint_21
+   %uint_204 = OpConstant %uint 204
+    %uint_93 = OpConstant %uint 93
+   %uint_278 = OpConstant %uint 278
+    %uint_44 = OpConstant %uint 44
+    %uint_22 = OpConstant %uint 22
+      %int_6 = OpConstant %int 6
+   %uint_113 = OpConstant %uint 113
+    %uint_54 = OpConstant %uint 54
+   %uint_268 = OpConstant %uint 268
+    %uint_26 = OpConstant %uint 26
+    %uint_13 = OpConstant %uint 13
+       %true = OpConstantTrue %bool
+    %int_128 = OpConstant %int 128
+     %int_63 = OpConstant %int 63
+     %int_32 = OpConstant %int 32
+     %int_64 = OpConstant %int 64
+      %int_8 = OpConstant %int 8
+     %int_16 = OpConstant %int 16
+     %int_24 = OpConstant %int 24
+%_arr_int_uint_8 = OpTypeArray %int %uint_8
+%_ptr_Function__arr_int_uint_8 = OpTypePointer Function %_arr_int_uint_8
+    %int_255 = OpConstant %int 255
+    %int_192 = OpConstant %int 192
+       %1895 = OpConstantComposite %_arr_uint_uint_3 %uint_0 %uint_32 %uint_63
+    %uint_16 = OpConstant %uint 16
+       %1903 = OpConstantComposite %_arr_uint_uint_5 %uint_0 %uint_16 %uint_32 %uint_47 %uint_63
+    %uint_50 = OpConstant %uint 50
+    %uint_69 = OpConstant %uint 69
+    %uint_28 = OpConstant %uint 28
+    %uint_66 = OpConstant %uint 66
+%_arr_uint_uint_32 = OpTypeArray %uint %uint_32
+%_struct_2005 = OpTypeStruct %uint %uint %uint %uint %uint %uint
+%_ptr_Uniform__struct_2005 = OpTypePointer Uniform %_struct_2005
+       %2007 = OpVariable %_ptr_Uniform__struct_2005 Uniform
+%_ptr_Uniform_uint = OpTypePointer Uniform %uint
+     %int_15 = OpConstant %int 15
+     %int_17 = OpConstant %int 17
+     %int_14 = OpConstant %int 14
+     %int_10 = OpConstant %int 10
+%_runtimearr_uint = OpTypeRuntimeArray %uint
+%_struct_2452 = OpTypeStruct %_runtimearr_uint
+%_ptr_StorageBuffer__struct_2452 = OpTypePointer StorageBuffer %_struct_2452
+       %2454 = OpVariable %_ptr_StorageBuffer__struct_2452 StorageBuffer
+%_ptr_StorageBuffer_uint = OpTypePointer StorageBuffer %uint
+%_arr_uint_uint_4 = OpTypeArray %uint %uint_4
+%_ptr_Function__arr_uint_uint_4 = OpTypePointer Function %_arr_uint_uint_4
+       %2559 = OpConstantComposite %_arr_uint_uint_4 %uint_0 %uint_0 %uint_0 %uint_0
+    %uint_17 = OpConstant %uint 17
+    %uint_29 = OpConstant %uint 29
+    %uint_24 = OpConstant %uint 24
+       %2980 = OpConstantComposite %v4uint %uint_0 %uint_8 %uint_16 %uint_24
+    %int_257 = OpConstant %int 257
+  %int_32768 = OpConstant %int 32768
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%gl_GlobalInvocationID = OpVariable %_ptr_Input_v3uint Input
+%_runtimearr_v4uint = OpTypeRuntimeArray %v4uint
+%_struct_3128 = OpTypeStruct %_runtimearr_v4uint
+%_ptr_StorageBuffer__struct_3128 = OpTypePointer StorageBuffer %_struct_3128
+       %3130 = OpVariable %_ptr_StorageBuffer__struct_3128 StorageBuffer
+%_ptr_StorageBuffer_v4uint = OpTypePointer StorageBuffer %v4uint
+%gl_WorkGroupSize = OpConstantComposite %v3uint %uint_8 %uint_8 %uint_1
+%_ptr_Function__arr_uint_uint_32 = OpTypePointer Function %_arr_uint_uint_32
+       %9679 = OpUndef %v4int
+       %9903 = OpUndef %bool
+  %uint_2047 = OpConstant %uint 2047
+  %uint_1023 = OpConstant %uint 1023
+      %10614 = OpConstantComposite %v4uint %uint_255 %uint_255 %uint_255 %uint_255
+      %10615 = OpConstantComposite %v4int %int_0 %int_0 %int_0 %int_0
+      %10616 = OpConstantComposite %v4int %int_255 %int_255 %int_255 %int_255
+          %4 = OpFunction %void None %3
+          %5 = OpLabel
+       %1992 = OpVariable %_ptr_Function__arr_uint_uint_32 Function
+       %1852 = OpVariable %_ptr_Function__arr_uint_uint_8 Function
+       %1182 = OpVariable %_ptr_Function__arr_uint_uint_8 Function
+       %8413 = OpVariable %_ptr_Function__arr_uint_uint_8 Function
+       %8255 = OpVariable %_ptr_Function__arr_uint_uint_3 Function
+       %8256 = OpVariable %_ptr_Function__arr_uint_uint_5 Function
+       %8116 = OpVariable %_ptr_Function__arr_uint_uint_3 Function
+       %8123 = OpVariable %_ptr_Function__arr_uint_uint_3 Function
+       %7714 = OpVariable %_ptr_Function__arr_uint_uint_5 Function
+       %7048 = OpVariable %_ptr_Function_v4uint Function
+       %7055 = OpVariable %_ptr_Function_v4uint Function
+       %7059 = OpVariable %_ptr_Function_v4uint Function
+       %7063 = OpVariable %_ptr_Function_v4uint Function
+       %7067 = OpVariable %_ptr_Function_v4uint Function
+       %7071 = OpVariable %_ptr_Function_v4uint Function
+       %7076 = OpVariable %_ptr_Function__arr_uint_uint_5 Function
+       %7077 = OpVariable %_ptr_Function_v4uint Function
+       %7086 = OpVariable %_ptr_Function_v4uint Function
+       %7090 = OpVariable %_ptr_Function_v4uint Function
+       %7094 = OpVariable %_ptr_Function_v4uint Function
+       %7099 = OpVariable %_ptr_Function__arr_uint_uint_3 Function
+       %7100 = OpVariable %_ptr_Function_v4uint Function
+       %6414 = OpVariable %_ptr_Function__arr_int_uint_8 Function
+       %6416 = OpVariable %_ptr_Function__arr_uint_uint_8 Function
+       %6168 = OpVariable %_ptr_Function__arr_uint_uint_3 Function
+       %6175 = OpVariable %_ptr_Function__arr_uint_uint_3 Function
+       %5766 = OpVariable %_ptr_Function__arr_uint_uint_5 Function
+       %5100 = OpVariable %_ptr_Function_v4uint Function
+       %5107 = OpVariable %_ptr_Function_v4uint Function
+       %5111 = OpVariable %_ptr_Function_v4uint Function
+       %5115 = OpVariable %_ptr_Function_v4uint Function
+       %5119 = OpVariable %_ptr_Function_v4uint Function
+       %5123 = OpVariable %_ptr_Function_v4uint Function
+       %5128 = OpVariable %_ptr_Function__arr_uint_uint_5 Function
+       %5129 = OpVariable %_ptr_Function_v4uint Function
+       %5138 = OpVariable %_ptr_Function_v4uint Function
+       %5142 = OpVariable %_ptr_Function_v4uint Function
+       %5146 = OpVariable %_ptr_Function_v4uint Function
+       %5151 = OpVariable %_ptr_Function__arr_uint_uint_3 Function
+       %5152 = OpVariable %_ptr_Function_v4uint Function
+       %4778 = OpVariable %_ptr_Function__arr_uint_uint_21 Function
+       %4803 = OpVariable %_ptr_Function__arr_uint_uint_8 Function
+       %3821 = OpVariable %_ptr_Function__arr_uint_uint_6 Function
+       %3822 = OpVariable %_ptr_Function__arr_uint_uint_6 Function
+       %3238 = OpVariable %_ptr_Function__arr_uint_uint_4 Function
+       %3268 = OpVariable %_ptr_Function_v4uint Function
+       %3273 = OpVariable %_ptr_Function_v4uint Function
+       %3332 = OpVariable %_ptr_Function_v4uint Function
+       %3333 = OpVariable %_ptr_Function_v4uint Function
+       %3339 = OpVariable %_ptr_Function_v4uint Function
+               OpSelectionMerge %3154 None
+               OpSwitch %uint_0 %3155
+       %3155 = OpLabel
+       %3063 = OpLoad %v3uint %gl_GlobalInvocationID
+       %3065 = OpCompositeExtract %uint %3063 0
+       %3066 = OpAccessChain %_ptr_Uniform_uint %2007 %int_2
+       %3067 = OpLoad %uint %3066
+       %3068 = OpUGreaterThanEqual %bool %3065 %3067
+       %3069 = OpLogicalNot %bool %3068
+               OpSelectionMerge %3071 None
+               OpBranchConditional %3069 %3070 %3071
+       %3070 = OpLabel
+       %3073 = OpCompositeExtract %uint %3063 1
+       %3074 = OpAccessChain %_ptr_Uniform_uint %2007 %int_3
+       %3075 = OpLoad %uint %3074
+       %3076 = OpUGreaterThanEqual %bool %3073 %3075
+               OpBranch %3071
+       %3071 = OpLabel
+       %3077 = OpPhi %bool %3068 %3155 %3076 %3070
+               OpSelectionMerge %3079 None
+               OpBranchConditional %3077 %3078 %3079
+       %3078 = OpLabel
+               OpBranch %3154
+       %3079 = OpLabel
+       %3083 = OpCompositeExtract %uint %3063 1
+       %3084 = OpAccessChain %_ptr_Uniform_uint %2007 %int_5
+       %3085 = OpLoad %uint %3084
+       %3086 = OpIMul %uint %3083 %3085
+       %3088 = OpAccessChain %_ptr_Uniform_uint %2007 %int_1
+       %3089 = OpLoad %uint %3088
+       %3090 = OpUGreaterThanEqual %bool %3086 %3089
+               OpSelectionMerge %3092 None
+               OpBranchConditional %3090 %3091 %3092
+       %3091 = OpLabel
+               OpBranch %3154
+       %3092 = OpLabel
+       %3097 = OpAccessChain %_ptr_Uniform_uint %2007 %int_4
+       %3098 = OpLoad %uint %3097
+       %3099 = OpIMul %uint %3065 %3098
+       %3102 = OpCompositeExtract %uint %3063 2
+       %3105 = OpIMul %uint %3102 %3089
+       %3106 = OpAccessChain %_ptr_Uniform_uint %2007 %int_0
+       %3107 = OpLoad %uint %3106
+       %3108 = OpIMul %uint %3105 %3107
+       %3114 = OpISub %uint %3107 %3099
+       %3117 = OpExtInst %uint %1 UMin %3114 %3098
+       %3121 = OpISub %uint %3089 %3086
+       %3124 = OpExtInst %uint %1 UMin %3121 %3085
+       %3133 = OpAccessChain %_ptr_Uniform_uint %2007 %int_3
+       %3134 = OpLoad %uint %3133
+       %3135 = OpIMul %uint %3102 %3134
+       %3138 = OpIAdd %uint %3135 %3083
+       %3141 = OpIMul %uint %3138 %3067
+       %3144 = OpIAdd %uint %3141 %3065
+       %3146 = OpAccessChain %_ptr_StorageBuffer_v4uint %3130 %int_0 %3144
+       %3147 = OpLoad %v4uint %3146
+               OpSelectionMerge %3802 None
+               OpSwitch %uint_0 %3342
+       %3342 = OpLabel
+               OpSelectionMerge %4035 None
+               OpSwitch %uint_0 %3826
+       %3826 = OpLabel
+       %4065 = OpCompositeExtract %uint %3147 0
+       %4093 = OpBitwiseAnd %uint %4065 %uint_2047
+       %3830 = OpBitwiseAnd %uint %4065 %uint_511
+       %3831 = OpIEqual %bool %3830 %uint_508
+               OpSelectionMerge %3852 None
+               OpBranchConditional %3831 %3832 %3852
+       %3832 = OpLabel
+       %3834 = OpBitwiseAnd %uint %4065 %uint_1024
+       %3835 = OpIEqual %bool %3834 %uint_0
+       %3836 = OpLogicalNot %bool %3835
+               OpSelectionMerge %3841 None
+               OpBranchConditional %3836 %3837 %3841
+       %3837 = OpLabel
+       %4128 = OpShiftRightLogical %uint %4065 %uint_11
+       %4138 = OpCompositeExtract %uint %3147 1
+       %4141 = OpShiftLeftLogical %uint %4138 %uint_21
+       %4143 = OpBitwiseOr %uint %4128 %4141
+       %4154 = OpBitwiseAnd %uint %4143 %uint_1
+       %3840 = OpIEqual %bool %4154 %uint_0
+               OpBranch %3841
+       %3841 = OpLabel
+       %3842 = OpPhi %bool %3835 %3832 %3840 %3837
+       %3843 = OpLogicalNot %bool %3842
+               OpSelectionMerge %3848 None
+               OpBranchConditional %3843 %3844 %3848
+       %3844 = OpLabel
+       %3846 = OpBitwiseAnd %uint %4065 %uint_512
+       %3847 = OpINotEqual %bool %3846 %uint_0
+               OpBranch %3848
+       %3848 = OpLabel
+       %3849 = OpPhi %bool %3842 %3841 %3847 %3844
+               OpSelectionMerge %3851 None
+               OpBranchConditional %3849 %3850 %3851
+       %3850 = OpLabel
+               OpBranch %4035
+       %3851 = OpLabel
+               OpBranch %4035
+       %3852 = OpLabel
+       %3854 = OpBitwiseAnd %uint %4065 %uint_15
+       %3855 = OpIEqual %bool %3854 %uint_0
+       %3856 = OpLogicalNot %bool %3855
+               OpSelectionMerge %3867 None
+               OpBranchConditional %3856 %3857 %3867
+       %3857 = OpLabel
+       %3859 = OpBitwiseAnd %uint %4065 %uint_3
+       %3860 = OpIEqual %bool %3859 %uint_0
+               OpSelectionMerge %3865 None
+               OpBranchConditional %3860 %3861 %3865
+       %3861 = OpLabel
+       %3863 = OpBitwiseAnd %uint %4065 %uint_448
+       %3864 = OpIEqual %bool %3863 %uint_448
+               OpBranch %3865
+       %3865 = OpLabel
+       %3866 = OpPhi %bool %3860 %3857 %3864 %3861
+               OpBranch %3867
+       %3867 = OpLabel
+       %3868 = OpPhi %bool %3855 %3852 %3866 %3865
+               OpSelectionMerge %3870 None
+               OpBranchConditional %3868 %3869 %3870
+       %3869 = OpLabel
+               OpBranch %4035
+       %3870 = OpLabel
+       %3872 = OpShiftRightLogical %uint %4093 %int_5
+       %3873 = OpBitwiseAnd %uint %3872 %uint_3
+       %3875 = OpShiftRightLogical %uint %4093 %int_7
+       %3876 = OpBitwiseAnd %uint %3875 %uint_3
+       %3878 = OpBitwiseAnd %uint %4065 %uint_3
+       %3879 = OpINotEqual %bool %3878 %uint_0
+               OpSelectionMerge %3937 None
+               OpBranchConditional %3879 %3880 %3908
+       %3908 = OpLabel
+       %3910 = OpBitwiseAnd %uint %4065 %uint_256
+       %3911 = OpIEqual %bool %3910 %uint_0
+               OpSelectionMerge %3928 None
+               OpBranchConditional %3911 %3912 %3917
+       %3917 = OpLabel
+       %3919 = OpBitwiseAnd %uint %4065 %uint_128
+       %3920 = OpINotEqual %bool %3919 %uint_0
+               OpSelectionMerge %3927 None
+               OpBranchConditional %3920 %3921 %3926
+       %3926 = OpLabel
+               OpBranch %3927
+       %3921 = OpLabel
+       %3923 = OpBitwiseAnd %uint %4065 %uint_32
+       %3924 = OpIEqual %bool %3923 %uint_0
+       %3925 = OpSelect %uint %3924 %uint_7 %uint_8
+               OpBranch %3927
+       %3927 = OpLabel
+       %9301 = OpPhi %uint %3925 %3921 %uint_9 %3926
+               OpBranch %3928
+       %3912 = OpLabel
+       %3914 = OpBitwiseAnd %uint %4065 %uint_128
+       %3915 = OpIEqual %bool %3914 %uint_0
+       %3916 = OpSelect %uint %3915 %uint_5 %uint_6
+               OpBranch %3928
+       %3928 = OpLabel
+       %9300 = OpPhi %uint %3916 %3912 %9301 %3927
+       %3930 = OpShiftRightLogical %uint %4093 %int_4
+       %3931 = OpBitwiseAnd %uint %3930 %uint_1
+       %3933 = OpShiftRightLogical %uint %4093 %int_2
+       %3934 = OpBitwiseAnd %uint %3933 %uint_3
+       %3935 = OpShiftLeftLogical %uint %3934 %int_1
+       %3936 = OpBitwiseOr %uint %3931 %3935
+               OpBranch %3937
+       %3880 = OpLabel
+       %3882 = OpBitwiseAnd %uint %4065 %uint_8
+       %3883 = OpIEqual %bool %3882 %uint_0
+               OpSelectionMerge %3900 None
+               OpBranchConditional %3883 %3884 %3889
+       %3889 = OpLabel
+       %3891 = OpBitwiseAnd %uint %4065 %uint_4
+       %3892 = OpIEqual %bool %3891 %uint_0
+               OpSelectionMerge %3899 None
+               OpBranchConditional %3892 %3893 %3894
+       %3894 = OpLabel
+       %3896 = OpBitwiseAnd %uint %4065 %uint_256
+       %3897 = OpIEqual %bool %3896 %uint_0
+       %3898 = OpSelect %uint %3897 %uint_3 %uint_4
+               OpBranch %3899
+       %3893 = OpLabel
+               OpBranch %3899
+       %3899 = OpLabel
+       %9299 = OpPhi %uint %uint_2 %3893 %3898 %3894
+               OpBranch %3900
+       %3884 = OpLabel
+       %3886 = OpBitwiseAnd %uint %4065 %uint_4
+       %3887 = OpIEqual %bool %3886 %uint_0
+       %3888 = OpSelect %uint %3887 %uint_0 %uint_1
+               OpBranch %3900
+       %3900 = OpLabel
+       %9298 = OpPhi %uint %3888 %3884 %9299 %3899
+       %3902 = OpShiftRightLogical %uint %4093 %int_4
+       %3903 = OpBitwiseAnd %uint %3902 %uint_1
+       %3906 = OpShiftLeftLogical %uint %3878 %int_1
+       %3907 = OpBitwiseOr %uint %3903 %3906
+               OpBranch %3937
+       %3937 = OpLabel
+       %9305 = OpPhi %uint %3907 %3900 %3936 %3928
+       %9297 = OpPhi %uint %9298 %3900 %9300 %3928
+               OpSelectionMerge %4001 None
+               OpSwitch %9297 %3939 0 %3948 1 %3955 2 %3962 3 %3969 4 %3977 5 %3985 6 %3990 7 %3995 8 %3998
+       %3998 = OpLabel
+               OpBranch %4001
+       %3995 = OpLabel
+               OpBranch %4001
+       %3990 = OpLabel
+       %3992 = OpIAdd %uint %3873 %uint_2
+               OpBranch %4001
+       %3985 = OpLabel
+       %3988 = OpIAdd %uint %3873 %uint_2
+               OpBranch %4001
+       %3977 = OpLabel
+       %3979 = OpBitwiseAnd %uint %3875 %uint_1
+       %3980 = OpIAdd %uint %3979 %uint_2
+       %3983 = OpIAdd %uint %3873 %uint_2
+               OpBranch %4001
+       %3969 = OpLabel
+       %3971 = OpIAdd %uint %3873 %uint_2
+       %3974 = OpBitwiseAnd %uint %3875 %uint_1
+       %3975 = OpIAdd %uint %3974 %uint_6
+               OpBranch %4001
+       %3962 = OpLabel
+       %3964 = OpIAdd %uint %3873 %uint_2
+       %3967 = OpIAdd %uint %3876 %uint_8
+               OpBranch %4001
+       %3955 = OpLabel
+       %3957 = OpIAdd %uint %3876 %uint_8
+       %3960 = OpIAdd %uint %3873 %uint_2
+               OpBranch %4001
+       %3948 = OpLabel
+       %3950 = OpIAdd %uint %3876 %uint_4
+       %3953 = OpIAdd %uint %3873 %uint_2
+               OpBranch %4001
+       %3939 = OpLabel
+       %3941 = OpIAdd %uint %3873 %uint_6
+       %3944 = OpShiftRightLogical %uint %4093 %int_9
+       %3945 = OpBitwiseAnd %uint %3944 %uint_3
+       %3946 = OpIAdd %uint %3945 %uint_6
+               OpBranch %4001
+       %4001 = OpLabel
+       %9383 = OpPhi %uint %3941 %3939 %3950 %3948 %3957 %3955 %3964 %3962 %3971 %3969 %3980 %3977 %uint_12 %3985 %3992 %3990 %uint_6 %3995 %uint_10 %3998
+       %9367 = OpPhi %uint %3946 %3939 %3953 %3948 %3960 %3955 %3967 %3962 %3975 %3969 %3983 %3977 %3988 %3985 %uint_12 %3990 %uint_10 %3995 %uint_6 %3998
+       %4003 = OpINotEqual %bool %9297 %uint_9
+               OpSelectionMerge %4008 None
+               OpBranchConditional %4003 %4004 %4008
+       %4004 = OpLabel
+       %4006 = OpBitwiseAnd %uint %4065 %uint_512
+       %4007 = OpINotEqual %bool %4006 %uint_0
+               OpBranch %4008
+       %4008 = OpLabel
+       %4009 = OpPhi %bool %4003 %4001 %4007 %4004
+               OpSelectionMerge %4021 None
+               OpBranchConditional %4009 %4011 %4016
+       %4016 = OpLabel
+       %4018 = OpISub %uint %9305 %uint_2
+               OpStore %3822 %1080
+       %4019 = OpAccessChain %_ptr_Function_uint %3822 %4018
+       %4020 = OpLoad %uint %4019
+               OpBranch %4021
+       %4011 = OpLabel
+       %4013 = OpISub %uint %9305 %uint_2
+               OpStore %3821 %1072
+       %4014 = OpAccessChain %_ptr_Function_uint %3821 %4013
+       %4015 = OpLoad %uint %4014
+               OpBranch %4021
+       %4021 = OpLabel
+       %9306 = OpPhi %uint %4015 %4011 %4020 %4016
+               OpSelectionMerge %4193 None
+               OpSwitch %uint_0 %4164
+       %4164 = OpLabel
+       %4166 = OpIAdd %uint %9306 %uint_1
+       %4170 = OpBitwiseAnd %uint %4166 %9306
+       %4171 = OpIEqual %bool %4170 %uint_0
+               OpSelectionMerge %4177 None
+               OpBranchConditional %4171 %4172 %4177
+       %4172 = OpLabel
+       %4174 = OpBitCount %int %9306
+       %4175 = OpBitcast %uint %4174
+               OpBranch %4193
+       %4177 = OpLabel
+       %4179 = OpUMod %uint %4166 %uint_3
+       %4180 = OpIEqual %bool %4179 %uint_0
+               OpSelectionMerge %4187 None
+               OpBranchConditional %4180 %4181 %4187
+       %4181 = OpLabel
+       %4183 = OpUDiv %uint %4166 %uint_3
+       %4184 = OpExtInst %int %1 FindILsb %4183
+       %4185 = OpBitcast %uint %4184
+               OpBranch %4193
+       %4187 = OpLabel
+       %4189 = OpUDiv %uint %4166 %uint_5
+       %4190 = OpExtInst %int %1 FindILsb %4189
+       %4191 = OpBitcast %uint %4190
+               OpBranch %4193
+       %4193 = OpLabel
+       %9308 = OpPhi %uint %uint_0 %4172 %uint_1 %4181 %uint_2 %4187
+       %9307 = OpPhi %uint %4175 %4172 %4185 %4181 %4191 %4187
+               OpSelectionMerge %4032 None
+               OpBranchConditional %4003 %4028 %4032
+       %4028 = OpLabel
+       %4030 = OpBitwiseAnd %uint %4065 %uint_1024
+       %4031 = OpINotEqual %bool %4030 %uint_0
+               OpBranch %4032
+       %4032 = OpLabel
+       %4033 = OpPhi %bool %4003 %4193 %4031 %4028
+               OpBranch %4035
+       %4035 = OpLabel
+       %9368 = OpPhi %uint %uint_0 %3850 %uint_0 %3851 %uint_0 %3869 %9383 %4032
+       %9352 = OpPhi %uint %uint_0 %3850 %uint_0 %3851 %uint_0 %3869 %9367 %4032
+       %9340 = OpPhi %uint %uint_0 %3850 %uint_0 %3851 %uint_0 %3869 %9308 %4032
+       %9328 = OpPhi %uint %uint_0 %3850 %uint_0 %3851 %uint_0 %3869 %9307 %4032
+       %9317 = OpPhi %bool %false %3850 %false %3851 %false %3869 %4033 %4032
+       %9316 = OpPhi %uint %uint_0 %3850 %uint_1 %3851 %uint_0 %3869 %uint_2 %4032
+       %3351 = OpIEqual %bool %9316 %uint_1
+               OpSelectionMerge %3378 None
+               OpBranchConditional %3351 %3352 %3378
+       %3352 = OpLabel
+       %3354 = OpCompositeExtract %uint %3147 2
+       %3355 = OpShiftRightLogical %uint %3354 %int_8
+       %3356 = OpBitwiseAnd %uint %3355 %uint_255
+       %3359 = OpShiftRightLogical %uint %3354 %int_24
+       %3360 = OpBitwiseAnd %uint %3359 %uint_255
+       %3361 = OpShiftLeftLogical %uint %3360 %int_8
+       %3362 = OpBitwiseOr %uint %3356 %3361
+       %3364 = OpCompositeExtract %uint %3147 3
+       %3365 = OpShiftRightLogical %uint %3364 %int_8
+       %3366 = OpBitwiseAnd %uint %3365 %uint_255
+       %3367 = OpShiftLeftLogical %uint %3366 %int_16
+       %3368 = OpBitwiseOr %uint %3362 %3367
+       %3371 = OpShiftRightLogical %uint %3364 %int_24
+       %3372 = OpBitwiseAnd %uint %3371 %uint_255
+       %3373 = OpShiftLeftLogical %uint %3372 %int_24
+       %3374 = OpBitwiseOr %uint %3368 %3373
+               OpBranch %4199
+       %4199 = OpLabel
+      %10461 = OpPhi %uint %uint_0 %3352 %4237 %4235
+       %4204 = OpULessThan %bool %10461 %3124
+               OpLoopMerge %4238 %4235 None
+               OpBranchConditional %4204 %4205 %4238
+       %4205 = OpLabel
+       %4211 = OpIAdd %uint %3086 %10461
+       %4214 = OpIMul %uint %4211 %3107
+       %4215 = OpIAdd %uint %3108 %4214
+       %4218 = OpIAdd %uint %4215 %3099
+               OpBranch %4219
+       %4219 = OpLabel
+      %10462 = OpPhi %uint %uint_0 %4205 %4233 %4225
+       %4224 = OpULessThan %bool %10462 %3117
+               OpLoopMerge %4234 %4225 None
+               OpBranchConditional %4224 %4225 %4234
+       %4225 = OpLabel
+       %4228 = OpIAdd %uint %4218 %10462
+       %4230 = OpAccessChain %_ptr_StorageBuffer_uint %2454 %int_0 %4228
+               OpStore %4230 %3374
+       %4233 = OpIAdd %uint %10462 %int_1
+               OpBranch %4219
+       %4234 = OpLabel
+               OpBranch %4235
+       %4235 = OpLabel
+       %4237 = OpIAdd %uint %10461 %int_1
+               OpBranch %4199
+       %4238 = OpLabel
+               OpBranch %3802
+       %3378 = OpLabel
+       %3380 = OpIEqual %bool %9316 %uint_0
+       %3381 = OpLogicalNot %bool %3380
+               OpSelectionMerge %3387 None
+               OpBranchConditional %3381 %3382 %3387
+       %3382 = OpLabel
+       %3386 = OpUGreaterThan %bool %9368 %3098
+               OpBranch %3387
+       %3387 = OpLabel
+       %3388 = OpPhi %bool %3380 %3378 %3386 %3382
+       %3389 = OpLogicalNot %bool %3388
+               OpSelectionMerge %3395 None
+               OpBranchConditional %3389 %3390 %3395
+       %3390 = OpLabel
+       %3394 = OpUGreaterThan %bool %9352 %3085
+               OpBranch %3395
+       %3395 = OpLabel
+       %3396 = OpPhi %bool %3388 %3387 %3394 %3390
+               OpSelectionMerge %3400 None
+               OpBranchConditional %3396 %3397 %3400
+       %3397 = OpLabel
+               OpBranch %4243
+       %4243 = OpLabel
+      %10458 = OpPhi %uint %uint_0 %3397 %4281 %4279
+       %4248 = OpULessThan %bool %10458 %3124
+               OpLoopMerge %4282 %4279 None
+               OpBranchConditional %4248 %4249 %4282
+       %4249 = OpLabel
+       %4255 = OpIAdd %uint %3086 %10458
+       %4258 = OpIMul %uint %4255 %3107
+       %4259 = OpIAdd %uint %3108 %4258
+       %4262 = OpIAdd %uint %4259 %3099
+               OpBranch %4263
+       %4263 = OpLabel
+      %10459 = OpPhi %uint %uint_0 %4249 %4277 %4269
+       %4268 = OpULessThan %bool %10459 %3117
+               OpLoopMerge %4278 %4269 None
+               OpBranchConditional %4268 %4269 %4278
+       %4269 = OpLabel
+       %4272 = OpIAdd %uint %4262 %10459
+       %4274 = OpAccessChain %_ptr_StorageBuffer_uint %2454 %int_0 %4272
+               OpStore %4274 %uint_0
+       %4277 = OpIAdd %uint %10459 %int_1
+               OpBranch %4263
+       %4278 = OpLabel
+               OpBranch %4279
+       %4279 = OpLabel
+       %4281 = OpIAdd %uint %10458 %int_1
+               OpBranch %4243
+       %4282 = OpLabel
+               OpBranch %3802
+       %3400 = OpLabel
+       %4313 = OpShiftRightLogical %uint %4065 %uint_11
+       %4323 = OpCompositeExtract %uint %3147 1
+       %4326 = OpShiftLeftLogical %uint %4323 %uint_21
+       %4328 = OpBitwiseOr %uint %4313 %4326
+       %4339 = OpBitwiseAnd %uint %4328 %uint_3
+       %3403 = OpIAdd %uint %4339 %uint_1
+       %3405 = OpIEqual %bool %3403 %uint_4
+       %3408 = OpLogicalAnd %bool %3405 %9317
+               OpSelectionMerge %3412 None
+               OpBranchConditional %3408 %3409 %3412
+       %3409 = OpLabel
+               OpBranch %4348
+       %4348 = OpLabel
+      %10455 = OpPhi %uint %uint_0 %3409 %4386 %4384
+       %4353 = OpULessThan %bool %10455 %3124
+               OpLoopMerge %4387 %4384 None
+               OpBranchConditional %4353 %4354 %4387
+       %4354 = OpLabel
+       %4360 = OpIAdd %uint %3086 %10455
+       %4363 = OpIMul %uint %4360 %3107
+       %4364 = OpIAdd %uint %3108 %4363
+       %4367 = OpIAdd %uint %4364 %3099
+               OpBranch %4368
+       %4368 = OpLabel
+      %10456 = OpPhi %uint %uint_0 %4354 %4382 %4374
+       %4373 = OpULessThan %bool %10456 %3117
+               OpLoopMerge %4383 %4374 None
+               OpBranchConditional %4373 %4374 %4383
+       %4374 = OpLabel
+       %4377 = OpIAdd %uint %4367 %10456
+       %4379 = OpAccessChain %_ptr_StorageBuffer_uint %2454 %int_0 %4377
+               OpStore %4379 %uint_0
+       %4382 = OpIAdd %uint %10456 %int_1
+               OpBranch %4368
+       %4383 = OpLabel
+               OpBranch %4384
+       %4384 = OpLabel
+       %4386 = OpIAdd %uint %10455 %int_1
+               OpBranch %4348
+       %4387 = OpLabel
+               OpBranch %3802
+       %3412 = OpLabel
+               OpStore %3238 %2559
+       %3414 = OpIEqual %bool %3403 %uint_1
+               OpSelectionMerge %3424 None
+               OpBranchConditional %3414 %3415 %3419
+       %3419 = OpLabel
+       %4479 = OpShiftRightLogical %uint %4065 %uint_13
+       %4492 = OpShiftLeftLogical %uint %4323 %uint_19
+       %4494 = OpBitwiseOr %uint %4479 %4492
+       %4505 = OpBitwiseAnd %uint %4494 %uint_1023
+       %4540 = OpShiftRightLogical %uint %4065 %uint_23
+       %4553 = OpShiftLeftLogical %uint %4323 %uint_9
+       %4555 = OpBitwiseOr %uint %4540 %4553
+       %4566 = OpBitwiseAnd %uint %4555 %uint_63
+               OpBranch %3424
+       %3415 = OpLabel
+       %4418 = OpShiftRightLogical %uint %4065 %uint_13
+       %4431 = OpShiftLeftLogical %uint %4323 %uint_19
+       %4433 = OpBitwiseOr %uint %4418 %4431
+       %4444 = OpBitwiseAnd %uint %4433 %uint_15
+       %3418 = OpAccessChain %_ptr_Function_uint %3238 %int_0
+               OpStore %3418 %4444
+               OpBranch %3424
+       %3424 = OpLabel
+      %10178 = OpPhi %uint %uint_0 %3415 %4505 %3419
+       %9400 = OpPhi %uint %uint_0 %3415 %4566 %3419
+       %3427 = OpSelect %uint %3414 %uint_17 %uint_29
+       %3429 = OpBitwiseAnd %uint %9400 %uint_3
+       %3432 = OpSelect %uint %9317 %uint_2 %uint_1
+       %3437 = OpIMul %uint %9368 %9352
+       %3439 = OpIMul %uint %3437 %3432
+               OpSelectionMerge %4604 None
+               OpSwitch %uint_0 %4576
+       %4576 = OpLabel
+       %4580 = OpIMul %uint %9328 %3439
+       %4583 = OpIEqual %bool %9340 %uint_1
+               OpSelectionMerge %4591 None
+               OpBranchConditional %4583 %4584 %4591
+       %4584 = OpLabel
+       %4587 = OpIMul %uint %3439 %uint_8
+       %4588 = OpIAdd %uint %4587 %uint_4
+       %4589 = OpUDiv %uint %4588 %uint_5
+       %4590 = OpIAdd %uint %4580 %4589
+               OpBranch %4604
+       %4591 = OpLabel
+       %4594 = OpIEqual %bool %9340 %uint_2
+               OpSelectionMerge %4602 None
+               OpBranchConditional %4594 %4595 %4602
+       %4595 = OpLabel
+       %4598 = OpIMul %uint %3439 %uint_7
+       %4599 = OpIAdd %uint %4598 %uint_2
+       %4600 = OpUDiv %uint %4599 %uint_3
+       %4601 = OpIAdd %uint %4580 %4600
+               OpBranch %4604
+       %4602 = OpLabel
+               OpBranch %4604
+       %4604 = OpLabel
+       %9404 = OpPhi %uint %4590 %4584 %4601 %4595 %4580 %4602
+       %3445 = OpUGreaterThanEqual %bool %9404 %uint_128
+               OpSelectionMerge %3449 None
+               OpBranchConditional %3445 %3446 %3449
+       %3446 = OpLabel
+               OpBranch %4610
+       %4610 = OpLabel
+      %10452 = OpPhi %uint %uint_0 %3446 %4648 %4646
+       %4615 = OpULessThan %bool %10452 %3124
+               OpLoopMerge %4649 %4646 None
+               OpBranchConditional %4615 %4616 %4649
+       %4616 = OpLabel
+       %4622 = OpIAdd %uint %3086 %10452
+       %4625 = OpIMul %uint %4622 %3107
+       %4626 = OpIAdd %uint %3108 %4625
+       %4629 = OpIAdd %uint %4626 %3099
+               OpBranch %4630
+       %4630 = OpLabel
+      %10453 = OpPhi %uint %uint_0 %4616 %4644 %4636
+       %4635 = OpULessThan %bool %10453 %3117
+               OpLoopMerge %4645 %4636 None
+               OpBranchConditional %4635 %4636 %4645
+       %4636 = OpLabel
+       %4639 = OpIAdd %uint %4629 %10453
+       %4641 = OpAccessChain %_ptr_StorageBuffer_uint %2454 %int_0 %4639
+               OpStore %4641 %uint_0
+       %4644 = OpIAdd %uint %10453 %int_1
+               OpBranch %4630
+       %4645 = OpLabel
+               OpBranch %4646
+       %4646 = OpLabel
+       %4648 = OpIAdd %uint %10452 %int_1
+               OpBranch %4610
+       %4649 = OpLabel
+               OpBranch %3802
+       %3449 = OpLabel
+       %3451 = OpINotEqual %bool %3429 %uint_0
+       %3453 = OpINotEqual %bool %3403 %uint_1
+       %3454 = OpLogicalAnd %bool %3451 %3453
+               OpSelectionMerge %3465 None
+               OpBranchConditional %3454 %3455 %3465
+       %3455 = OpLabel
+       %3457 = OpIEqual %bool %3403 %uint_2
+               OpSelectionMerge %3463 None
+               OpBranchConditional %3457 %3458 %3459
+       %3459 = OpLabel
+       %3461 = OpIEqual %bool %3403 %uint_3
+       %3462 = OpSelect %uint %3461 %uint_5 %uint_8
+               OpBranch %3463
+       %3458 = OpLabel
+               OpBranch %3463
+       %3463 = OpLabel
+       %9405 = OpPhi %uint %uint_2 %3458 %3462 %3459
+               OpBranch %3465
+       %3465 = OpLabel
+       %9406 = OpPhi %uint %uint_0 %3449 %9405 %3463
+       %3468 = OpSelect %uint %9317 %uint_2 %uint_0
+       %3470 = OpBitcast %int %3427
+       %3471 = OpISub %int %int_128 %3470
+       %3473 = OpBitcast %int %9404
+       %3474 = OpISub %int %3471 %3473
+       %3476 = OpBitcast %int %9406
+       %3477 = OpISub %int %3474 %3476
+       %3479 = OpBitcast %int %3468
+       %3480 = OpISub %int %3477 %3479
+       %3483 = OpExtInst %int %1 SMax %3480 %int_0
+       %3484 = OpBitcast %uint %3483
+       %3485 = OpIAdd %uint %3427 %3484
+               OpStore %3268 %3147
+               OpSelectionMerge %4709 None
+               OpSwitch %uint_0 %4658
+       %4658 = OpLabel
+       %4660 = OpIEqual %bool %3468 %uint_0
+       %4663 = OpUGreaterThanEqual %bool %3485 %uint_128
+       %4664 = OpLogicalOr %bool %4660 %4663
+               OpSelectionMerge %4666 None
+               OpBranchConditional %4664 %4665 %4666
+       %4665 = OpLabel
+               OpBranch %4709
+       %4666 = OpLabel
+       %4670 = OpISub %uint %uint_128 %3485
+       %4671 = OpExtInst %uint %1 UMin %3468 %4670
+       %4673 = OpShiftRightLogical %uint %3485 %int_5
+       %4675 = OpBitwiseAnd %uint %3485 %uint_31
+       %4677 = OpAccessChain %_ptr_Function_uint %3268 %4673
+       %4678 = OpLoad %uint %4677
+       %4680 = OpShiftRightLogical %uint %4678 %4675
+       %4682 = OpINotEqual %bool %4675 %uint_0
+       %4684 = OpULessThan %bool %4673 %uint_3
+       %4685 = OpLogicalAnd %bool %4682 %4684
+               OpSelectionMerge %4696 None
+               OpBranchConditional %4685 %4686 %4696
+       %4686 = OpLabel
+       %4688 = OpIAdd %uint %4673 %uint_1
+       %4689 = OpAccessChain %_ptr_Function_uint %3268 %4688
+       %4690 = OpLoad %uint %4689
+       %4692 = OpISub %uint %uint_32 %4675
+       %4693 = OpShiftLeftLogical %uint %4690 %4692
+       %4695 = OpBitwiseOr %uint %4680 %4693
+               OpBranch %4696
+       %4696 = OpLabel
+       %9408 = OpPhi %uint %4680 %4666 %4695 %4686
+       %4698 = OpIEqual %bool %4671 %uint_32
+               OpSelectionMerge %4707 None
+               OpBranchConditional %4698 %4699 %4701
+       %4701 = OpLabel
+       %4704 = OpShiftLeftLogical %uint %uint_1 %4671
+       %4705 = OpISub %uint %4704 %uint_1
+       %4706 = OpBitwiseAnd %uint %9408 %4705
+               OpBranch %4707
+       %4699 = OpLabel
+               OpBranch %4707
+       %4707 = OpLabel
+       %9409 = OpPhi %uint %9408 %4699 %4706 %4701
+               OpBranch %4709
+       %4709 = OpLabel
+       %9410 = OpPhi %uint %uint_0 %4665 %9409 %4707
+       %3492 = OpIAdd %uint %3485 %3468
+               OpSelectionMerge %3555 None
+               OpBranchConditional %3451 %3495 %3536
+       %3536 = OpLabel
+       %3538 = OpUGreaterThan %bool %3403 %uint_1
+               OpSelectionMerge %3554 None
+               OpBranchConditional %3538 %3539 %3554
+       %3539 = OpLabel
+               OpBranch %3540
+       %3540 = OpLabel
+       %9414 = OpPhi %uint %uint_0 %3539 %3552 %3545
+       %3544 = OpULessThan %bool %9414 %3403
+               OpLoopMerge %3553 %3545 None
+               OpBranchConditional %3544 %3545 %3553
+       %3545 = OpLabel
+       %3548 = OpShiftRightLogical %uint %9400 %int_2
+       %3549 = OpAccessChain %_ptr_Function_uint %3238 %9414
+               OpStore %3549 %3548
+       %3552 = OpIAdd %uint %9414 %int_1
+               OpBranch %3540
+       %3553 = OpLabel
+               OpBranch %3554
+       %3554 = OpLabel
+               OpBranch %3555
+       %3495 = OpLabel
+               OpStore %3273 %3147
+               OpSelectionMerge %4770 None
+               OpSwitch %uint_0 %4719
+       %4719 = OpLabel
+       %4721 = OpIEqual %bool %9406 %uint_0
+       %4724 = OpUGreaterThanEqual %bool %3492 %uint_128
+       %4725 = OpLogicalOr %bool %4721 %4724
+               OpSelectionMerge %4727 None
+               OpBranchConditional %4725 %4726 %4727
+       %4726 = OpLabel
+               OpBranch %4770
+       %4727 = OpLabel
+       %4731 = OpISub %uint %uint_128 %3492
+       %4732 = OpExtInst %uint %1 UMin %9406 %4731
+       %4734 = OpShiftRightLogical %uint %3492 %int_5
+       %4736 = OpBitwiseAnd %uint %3492 %uint_31
+       %4738 = OpAccessChain %_ptr_Function_uint %3273 %4734
+       %4739 = OpLoad %uint %4738
+       %4741 = OpShiftRightLogical %uint %4739 %4736
+       %4743 = OpINotEqual %bool %4736 %uint_0
+       %4745 = OpULessThan %bool %4734 %uint_3
+       %4746 = OpLogicalAnd %bool %4743 %4745
+               OpSelectionMerge %4757 None
+               OpBranchConditional %4746 %4747 %4757
+       %4747 = OpLabel
+       %4749 = OpIAdd %uint %4734 %uint_1
+       %4750 = OpAccessChain %_ptr_Function_uint %3273 %4749
+       %4751 = OpLoad %uint %4750
+       %4753 = OpISub %uint %uint_32 %4736
+       %4754 = OpShiftLeftLogical %uint %4751 %4753
+       %4756 = OpBitwiseOr %uint %4741 %4754
+               OpBranch %4757
+       %4757 = OpLabel
+       %9426 = OpPhi %uint %4741 %4727 %4756 %4747
+       %4759 = OpIEqual %bool %4732 %uint_32
+               OpSelectionMerge %4768 None
+               OpBranchConditional %4759 %4760 %4762
+       %4762 = OpLabel
+       %4765 = OpShiftLeftLogical %uint %uint_1 %4732
+       %4766 = OpISub %uint %4765 %uint_1
+       %4767 = OpBitwiseAnd %uint %9426 %4766
+               OpBranch %4768
+       %4760 = OpLabel
+               OpBranch %4768
+       %4768 = OpLabel
+       %9427 = OpPhi %uint %9426 %4760 %4767 %4762
+               OpBranch %4770
+       %4770 = OpLabel
+       %9428 = OpPhi %uint %uint_0 %4726 %9427 %4768
+       %3501 = OpShiftLeftLogical %uint %9428 %int_6
+       %3503 = OpBitwiseOr %uint %3501 %9400
+       %3504 = OpShiftRightLogical %uint %3503 %int_2
+       %3508 = OpShiftRightLogical %uint %3504 %3403
+               OpBranch %3509
+       %3509 = OpLabel
+       %9432 = OpPhi %uint %uint_0 %4770 %3534 %3514
+       %3513 = OpULessThan %bool %9432 %3403
+               OpLoopMerge %3535 %3514 None
+               OpBranchConditional %3513 %3514 %3535
+       %3514 = OpLabel
+       %3516 = OpISub %uint %3429 %uint_1
+       %3519 = OpShiftRightLogical %uint %3504 %9432
+       %3520 = OpBitwiseAnd %uint %3519 %uint_1
+       %3521 = OpIAdd %uint %3516 %3520
+       %3524 = OpShiftLeftLogical %uint %3521 %int_2
+       %3527 = OpIMul %uint %uint_2 %9432
+       %3528 = OpShiftRightLogical %uint %3508 %3527
+       %3529 = OpBitwiseAnd %uint %3528 %uint_3
+       %3530 = OpBitwiseOr %uint %3524 %3529
+       %3531 = OpAccessChain %_ptr_Function_uint %3238 %9432
+               OpStore %3531 %3530
+       %3534 = OpIAdd %uint %9432 %int_1
+               OpBranch %3509
+       %3535 = OpLabel
+               OpBranch %3555
+       %3555 = OpLabel
+               OpBranch %3556
+       %3556 = OpLabel
+       %9434 = OpPhi %uint %uint_0 %3555 %3569 %3561
+       %9433 = OpPhi %uint %uint_0 %3555 %3572 %3561
+       %3560 = OpULessThan %bool %9433 %3403
+               OpLoopMerge %3573 %3561 None
+               OpBranchConditional %3560 %3561 %3573
+       %3561 = OpLabel
+       %3563 = OpAccessChain %_ptr_Function_uint %3238 %9433
+       %3564 = OpLoad %uint %3563
+       %3565 = OpShiftRightLogical %uint %3564 %int_2
+       %3566 = OpIAdd %uint %3565 %uint_1
+       %3567 = OpIMul %uint %3566 %uint_2
+       %3569 = OpIAdd %uint %9434 %3567
+       %3572 = OpIAdd %uint %9433 %int_1
+               OpBranch %3556
+       %3573 = OpLabel
+               OpSelectionMerge %4998 None
+               OpSwitch %uint_0 %4808
+       %4808 = OpLabel
+               OpBranch %4809
+       %4809 = OpLabel
+       %9435 = OpPhi %uint %uint_0 %4808 %4829 %4827
+       %4812 = OpULessThan %bool %9435 %uint_21
+               OpLoopMerge %4830 %4827 None
+               OpBranchConditional %4812 %4813 %4830
+       %4813 = OpLabel
+               OpStore %4778 %1122
+       %4815 = OpAccessChain %_ptr_Function_uint %4778 %9435
+       %4816 = OpLoad %uint %4815
+               OpSelectionMerge %5034 None
+               OpSwitch %uint_0 %5005
+       %5005 = OpLabel
+       %5007 = OpIAdd %uint %4816 %uint_1
+       %5011 = OpBitwiseAnd %uint %5007 %4816
+       %5012 = OpIEqual %bool %5011 %uint_0
+               OpSelectionMerge %5018 None
+               OpBranchConditional %5012 %5013 %5018
+       %5013 = OpLabel
+       %5015 = OpBitCount %int %4816
+       %5016 = OpBitcast %uint %5015
+               OpBranch %5034
+       %5018 = OpLabel
+       %5020 = OpUMod %uint %5007 %uint_3
+       %5021 = OpIEqual %bool %5020 %uint_0
+               OpSelectionMerge %5028 None
+               OpBranchConditional %5021 %5022 %5028
+       %5022 = OpLabel
+       %5024 = OpUDiv %uint %5007 %uint_3
+       %5025 = OpExtInst %int %1 FindILsb %5024
+       %5026 = OpBitcast %uint %5025
+               OpBranch %5034
+       %5028 = OpLabel
+       %5030 = OpUDiv %uint %5007 %uint_5
+       %5031 = OpExtInst %int %1 FindILsb %5030
+       %5032 = OpBitcast %uint %5031
+               OpBranch %5034
+       %5034 = OpLabel
+       %9437 = OpPhi %uint %uint_0 %5013 %uint_1 %5022 %uint_2 %5028
+       %9436 = OpPhi %uint %5016 %5013 %5026 %5022 %5032 %5028
+               OpSelectionMerge %5069 None
+               OpSwitch %uint_0 %5041
+       %5041 = OpLabel
+       %5045 = OpIMul %uint %9436 %9434
+       %5048 = OpIEqual %bool %9437 %uint_1
+               OpSelectionMerge %5056 None
+               OpBranchConditional %5048 %5049 %5056
+       %5049 = OpLabel
+       %5052 = OpIMul %uint %9434 %uint_8
+       %5053 = OpIAdd %uint %5052 %uint_4
+       %5054 = OpUDiv %uint %5053 %uint_5
+       %5055 = OpIAdd %uint %5045 %5054
+               OpBranch %5069
+       %5056 = OpLabel
+       %5059 = OpIEqual %bool %9437 %uint_2
+               OpSelectionMerge %5067 None
+               OpBranchConditional %5059 %5060 %5067
+       %5060 = OpLabel
+       %5063 = OpIMul %uint %9434 %uint_7
+       %5064 = OpIAdd %uint %5063 %uint_2
+       %5065 = OpUDiv %uint %5064 %uint_3
+       %5066 = OpIAdd %uint %5045 %5065
+               OpBranch %5069
+       %5067 = OpLabel
+               OpBranch %5069
+       %5069 = OpLabel
+       %9438 = OpPhi %uint %5055 %5049 %5066 %5060 %5045 %5067
+       %4821 = OpBitcast %int %9438
+       %4823 = OpSLessThanEqual %bool %4821 %3480
+               OpSelectionMerge %4826 None
+               OpBranchConditional %4823 %4824 %4826
+       %4824 = OpLabel
+               OpBranch %4830
+       %4826 = OpLabel
+               OpBranch %4827
+       %4827 = OpLabel
+       %4829 = OpIAdd %uint %9435 %int_1
+               OpBranch %4809
+       %4830 = OpLabel
+       %9445 = OpPhi %uint %uint_0 %4809 %9437 %4824
+       %9441 = OpPhi %uint %uint_0 %4809 %9436 %4824
+               OpSelectionMerge %5095 None
+               OpSwitch %uint_0 %5075
+       %5075 = OpLabel
+       %5078 = OpIEqual %bool %9445 %uint_1
+               OpSelectionMerge %5084 None
+               OpBranchConditional %5078 %5079 %5084
+       %5079 = OpLabel
+       %5081 = OpIAdd %uint %9434 %uint_4
+       %5082 = OpUDiv %uint %5081 %uint_5
+       %5083 = OpIMul %uint %5082 %uint_5
+               OpBranch %5095
+       %5084 = OpLabel
+       %5087 = OpIEqual %bool %9445 %uint_2
+               OpSelectionMerge %5093 None
+               OpBranchConditional %5087 %5088 %5093
+       %5088 = OpLabel
+       %5090 = OpIAdd %uint %9434 %uint_2
+       %5091 = OpUDiv %uint %5090 %uint_3
+       %5092 = OpIMul %uint %5091 %uint_3
+               OpBranch %5095
+       %5093 = OpLabel
+               OpBranch %5095
+       %5095 = OpLabel
+       %9449 = OpPhi %uint %5083 %5079 %5092 %5088 %9434 %5093
+       %4835 = OpUGreaterThan %bool %9449 %uint_32
+               OpSelectionMerge %4837 None
+               OpBranchConditional %4835 %4836 %4837
+       %4836 = OpLabel
+               OpBranch %4998
+       %4837 = OpLabel
+       %4842 = OpINotEqual %bool %9445 %uint_0
+       %4844 = OpIEqual %bool %9441 %uint_0
+       %4845 = OpLogicalAnd %bool %4842 %4844
+               OpSelectionMerge %4847 None
+               OpBranchConditional %4845 %4846 %4847
+       %4846 = OpLabel
+               OpBranch %4998
+       %4847 = OpLabel
+               OpBranch %4853
+       %4853 = OpLabel
+       %9452 = OpPhi %uint %uint_0 %4847 %4862 %4857
+       %4856 = OpULessThan %bool %9452 %uint_8
+               OpLoopMerge %4863 %4857 None
+               OpBranchConditional %4856 %4857 %4863
+       %4857 = OpLabel
+       %4859 = OpAccessChain %_ptr_Function_uint %1182 %9452
+               OpStore %4859 %uint_0
+       %4862 = OpIAdd %uint %9452 %int_1
+               OpBranch %4853
+       %4863 = OpLabel
+               OpBranch %4864
+       %4864 = OpLabel
+       %9453 = OpPhi %uint %uint_0 %4863 %4996 %4994
+       %4868 = OpULessThan %bool %9453 %9449
+               OpLoopMerge %4997 %4994 None
+               OpBranchConditional %4868 %4869 %4997
+       %4869 = OpLabel
+               OpSelectionMerge %5311 None
+               OpSwitch %uint_0 %5160
+       %5160 = OpLabel
+       %5165 = OpIEqual %bool %9445 %uint_0
+               OpSelectionMerge %5177 None
+               OpBranchConditional %5165 %5166 %5177
+       %5166 = OpLabel
+       %5170 = OpIMul %uint %9453 %9441
+       %5171 = OpIAdd %uint %3427 %5170
+               OpStore %5100 %3147
+               OpSelectionMerge %5372 None
+               OpSwitch %uint_0 %5321
+       %5321 = OpLabel
+       %5326 = OpUGreaterThanEqual %bool %5171 %3485
+       %5327 = OpLogicalOr %bool %4844 %5326
+               OpSelectionMerge %5329 None
+               OpBranchConditional %5327 %5328 %5329
+       %5328 = OpLabel
+               OpBranch %5372
+       %5329 = OpLabel
+       %5333 = OpISub %uint %3485 %5171
+       %5334 = OpExtInst %uint %1 UMin %9441 %5333
+       %5336 = OpShiftRightLogical %uint %5171 %int_5
+       %5338 = OpBitwiseAnd %uint %5171 %uint_31
+       %5340 = OpAccessChain %_ptr_Function_uint %5100 %5336
+       %5341 = OpLoad %uint %5340
+       %5343 = OpShiftRightLogical %uint %5341 %5338
+       %5345 = OpINotEqual %bool %5338 %uint_0
+       %5347 = OpULessThan %bool %5336 %uint_3
+       %5348 = OpLogicalAnd %bool %5345 %5347
+               OpSelectionMerge %5359 None
+               OpBranchConditional %5348 %5349 %5359
+       %5349 = OpLabel
+       %5351 = OpIAdd %uint %5336 %uint_1
+       %5352 = OpAccessChain %_ptr_Function_uint %5100 %5351
+       %5353 = OpLoad %uint %5352
+       %5355 = OpISub %uint %uint_32 %5338
+       %5356 = OpShiftLeftLogical %uint %5353 %5355
+       %5358 = OpBitwiseOr %uint %5343 %5356
+               OpBranch %5359
+       %5359 = OpLabel
+       %9521 = OpPhi %uint %5343 %5329 %5358 %5349
+       %5361 = OpIEqual %bool %5334 %uint_32
+               OpSelectionMerge %5370 None
+               OpBranchConditional %5361 %5362 %5364
+       %5364 = OpLabel
+       %5367 = OpShiftLeftLogical %uint %uint_1 %5334
+       %5368 = OpISub %uint %5367 %uint_1
+       %5369 = OpBitwiseAnd %uint %9521 %5368
+               OpBranch %5370
+       %5362 = OpLabel
+               OpBranch %5370
+       %5370 = OpLabel
+       %9522 = OpPhi %uint %9521 %5362 %5369 %5364
+               OpBranch %5372
+       %5372 = OpLabel
+       %9523 = OpPhi %uint %uint_0 %5328 %9522 %5370
+       %5176 = OpCompositeConstruct %v2uint %9523 %uint_0
+               OpBranch %5311
+       %5177 = OpLabel
+               OpSelectionMerge %5256 None
+               OpBranchConditional %5078 %5181 %5256
+       %5181 = OpLabel
+       %5184 = OpUDiv %uint %9453 %uint_5
+       %5186 = OpIMul %uint %uint_5 %9441
+       %5187 = OpIAdd %uint %5186 %uint_8
+       %5188 = OpIMul %uint %5184 %5187
+       %5189 = OpIAdd %uint %3427 %5188
+       %5191 = OpUMod %uint %9453 %uint_5
+       %5194 = OpIAdd %uint %5189 %9441
+               OpStore %5107 %3147
+               OpSelectionMerge %5433 None
+               OpSwitch %uint_0 %5382
+       %5382 = OpLabel
+       %5387 = OpUGreaterThanEqual %bool %5194 %3485
+               OpSelectionMerge %5390 None
+               OpBranchConditional %5387 %5389 %5390
+       %5389 = OpLabel
+               OpBranch %5433
+       %5390 = OpLabel
+       %5394 = OpISub %uint %3485 %5194
+       %5395 = OpExtInst %uint %1 UMin %uint_2 %5394
+       %5397 = OpShiftRightLogical %uint %5194 %int_5
+       %5399 = OpBitwiseAnd %uint %5194 %uint_31
+       %5401 = OpAccessChain %_ptr_Function_uint %5107 %5397
+       %5402 = OpLoad %uint %5401
+       %5404 = OpShiftRightLogical %uint %5402 %5399
+       %5406 = OpINotEqual %bool %5399 %uint_0
+       %5408 = OpULessThan %bool %5397 %uint_3
+       %5409 = OpLogicalAnd %bool %5406 %5408
+               OpSelectionMerge %5420 None
+               OpBranchConditional %5409 %5410 %5420
+       %5410 = OpLabel
+       %5412 = OpIAdd %uint %5397 %uint_1
+       %5413 = OpAccessChain %_ptr_Function_uint %5107 %5412
+       %5414 = OpLoad %uint %5413
+       %5416 = OpISub %uint %uint_32 %5399
+       %5417 = OpShiftLeftLogical %uint %5414 %5416
+       %5419 = OpBitwiseOr %uint %5404 %5417
+               OpBranch %5420
+       %5420 = OpLabel
+       %9481 = OpPhi %uint %5404 %5390 %5419 %5410
+       %5422 = OpIEqual %bool %5395 %uint_32
+               OpSelectionMerge %5431 None
+               OpBranchConditional %5422 %5423 %5425
+       %5425 = OpLabel
+       %5428 = OpShiftLeftLogical %uint %uint_1 %5395
+       %5429 = OpISub %uint %5428 %uint_1
+       %5430 = OpBitwiseAnd %uint %9481 %5429
+               OpBranch %5431
+       %5423 = OpLabel
+               OpBranch %5431
+       %5431 = OpLabel
+       %9482 = OpPhi %uint %9481 %5423 %5430 %5425
+               OpBranch %5433
+       %5433 = OpLabel
+       %9483 = OpPhi %uint %uint_0 %5389 %9482 %5431
+       %5200 = OpIMul %uint %uint_2 %9441
+       %5201 = OpIAdd %uint %5189 %5200
+       %5202 = OpIAdd %uint %5201 %uint_2
+               OpStore %5111 %3147
+               OpSelectionMerge %5494 None
+               OpSwitch %uint_0 %5443
+       %5443 = OpLabel
+       %5448 = OpUGreaterThanEqual %bool %5202 %3485
+               OpSelectionMerge %5451 None
+               OpBranchConditional %5448 %5450 %5451
+       %5450 = OpLabel
+               OpBranch %5494
+       %5451 = OpLabel
+       %5455 = OpISub %uint %3485 %5202
+       %5456 = OpExtInst %uint %1 UMin %uint_2 %5455
+       %5458 = OpShiftRightLogical %uint %5202 %int_5
+       %5460 = OpBitwiseAnd %uint %5202 %uint_31
+       %5462 = OpAccessChain %_ptr_Function_uint %5111 %5458
+       %5463 = OpLoad %uint %5462
+       %5465 = OpShiftRightLogical %uint %5463 %5460
+       %5467 = OpINotEqual %bool %5460 %uint_0
+       %5469 = OpULessThan %bool %5458 %uint_3
+       %5470 = OpLogicalAnd %bool %5467 %5469
+               OpSelectionMerge %5481 None
+               OpBranchConditional %5470 %5471 %5481
+       %5471 = OpLabel
+       %5473 = OpIAdd %uint %5458 %uint_1
+       %5474 = OpAccessChain %_ptr_Function_uint %5111 %5473
+       %5475 = OpLoad %uint %5474
+       %5477 = OpISub %uint %uint_32 %5460
+       %5478 = OpShiftLeftLogical %uint %5475 %5477
+       %5480 = OpBitwiseOr %uint %5465 %5478
+               OpBranch %5481
+       %5481 = OpLabel
+       %9485 = OpPhi %uint %5465 %5451 %5480 %5471
+       %5483 = OpIEqual %bool %5456 %uint_32
+               OpSelectionMerge %5492 None
+               OpBranchConditional %5483 %5484 %5486
+       %5486 = OpLabel
+       %5489 = OpShiftLeftLogical %uint %uint_1 %5456
+       %5490 = OpISub %uint %5489 %uint_1
+       %5491 = OpBitwiseAnd %uint %9485 %5490
+               OpBranch %5492
+       %5484 = OpLabel
+               OpBranch %5492
+       %5492 = OpLabel
+       %9486 = OpPhi %uint %9485 %5484 %5491 %5486
+               OpBranch %5494
+       %5494 = OpLabel
+       %9487 = OpPhi %uint %uint_0 %5450 %9486 %5492
+       %5206 = OpShiftLeftLogical %uint %9487 %int_2
+       %5207 = OpBitwiseOr %uint %9483 %5206
+       %5210 = OpIMul %uint %uint_3 %9441
+       %5211 = OpIAdd %uint %5189 %5210
+       %5212 = OpIAdd %uint %5211 %uint_4
+               OpStore %5115 %3147
+               OpSelectionMerge %5555 None
+               OpSwitch %uint_0 %5504
+       %5504 = OpLabel
+       %5509 = OpUGreaterThanEqual %bool %5212 %3485
+               OpSelectionMerge %5512 None
+               OpBranchConditional %5509 %5511 %5512
+       %5511 = OpLabel
+               OpBranch %5555
+       %5512 = OpLabel
+       %5516 = OpISub %uint %3485 %5212
+       %5517 = OpExtInst %uint %1 UMin %uint_1 %5516
+       %5519 = OpShiftRightLogical %uint %5212 %int_5
+       %5521 = OpBitwiseAnd %uint %5212 %uint_31
+       %5523 = OpAccessChain %_ptr_Function_uint %5115 %5519
+       %5524 = OpLoad %uint %5523
+       %5526 = OpShiftRightLogical %uint %5524 %5521
+       %5528 = OpINotEqual %bool %5521 %uint_0
+       %5530 = OpULessThan %bool %5519 %uint_3
+       %5531 = OpLogicalAnd %bool %5528 %5530
+               OpSelectionMerge %5542 None
+               OpBranchConditional %5531 %5532 %5542
+       %5532 = OpLabel
+       %5534 = OpIAdd %uint %5519 %uint_1
+       %5535 = OpAccessChain %_ptr_Function_uint %5115 %5534
+       %5536 = OpLoad %uint %5535
+       %5538 = OpISub %uint %uint_32 %5521
+       %5539 = OpShiftLeftLogical %uint %5536 %5538
+       %5541 = OpBitwiseOr %uint %5526 %5539
+               OpBranch %5542
+       %5542 = OpLabel
+       %9489 = OpPhi %uint %5526 %5512 %5541 %5532
+       %5544 = OpIEqual %bool %5517 %uint_32
+               OpSelectionMerge %5553 None
+               OpBranchConditional %5544 %5545 %5547
+       %5547 = OpLabel
+       %5550 = OpShiftLeftLogical %uint %uint_1 %5517
+       %5551 = OpISub %uint %5550 %uint_1
+       %5552 = OpBitwiseAnd %uint %9489 %5551
+               OpBranch %5553
+       %5545 = OpLabel
+               OpBranch %5553
+       %5553 = OpLabel
+       %9490 = OpPhi %uint %9489 %5545 %5552 %5547
+               OpBranch %5555
+       %5555 = OpLabel
+       %9491 = OpPhi %uint %uint_0 %5511 %9490 %5553
+       %5216 = OpShiftLeftLogical %uint %9491 %int_4
+       %5217 = OpBitwiseOr %uint %5207 %5216
+       %5220 = OpIMul %uint %uint_4 %9441
+       %5221 = OpIAdd %uint %5189 %5220
+       %5222 = OpIAdd %uint %5221 %uint_5
+               OpStore %5119 %3147
+               OpSelectionMerge %5616 None
+               OpSwitch %uint_0 %5565
+       %5565 = OpLabel
+       %5570 = OpUGreaterThanEqual %bool %5222 %3485
+               OpSelectionMerge %5573 None
+               OpBranchConditional %5570 %5572 %5573
+       %5572 = OpLabel
+               OpBranch %5616
+       %5573 = OpLabel
+       %5577 = OpISub %uint %3485 %5222
+       %5578 = OpExtInst %uint %1 UMin %uint_2 %5577
+       %5580 = OpShiftRightLogical %uint %5222 %int_5
+       %5582 = OpBitwiseAnd %uint %5222 %uint_31
+       %5584 = OpAccessChain %_ptr_Function_uint %5119 %5580
+       %5585 = OpLoad %uint %5584
+       %5587 = OpShiftRightLogical %uint %5585 %5582
+       %5589 = OpINotEqual %bool %5582 %uint_0
+       %5591 = OpULessThan %bool %5580 %uint_3
+       %5592 = OpLogicalAnd %bool %5589 %5591
+               OpSelectionMerge %5603 None
+               OpBranchConditional %5592 %5593 %5603
+       %5593 = OpLabel
+       %5595 = OpIAdd %uint %5580 %uint_1
+       %5596 = OpAccessChain %_ptr_Function_uint %5119 %5595
+       %5597 = OpLoad %uint %5596
+       %5599 = OpISub %uint %uint_32 %5582
+       %5600 = OpShiftLeftLogical %uint %5597 %5599
+       %5602 = OpBitwiseOr %uint %5587 %5600
+               OpBranch %5603
+       %5603 = OpLabel
+       %9493 = OpPhi %uint %5587 %5573 %5602 %5593
+       %5605 = OpIEqual %bool %5578 %uint_32
+               OpSelectionMerge %5614 None
+               OpBranchConditional %5605 %5606 %5608
+       %5608 = OpLabel
+       %5611 = OpShiftLeftLogical %uint %uint_1 %5578
+       %5612 = OpISub %uint %5611 %uint_1
+       %5613 = OpBitwiseAnd %uint %9493 %5612
+               OpBranch %5614
+       %5606 = OpLabel
+               OpBranch %5614
+       %5614 = OpLabel
+       %9494 = OpPhi %uint %9493 %5606 %5613 %5608
+               OpBranch %5616
+       %5616 = OpLabel
+       %9495 = OpPhi %uint %uint_0 %5572 %9494 %5614
+       %5226 = OpShiftLeftLogical %uint %9495 %int_5
+       %5227 = OpBitwiseOr %uint %5217 %5226
+       %5231 = OpIAdd %uint %5189 %5186
+       %5232 = OpIAdd %uint %5231 %uint_7
+               OpStore %5123 %3147
+               OpSelectionMerge %5677 None
+               OpSwitch %uint_0 %5626
+       %5626 = OpLabel
+       %5631 = OpUGreaterThanEqual %bool %5232 %3485
+               OpSelectionMerge %5634 None
+               OpBranchConditional %5631 %5633 %5634
+       %5633 = OpLabel
+               OpBranch %5677
+       %5634 = OpLabel
+       %5638 = OpISub %uint %3485 %5232
+       %5639 = OpExtInst %uint %1 UMin %uint_1 %5638
+       %5641 = OpShiftRightLogical %uint %5232 %int_5
+       %5643 = OpBitwiseAnd %uint %5232 %uint_31
+       %5645 = OpAccessChain %_ptr_Function_uint %5123 %5641
+       %5646 = OpLoad %uint %5645
+       %5648 = OpShiftRightLogical %uint %5646 %5643
+       %5650 = OpINotEqual %bool %5643 %uint_0
+       %5652 = OpULessThan %bool %5641 %uint_3
+       %5653 = OpLogicalAnd %bool %5650 %5652
+               OpSelectionMerge %5664 None
+               OpBranchConditional %5653 %5654 %5664
+       %5654 = OpLabel
+       %5656 = OpIAdd %uint %5641 %uint_1
+       %5657 = OpAccessChain %_ptr_Function_uint %5123 %5656
+       %5658 = OpLoad %uint %5657
+       %5660 = OpISub %uint %uint_32 %5643
+       %5661 = OpShiftLeftLogical %uint %5658 %5660
+       %5663 = OpBitwiseOr %uint %5648 %5661
+               OpBranch %5664
+       %5664 = OpLabel
+       %9497 = OpPhi %uint %5648 %5634 %5663 %5654
+       %5666 = OpIEqual %bool %5639 %uint_32
+               OpSelectionMerge %5675 None
+               OpBranchConditional %5666 %5667 %5669
+       %5669 = OpLabel
+       %5672 = OpShiftLeftLogical %uint %uint_1 %5639
+       %5673 = OpISub %uint %5672 %uint_1
+       %5674 = OpBitwiseAnd %uint %9497 %5673
+               OpBranch %5675
+       %5667 = OpLabel
+               OpBranch %5675
+       %5675 = OpLabel
+       %9498 = OpPhi %uint %9497 %5667 %5674 %5669
+               OpBranch %5677
+       %5677 = OpLabel
+       %9499 = OpPhi %uint %uint_0 %5633 %9498 %5675
+       %5236 = OpShiftLeftLogical %uint %9499 %int_7
+       %5237 = OpBitwiseOr %uint %5227 %5236
+       %5241 = OpIMul %uint %5191 %9441
+       %5242 = OpIAdd %uint %5189 %5241
+               OpStore %5128 %662
+       %5244 = OpAccessChain %_ptr_Function_uint %5128 %5191
+       %5245 = OpLoad %uint %5244
+       %5246 = OpIAdd %uint %5242 %5245
+               OpStore %5129 %3147
+               OpSelectionMerge %5738 None
+               OpSwitch %uint_0 %5687
+       %5687 = OpLabel
+       %5692 = OpUGreaterThanEqual %bool %5246 %3485
+       %5693 = OpLogicalOr %bool %4844 %5692
+               OpSelectionMerge %5695 None
+               OpBranchConditional %5693 %5694 %5695
+       %5694 = OpLabel
+               OpBranch %5738
+       %5695 = OpLabel
+       %5699 = OpISub %uint %3485 %5246
+       %5700 = OpExtInst %uint %1 UMin %9441 %5699
+       %5702 = OpShiftRightLogical %uint %5246 %int_5
+       %5704 = OpBitwiseAnd %uint %5246 %uint_31
+       %5706 = OpAccessChain %_ptr_Function_uint %5129 %5702
+       %5707 = OpLoad %uint %5706
+       %5709 = OpShiftRightLogical %uint %5707 %5704
+       %5711 = OpINotEqual %bool %5704 %uint_0
+       %5713 = OpULessThan %bool %5702 %uint_3
+       %5714 = OpLogicalAnd %bool %5711 %5713
+               OpSelectionMerge %5725 None
+               OpBranchConditional %5714 %5715 %5725
+       %5715 = OpLabel
+       %5717 = OpIAdd %uint %5702 %uint_1
+       %5718 = OpAccessChain %_ptr_Function_uint %5129 %5717
+       %5719 = OpLoad %uint %5718
+       %5721 = OpISub %uint %uint_32 %5704
+       %5722 = OpShiftLeftLogical %uint %5719 %5721
+       %5724 = OpBitwiseOr %uint %5709 %5722
+               OpBranch %5725
+       %5725 = OpLabel
+       %9501 = OpPhi %uint %5709 %5695 %5724 %5715
+       %5727 = OpIEqual %bool %5700 %uint_32
+               OpSelectionMerge %5736 None
+               OpBranchConditional %5727 %5728 %5730
+       %5730 = OpLabel
+       %5733 = OpShiftLeftLogical %uint %uint_1 %5700
+       %5734 = OpISub %uint %5733 %uint_1
+       %5735 = OpBitwiseAnd %uint %9501 %5734
+               OpBranch %5736
+       %5728 = OpLabel
+               OpBranch %5736
+       %5736 = OpLabel
+       %9502 = OpPhi %uint %9501 %5728 %5735 %5730
+               OpBranch %5738
+       %5738 = OpLabel
+       %9503 = OpPhi %uint %uint_0 %5694 %9502 %5736
+       %5770 = OpShiftRightLogical %uint %5237 %int_2
+       %5771 = OpBitwiseAnd %uint %5770 %uint_7
+       %5772 = OpIEqual %bool %5771 %uint_7
+               OpSelectionMerge %5797 None
+               OpBranchConditional %5772 %5773 %5780
+       %5780 = OpLabel
+       %5782 = OpBitwiseAnd %uint %5237 %uint_31
+       %5784 = OpShiftRightLogical %uint %5237 %int_5
+       %5785 = OpBitwiseAnd %uint %5784 %uint_3
+       %5786 = OpIEqual %bool %5785 %uint_3
+               OpSelectionMerge %5796 None
+               OpBranchConditional %5786 %5787 %5790
+       %5790 = OpLabel
+       %5861 = OpShiftRightLogical %uint %5237 %uint_7
+       %5862 = OpBitwiseAnd %uint %5861 %uint_1
+               OpBranch %5796
+       %5787 = OpLabel
+       %5855 = OpShiftRightLogical %uint %5237 %uint_7
+       %5856 = OpBitwiseAnd %uint %5855 %uint_1
+               OpBranch %5796
+       %5796 = OpLabel
+       %9518 = OpPhi %uint %uint_2 %5787 %5862 %5790
+       %9514 = OpPhi %uint %5856 %5787 %5785 %5790
+               OpBranch %5797
+       %5773 = OpLabel
+       %5775 = OpShiftRightLogical %uint %5237 %int_5
+       %5776 = OpShiftLeftLogical %uint %5775 %int_2
+       %5778 = OpBitwiseAnd %uint %5237 %uint_3
+       %5779 = OpBitwiseOr %uint %5776 %5778
+               OpBranch %5797
+       %5797 = OpLabel
+       %9517 = OpPhi %uint %uint_2 %5773 %9518 %5796
+       %9513 = OpPhi %uint %uint_2 %5773 %9514 %5796
+       %9504 = OpPhi %uint %5779 %5773 %5782 %5796
+       %5799 = OpBitwiseAnd %uint %9504 %uint_3
+       %5800 = OpIEqual %bool %5799 %uint_3
+               OpSelectionMerge %5841 None
+               OpBranchConditional %5800 %5801 %5815
+       %5815 = OpLabel
+       %5817 = OpShiftRightLogical %uint %9504 %int_2
+       %5818 = OpBitwiseAnd %uint %5817 %uint_3
+       %5819 = OpIEqual %bool %5818 %uint_3
+               OpSelectionMerge %5840 None
+               OpBranchConditional %5819 %5820 %5823
+       %5823 = OpLabel
+       %5891 = OpShiftRightLogical %uint %9504 %uint_4
+       %5892 = OpBitwiseAnd %uint %5891 %uint_1
+       %5897 = OpShiftRightLogical %uint %9504 %uint_1
+       %5898 = OpBitwiseAnd %uint %5897 %uint_1
+       %5831 = OpShiftLeftLogical %uint %5898 %int_1
+       %5904 = OpBitwiseAnd %uint %9504 %uint_1
+       %5836 = OpNot %uint %5898
+       %5837 = OpBitwiseAnd %uint %5904 %5836
+       %5838 = OpBitwiseAnd %uint %5837 %uint_1
+       %5839 = OpBitwiseOr %uint %5831 %5838
+               OpBranch %5840
+       %5820 = OpLabel
+               OpBranch %5840
+       %5840 = OpLabel
+       %9511 = OpPhi %uint %uint_2 %5820 %5892 %5823
+       %9507 = OpPhi %uint %5799 %5820 %5839 %5823
+      %10628 = OpSelect %uint %5819 %uint_2 %5818
+               OpBranch %5841
+       %5801 = OpLabel
+       %5867 = OpShiftRightLogical %uint %9504 %uint_4
+       %5868 = OpBitwiseAnd %uint %5867 %uint_1
+       %5873 = OpShiftRightLogical %uint %9504 %uint_3
+       %5874 = OpBitwiseAnd %uint %5873 %uint_1
+       %5806 = OpShiftLeftLogical %uint %5874 %int_1
+       %5879 = OpShiftRightLogical %uint %9504 %uint_2
+       %5880 = OpBitwiseAnd %uint %5879 %uint_1
+       %5811 = OpNot %uint %5874
+       %5812 = OpBitwiseAnd %uint %5880 %5811
+       %5813 = OpBitwiseAnd %uint %5812 %uint_1
+       %5814 = OpBitwiseOr %uint %5806 %5813
+               OpBranch %5841
+       %5841 = OpLabel
+       %9510 = OpPhi %uint %uint_2 %5801 %9511 %5840
+       %9508 = OpPhi %uint %5868 %5801 %10628 %5840
+       %9506 = OpPhi %uint %5814 %5801 %9507 %5840
+       %5847 = OpCompositeConstruct %_arr_uint_uint_5 %9506 %9508 %9510 %9513 %9517
+               OpStore %5766 %5847
+       %5849 = OpAccessChain %_ptr_Function_uint %5766 %5191
+       %5850 = OpLoad %uint %5849
+       %5255 = OpCompositeConstruct %v2uint %9503 %5850
+               OpBranch %5311
+       %5256 = OpLabel
+       %5259 = OpUDiv %uint %9453 %uint_3
+       %5261 = OpIMul %uint %uint_3 %9441
+       %5262 = OpIAdd %uint %5261 %uint_7
+       %5263 = OpIMul %uint %5259 %5262
+       %5264 = OpIAdd %uint %3427 %5263
+       %5266 = OpUMod %uint %9453 %uint_3
+       %5269 = OpIAdd %uint %5264 %9441
+               OpStore %5138 %3147
+               OpSelectionMerge %5970 None
+               OpSwitch %uint_0 %5919
+       %5919 = OpLabel
+       %5924 = OpUGreaterThanEqual %bool %5269 %3485
+               OpSelectionMerge %5927 None
+               OpBranchConditional %5924 %5926 %5927
+       %5926 = OpLabel
+               OpBranch %5970
+       %5927 = OpLabel
+       %5931 = OpISub %uint %3485 %5269
+       %5932 = OpExtInst %uint %1 UMin %uint_3 %5931
+       %5934 = OpShiftRightLogical %uint %5269 %int_5
+       %5936 = OpBitwiseAnd %uint %5269 %uint_31
+       %5938 = OpAccessChain %_ptr_Function_uint %5138 %5934
+       %5939 = OpLoad %uint %5938
+       %5941 = OpShiftRightLogical %uint %5939 %5936
+       %5943 = OpINotEqual %bool %5936 %uint_0
+       %5945 = OpULessThan %bool %5934 %uint_3
+       %5946 = OpLogicalAnd %bool %5943 %5945
+               OpSelectionMerge %5957 None
+               OpBranchConditional %5946 %5947 %5957
+       %5947 = OpLabel
+       %5949 = OpIAdd %uint %5934 %uint_1
+       %5950 = OpAccessChain %_ptr_Function_uint %5138 %5949
+       %5951 = OpLoad %uint %5950
+       %5953 = OpISub %uint %uint_32 %5936
+       %5954 = OpShiftLeftLogical %uint %5951 %5953
+       %5956 = OpBitwiseOr %uint %5941 %5954
+               OpBranch %5957
+       %5957 = OpLabel
+       %9459 = OpPhi %uint %5941 %5927 %5956 %5947
+       %5959 = OpIEqual %bool %5932 %uint_32
+               OpSelectionMerge %5968 None
+               OpBranchConditional %5959 %5960 %5962
+       %5962 = OpLabel
+       %5965 = OpShiftLeftLogical %uint %uint_1 %5932
+       %5966 = OpISub %uint %5965 %uint_1
+       %5967 = OpBitwiseAnd %uint %9459 %5966
+               OpBranch %5968
+       %5960 = OpLabel
+               OpBranch %5968
+       %5968 = OpLabel
+       %9460 = OpPhi %uint %9459 %5960 %5967 %5962
+               OpBranch %5970
+       %5970 = OpLabel
+       %9461 = OpPhi %uint %uint_0 %5926 %9460 %5968
+       %5275 = OpIMul %uint %uint_2 %9441
+       %5276 = OpIAdd %uint %5264 %5275
+       %5277 = OpIAdd %uint %5276 %uint_3
+               OpStore %5142 %3147
+               OpSelectionMerge %6031 None
+               OpSwitch %uint_0 %5980
+       %5980 = OpLabel
+       %5985 = OpUGreaterThanEqual %bool %5277 %3485
+               OpSelectionMerge %5988 None
+               OpBranchConditional %5985 %5987 %5988
+       %5987 = OpLabel
+               OpBranch %6031
+       %5988 = OpLabel
+       %5992 = OpISub %uint %3485 %5277
+       %5993 = OpExtInst %uint %1 UMin %uint_2 %5992
+       %5995 = OpShiftRightLogical %uint %5277 %int_5
+       %5997 = OpBitwiseAnd %uint %5277 %uint_31
+       %5999 = OpAccessChain %_ptr_Function_uint %5142 %5995
+       %6000 = OpLoad %uint %5999
+       %6002 = OpShiftRightLogical %uint %6000 %5997
+       %6004 = OpINotEqual %bool %5997 %uint_0
+       %6006 = OpULessThan %bool %5995 %uint_3
+       %6007 = OpLogicalAnd %bool %6004 %6006
+               OpSelectionMerge %6018 None
+               OpBranchConditional %6007 %6008 %6018
+       %6008 = OpLabel
+       %6010 = OpIAdd %uint %5995 %uint_1
+       %6011 = OpAccessChain %_ptr_Function_uint %5142 %6010
+       %6012 = OpLoad %uint %6011
+       %6014 = OpISub %uint %uint_32 %5997
+       %6015 = OpShiftLeftLogical %uint %6012 %6014
+       %6017 = OpBitwiseOr %uint %6002 %6015
+               OpBranch %6018
+       %6018 = OpLabel
+       %9463 = OpPhi %uint %6002 %5988 %6017 %6008
+       %6020 = OpIEqual %bool %5993 %uint_32
+               OpSelectionMerge %6029 None
+               OpBranchConditional %6020 %6021 %6023
+       %6023 = OpLabel
+       %6026 = OpShiftLeftLogical %uint %uint_1 %5993
+       %6027 = OpISub %uint %6026 %uint_1
+       %6028 = OpBitwiseAnd %uint %9463 %6027
+               OpBranch %6029
+       %6021 = OpLabel
+               OpBranch %6029
+       %6029 = OpLabel
+       %9464 = OpPhi %uint %9463 %6021 %6028 %6023
+               OpBranch %6031
+       %6031 = OpLabel
+       %9465 = OpPhi %uint %uint_0 %5987 %9464 %6029
+       %5281 = OpShiftLeftLogical %uint %9465 %int_3
+       %5282 = OpBitwiseOr %uint %9461 %5281
+       %5286 = OpIAdd %uint %5264 %5261
+       %5287 = OpIAdd %uint %5286 %uint_5
+               OpStore %5146 %3147
+               OpSelectionMerge %6092 None
+               OpSwitch %uint_0 %6041
+       %6041 = OpLabel
+       %6046 = OpUGreaterThanEqual %bool %5287 %3485
+               OpSelectionMerge %6049 None
+               OpBranchConditional %6046 %6048 %6049
+       %6048 = OpLabel
+               OpBranch %6092
+       %6049 = OpLabel
+       %6053 = OpISub %uint %3485 %5287
+       %6054 = OpExtInst %uint %1 UMin %uint_2 %6053
+       %6056 = OpShiftRightLogical %uint %5287 %int_5
+       %6058 = OpBitwiseAnd %uint %5287 %uint_31
+       %6060 = OpAccessChain %_ptr_Function_uint %5146 %6056
+       %6061 = OpLoad %uint %6060
+       %6063 = OpShiftRightLogical %uint %6061 %6058
+       %6065 = OpINotEqual %bool %6058 %uint_0
+       %6067 = OpULessThan %bool %6056 %uint_3
+       %6068 = OpLogicalAnd %bool %6065 %6067
+               OpSelectionMerge %6079 None
+               OpBranchConditional %6068 %6069 %6079
+       %6069 = OpLabel
+       %6071 = OpIAdd %uint %6056 %uint_1
+       %6072 = OpAccessChain %_ptr_Function_uint %5146 %6071
+       %6073 = OpLoad %uint %6072
+       %6075 = OpISub %uint %uint_32 %6058
+       %6076 = OpShiftLeftLogical %uint %6073 %6075
+       %6078 = OpBitwiseOr %uint %6063 %6076
+               OpBranch %6079
+       %6079 = OpLabel
+       %9467 = OpPhi %uint %6063 %6049 %6078 %6069
+       %6081 = OpIEqual %bool %6054 %uint_32
+               OpSelectionMerge %6090 None
+               OpBranchConditional %6081 %6082 %6084
+       %6084 = OpLabel
+       %6087 = OpShiftLeftLogical %uint %uint_1 %6054
+       %6088 = OpISub %uint %6087 %uint_1
+       %6089 = OpBitwiseAnd %uint %9467 %6088
+               OpBranch %6090
+       %6082 = OpLabel
+               OpBranch %6090
+       %6090 = OpLabel
+       %9468 = OpPhi %uint %9467 %6082 %6089 %6084
+               OpBranch %6092
+       %6092 = OpLabel
+       %9469 = OpPhi %uint %uint_0 %6048 %9468 %6090
+       %5291 = OpShiftLeftLogical %uint %9469 %int_5
+       %5292 = OpBitwiseOr %uint %5282 %5291
+       %5296 = OpIMul %uint %5266 %9441
+       %5297 = OpIAdd %uint %5264 %5296
+               OpStore %5151 %741
+       %5299 = OpAccessChain %_ptr_Function_uint %5151 %5266
+       %5300 = OpLoad %uint %5299
+       %5301 = OpIAdd %uint %5297 %5300
+               OpStore %5152 %3147
+               OpSelectionMerge %6153 None
+               OpSwitch %uint_0 %6102
+       %6102 = OpLabel
+       %6107 = OpUGreaterThanEqual %bool %5301 %3485
+       %6108 = OpLogicalOr %bool %4844 %6107
+               OpSelectionMerge %6110 None
+               OpBranchConditional %6108 %6109 %6110
+       %6109 = OpLabel
+               OpBranch %6153
+       %6110 = OpLabel
+       %6114 = OpISub %uint %3485 %5301
+       %6115 = OpExtInst %uint %1 UMin %9441 %6114
+       %6117 = OpShiftRightLogical %uint %5301 %int_5
+       %6119 = OpBitwiseAnd %uint %5301 %uint_31
+       %6121 = OpAccessChain %_ptr_Function_uint %5152 %6117
+       %6122 = OpLoad %uint %6121
+       %6124 = OpShiftRightLogical %uint %6122 %6119
+       %6126 = OpINotEqual %bool %6119 %uint_0
+       %6128 = OpULessThan %bool %6117 %uint_3
+       %6129 = OpLogicalAnd %bool %6126 %6128
+               OpSelectionMerge %6140 None
+               OpBranchConditional %6129 %6130 %6140
+       %6130 = OpLabel
+       %6132 = OpIAdd %uint %6117 %uint_1
+       %6133 = OpAccessChain %_ptr_Function_uint %5152 %6132
+       %6134 = OpLoad %uint %6133
+       %6136 = OpISub %uint %uint_32 %6119
+       %6137 = OpShiftLeftLogical %uint %6134 %6136
+       %6139 = OpBitwiseOr %uint %6124 %6137
+               OpBranch %6140
+       %6140 = OpLabel
+       %9471 = OpPhi %uint %6124 %6110 %6139 %6130
+       %6142 = OpIEqual %bool %6115 %uint_32
+               OpSelectionMerge %6151 None
+               OpBranchConditional %6142 %6143 %6145
+       %6145 = OpLabel
+       %6148 = OpShiftLeftLogical %uint %uint_1 %6115
+       %6149 = OpISub %uint %6148 %uint_1
+       %6150 = OpBitwiseAnd %uint %9471 %6149
+               OpBranch %6151
+       %6143 = OpLabel
+               OpBranch %6151
+       %6151 = OpLabel
+       %9472 = OpPhi %uint %9471 %6143 %6150 %6145
+               OpBranch %6153
+       %6153 = OpLabel
+       %9473 = OpPhi %uint %uint_0 %6109 %9472 %6151
+               OpSelectionMerge %6263 None
+               OpSwitch %uint_0 %6178
+       %6178 = OpLabel
+       %6180 = OpShiftRightLogical %uint %5292 %int_1
+       %6181 = OpBitwiseAnd %uint %6180 %uint_3
+       %6182 = OpIEqual %bool %6181 %uint_3
+               OpSelectionMerge %6188 None
+               OpBranchConditional %6182 %6183 %6188
+       %6183 = OpLabel
+       %6185 = OpShiftRightLogical %uint %5292 %int_5
+       %6186 = OpBitwiseAnd %uint %6185 %uint_3
+       %6187 = OpIEqual %bool %6186 %uint_0
+               OpBranch %6188
+       %6188 = OpLabel
+       %6189 = OpPhi %bool %6182 %6178 %6187 %6183
+               OpSelectionMerge %6216 None
+               OpBranchConditional %6189 %6190 %6216
+       %6190 = OpLabel
+       %6270 = OpBitwiseAnd %uint %5292 %uint_1
+       %6193 = OpShiftLeftLogical %uint %6270 %int_2
+       %6275 = OpShiftRightLogical %uint %5292 %uint_4
+       %6276 = OpBitwiseAnd %uint %6275 %uint_1
+       %6198 = OpNot %uint %6270
+       %6199 = OpBitwiseAnd %uint %6276 %6198
+       %6200 = OpBitwiseAnd %uint %6199 %uint_1
+       %6201 = OpShiftLeftLogical %uint %6200 %int_1
+       %6202 = OpBitwiseOr %uint %6193 %6201
+       %6287 = OpShiftRightLogical %uint %5292 %uint_3
+       %6288 = OpBitwiseAnd %uint %6287 %uint_1
+       %6208 = OpBitwiseAnd %uint %6288 %6198
+       %6209 = OpBitwiseAnd %uint %6208 %uint_1
+       %6210 = OpBitwiseOr %uint %6202 %6209
+       %6212 = OpCompositeConstruct %_arr_uint_uint_3 %uint_4 %uint_4 %6210
+               OpStore %6168 %6212
+       %6214 = OpAccessChain %_ptr_Function_uint %6168 %5266
+       %6215 = OpLoad %uint %6214
+               OpBranch %6263
+       %6216 = OpLabel
+               OpSelectionMerge %6241 None
+               OpBranchConditional %6182 %6221 %6235
+       %6235 = OpLabel
+       %6237 = OpShiftRightLogical %uint %5292 %int_5
+       %6238 = OpBitwiseAnd %uint %6237 %uint_3
+       %6240 = OpBitwiseAnd %uint %5292 %uint_31
+               OpBranch %6241
+       %6221 = OpLabel
+       %6223 = OpShiftRightLogical %uint %5292 %int_3
+       %6224 = OpBitwiseAnd %uint %6223 %uint_3
+       %6225 = OpShiftLeftLogical %uint %6224 %int_3
+       %6227 = OpShiftRightLogical %uint %5292 %int_5
+       %6228 = OpNot %uint %6227
+       %6229 = OpBitwiseAnd %uint %6228 %uint_3
+       %6230 = OpShiftLeftLogical %uint %6229 %int_1
+       %6231 = OpBitwiseOr %uint %6225 %6230
+       %6300 = OpBitwiseAnd %uint %5292 %uint_1
+       %6234 = OpBitwiseOr %uint %6231 %6300
+               OpBranch %6241
+       %6241 = OpLabel
+       %9478 = OpPhi %uint %uint_4 %6221 %6238 %6235
+       %9474 = OpPhi %uint %6234 %6221 %6240 %6235
+       %6243 = OpBitwiseAnd %uint %9474 %uint_7
+       %6244 = OpIEqual %bool %6243 %uint_5
+               OpSelectionMerge %6255 None
+               OpBranchConditional %6244 %6245 %6249
+       %6249 = OpLabel
+       %6251 = OpShiftRightLogical %uint %9474 %int_3
+       %6252 = OpBitwiseAnd %uint %6251 %uint_3
+               OpBranch %6255
+       %6245 = OpLabel
+       %6247 = OpShiftRightLogical %uint %9474 %int_3
+       %6248 = OpBitwiseAnd %uint %6247 %uint_3
+               OpBranch %6255
+       %6255 = OpLabel
+       %9476 = OpPhi %uint %uint_4 %6245 %6252 %6249
+       %9475 = OpPhi %uint %6248 %6245 %6243 %6249
+       %6259 = OpCompositeConstruct %_arr_uint_uint_3 %9475 %9476 %9478
+               OpStore %6175 %6259
+       %6261 = OpAccessChain %_ptr_Function_uint %6175 %5266
+       %6262 = OpLoad %uint %6261
+               OpBranch %6263
+       %6263 = OpLabel
+       %9479 = OpPhi %uint %6215 %6190 %6262 %6255
+       %5310 = OpCompositeConstruct %v2uint %9473 %9479
+               OpBranch %5311
+       %5311 = OpLabel
+       %9524 = OpPhi %v2uint %5176 %5372 %5255 %5841 %5310 %6263
+               OpSelectionMerge %4988 None
+               OpBranchConditional %5165 %4879 %4884
+       %4884 = OpLabel
+       %4886 = OpCompositeExtract %uint %9524 0
+       %4887 = OpBitwiseAnd %uint %4886 %uint_1
+       %4888 = OpINotEqual %bool %4887 %uint_0
+       %4889 = OpSelect %uint %4888 %uint_511 %uint_0
+       %4892 = OpShiftRightLogical %uint %4886 %int_1
+               OpSelectionMerge %4974 None
+               OpBranchConditional %5078 %4896 %4938
+       %4938 = OpLabel
+               OpSelectionMerge %4973 None
+               OpSwitch %9441 %4940 1 %4948 2 %4949 3 %4953 4 %4965
+       %4965 = OpLabel
+       %4967 = OpBitwiseAnd %uint %4892 %uint_7
+       %4968 = OpShiftLeftLogical %uint %4967 %int_6
+       %4971 = OpShiftRightLogical %uint %4967 %int_1
+       %4972 = OpBitwiseOr %uint %4968 %4971
+               OpBranch %4973
+       %4953 = OpLabel
+       %4955 = OpBitwiseAnd %uint %4892 %uint_3
+       %4956 = OpShiftLeftLogical %uint %4955 %int_7
+       %4959 = OpShiftLeftLogical %uint %4955 %int_1
+       %4960 = OpBitwiseOr %uint %4956 %4959
+       %4963 = OpShiftRightLogical %uint %4955 %int_1
+       %4964 = OpBitwiseOr %uint %4960 %4963
+               OpBranch %4973
+       %4949 = OpLabel
+       %4951 = OpBitwiseAnd %uint %4892 %uint_1
+       %4952 = OpIMul %uint %4951 %uint_268
+               OpBranch %4973
+       %4948 = OpLabel
+               OpBranch %4973
+       %4940 = OpLabel
+       %4942 = OpBitwiseAnd %uint %4892 %uint_15
+       %4943 = OpShiftLeftLogical %uint %4942 %int_5
+       %4946 = OpShiftRightLogical %uint %4942 %int_3
+       %4947 = OpBitwiseOr %uint %4943 %4946
+               OpBranch %4973
+       %4973 = OpLabel
+       %9572 = OpPhi %uint %4947 %4940 %uint_0 %4948 %4952 %4949 %4964 %4953 %4972 %4965
+       %9569 = OpPhi %uint %uint_6 %4940 %uint_113 %4948 %uint_54 %4949 %uint_26 %4953 %uint_13 %4965
+               OpBranch %4974
+       %4896 = OpLabel
+               OpSelectionMerge %4937 None
+               OpSwitch %9441 %4898 1 %4906 2 %4907 3 %4911 4 %4922 5 %4929
+       %4929 = OpLabel
+       %4931 = OpBitwiseAnd %uint %4892 %uint_15
+       %4932 = OpShiftLeftLogical %uint %4931 %int_5
+       %4935 = OpShiftRightLogical %uint %4931 %int_2
+       %4936 = OpBitwiseOr %uint %4932 %4935
+               OpBranch %4937
+       %4922 = OpLabel
+       %4924 = OpBitwiseAnd %uint %4892 %uint_7
+       %4925 = OpShiftLeftLogical %uint %4924 %int_6
+       %4928 = OpBitwiseOr %uint %4925 %4924
+               OpBranch %4937
+       %4911 = OpLabel
+       %4913 = OpBitwiseAnd %uint %4892 %uint_3
+       %4914 = OpShiftLeftLogical %uint %4913 %int_7
+       %4917 = OpShiftLeftLogical %uint %4913 %int_2
+       %4918 = OpBitwiseOr %uint %4914 %4917
+       %4921 = OpBitwiseOr %uint %4918 %4913
+               OpBranch %4937
+       %4907 = OpLabel
+       %4909 = OpBitwiseAnd %uint %4892 %uint_1
+       %4910 = OpIMul %uint %4909 %uint_278
+               OpBranch %4937
+       %4906 = OpLabel
+               OpBranch %4937
+       %4898 = OpLabel
+       %4900 = OpBitwiseAnd %uint %4892 %uint_31
+       %4901 = OpShiftLeftLogical %uint %4900 %int_4
+       %4904 = OpShiftRightLogical %uint %4900 %int_4
+       %4905 = OpBitwiseOr %uint %4901 %4904
+               OpBranch %4937
+       %4937 = OpLabel
+       %9571 = OpPhi %uint %4905 %4898 %uint_0 %4906 %4910 %4907 %4921 %4911 %4928 %4922 %4936 %4929
+       %9568 = OpPhi %uint %uint_5 %4898 %uint_204 %4906 %uint_93 %4907 %uint_44 %4911 %uint_22 %4922 %uint_11 %4929
+               OpBranch %4974
+       %4974 = OpLabel
+       %9570 = OpPhi %uint %9571 %4937 %9572 %4973
+       %9567 = OpPhi %uint %9568 %4937 %9569 %4973
+       %4976 = OpCompositeExtract %uint %9524 1
+       %4978 = OpIMul %uint %4976 %9567
+       %4980 = OpIAdd %uint %4978 %9570
+       %4982 = OpBitwiseXor %uint %4980 %4889
+       %4984 = OpBitwiseAnd %uint %4889 %uint_128
+       %4986 = OpShiftRightLogical %uint %4982 %int_2
+       %4987 = OpBitwiseOr %uint %4984 %4986
+               OpBranch %4988
+       %4879 = OpLabel
+       %4881 = OpCompositeExtract %uint %9524 0
+               OpSelectionMerge %6344 None
+               OpSwitch %uint_0 %6308
+       %6308 = OpLabel
+               OpSelectionMerge %6312 None
+               OpBranchConditional %4844 %6311 %6312
+       %6311 = OpLabel
+               OpBranch %6344
+       %6312 = OpLabel
+       %6314 = OpShiftLeftLogical %uint %uint_1 %9441
+       %6315 = OpISub %uint %6314 %uint_1
+       %6317 = OpBitwiseAnd %uint %4881 %6315
+               OpBranch %6318
+       %6318 = OpLabel
+       %9574 = OpPhi %uint %uint_0 %6312 %6337 %6323
+       %9573 = OpPhi %uint %uint_0 %6312 %6340 %6323
+       %6322 = OpULessThan %bool %9573 %uint_8
+               OpLoopMerge %6342 %6323 None
+               OpBranchConditional %6322 %6323 %6342
+       %6323 = OpLabel
+       %6327 = OpISub %uint %uint_8 %9573
+       %6328 = OpExtInst %uint %1 UMin %9441 %6327
+       %6331 = OpShiftLeftLogical %uint %9574 %6328
+       %6335 = OpISub %uint %9441 %6328
+       %6336 = OpShiftRightLogical %uint %6317 %6335
+       %6337 = OpBitwiseOr %uint %6331 %6336
+       %6340 = OpIAdd %uint %9573 %6328
+               OpBranch %6318
+       %6342 = OpLabel
+               OpBranch %6344
+       %6344 = OpLabel
+       %9576 = OpPhi %uint %uint_0 %6311 %9574 %6342
+               OpBranch %4988
+       %4988 = OpLabel
+       %9625 = OpPhi %uint %9576 %6344 %4987 %4974
+       %4989 = OpLoad %_arr_uint_uint_8 %1182
+               OpStore %4803 %4989
+       %6349 = OpBitwiseAnd %uint %9453 %uint_3
+       %6350 = OpIMul %uint %6349 %uint_8
+       %6352 = OpShiftRightLogical %uint %9453 %int_2
+       %6355 = OpAccessChain %_ptr_Function_uint %4803 %6352
+       %6356 = OpLoad %uint %6355
+       %6358 = OpShiftLeftLogical %uint %uint_255 %6350
+       %6359 = OpNot %uint %6358
+       %6360 = OpBitwiseAnd %uint %6356 %6359
+       %6363 = OpShiftLeftLogical %uint %9625 %6350
+       %6364 = OpBitwiseOr %uint %6360 %6363
+               OpStore %6355 %6364
+       %4993 = OpLoad %_arr_uint_uint_8 %4803
+               OpStore %1182 %4993
+               OpBranch %4994
+       %4994 = OpLabel
+       %4996 = OpIAdd %uint %9453 %int_1
+               OpBranch %4864
+       %4997 = OpLabel
+               OpBranch %4998
+       %4998 = OpLabel
+       %9626 = OpPhi %bool %false %4836 %false %4846 %true %4997
+       %3579 = OpLogicalNot %bool %9626
+               OpSelectionMerge %3583 None
+               OpBranchConditional %3579 %3580 %3583
+       %3580 = OpLabel
+               OpBranch %6370
+       %6370 = OpLabel
+      %10449 = OpPhi %uint %uint_0 %3580 %6408 %6406
+       %6375 = OpULessThan %bool %10449 %3124
+               OpLoopMerge %6409 %6406 None
+               OpBranchConditional %6375 %6376 %6409
+       %6376 = OpLabel
+       %6382 = OpIAdd %uint %3086 %10449
+       %6385 = OpIMul %uint %6382 %3107
+       %6386 = OpIAdd %uint %3108 %6385
+       %6389 = OpIAdd %uint %6386 %3099
+               OpBranch %6390
+       %6390 = OpLabel
+      %10450 = OpPhi %uint %uint_0 %6376 %6404 %6396
+       %6395 = OpULessThan %bool %10450 %3117
+               OpLoopMerge %6405 %6396 None
+               OpBranchConditional %6395 %6396 %6405
+       %6396 = OpLabel
+       %6399 = OpIAdd %uint %6389 %10450
+       %6401 = OpAccessChain %_ptr_StorageBuffer_uint %2454 %int_0 %6399
+               OpStore %6401 %uint_0
+       %6404 = OpIAdd %uint %10450 %int_1
+               OpBranch %6390
+       %6405 = OpLabel
+               OpBranch %6406
+       %6406 = OpLabel
+       %6408 = OpIAdd %uint %10449 %int_1
+               OpBranch %6370
+       %6409 = OpLabel
+               OpBranch %3802
+       %3583 = OpLabel
+               OpBranch %3584
+       %3584 = OpLabel
+       %9881 = OpPhi %bool %9903 %3583 %9878 %3609
+       %9769 = OpPhi %v4int %9679 %3583 %9767 %3609
+       %9657 = OpPhi %v4int %9679 %3583 %9655 %3609
+       %9628 = OpPhi %uint %uint_0 %3583 %3608 %3609
+       %9627 = OpPhi %uint %uint_0 %3583 %3611 %3609
+       %3588 = OpULessThan %bool %9627 %3403
+               OpLoopMerge %3612 %3609 None
+               OpBranchConditional %3588 %3589 %3612
+       %3589 = OpLabel
+       %3592 = OpAccessChain %_ptr_Function_uint %3238 %9627
+       %3593 = OpLoad %uint %3592
+               OpSelectionMerge %6844 None
+               OpSwitch %uint_0 %6460
+       %6460 = OpLabel
+               OpBranch %6461
+       %6461 = OpLabel
+       %9629 = OpPhi %uint %uint_0 %6460 %6483 %6481
+       %6464 = OpULessThan %bool %9629 %uint_8
+               OpLoopMerge %6484 %6481 None
+               OpBranchConditional %6464 %6465 %6484
+       %6465 = OpLabel
+       %6468 = OpIAdd %uint %9628 %9629
+       %6471 = OpULessThan %bool %6468 %uint_32
+               OpSelectionMerge %6478 None
+               OpBranchConditional %6471 %6472 %6477
+       %6477 = OpLabel
+               OpBranch %6478
+       %6472 = OpLabel
+       %6473 = OpLoad %_arr_uint_uint_8 %1182
+               OpStore %6416 %6473
+       %6849 = OpShiftRightLogical %uint %6468 %int_2
+       %6850 = OpAccessChain %_ptr_Function_uint %6416 %6849
+       %6851 = OpLoad %uint %6850
+       %6853 = OpBitwiseAnd %uint %6468 %uint_3
+       %6854 = OpIMul %uint %6853 %uint_8
+       %6855 = OpShiftRightLogical %uint %6851 %6854
+       %6856 = OpBitwiseAnd %uint %6855 %uint_255
+       %6476 = OpBitcast %int %6856
+               OpBranch %6478
+       %6478 = OpLabel
+      %10447 = OpPhi %int %6476 %6472 %int_0 %6477
+       %6480 = OpAccessChain %_ptr_Function_int %6414 %9629
+               OpStore %6480 %10447
+               OpBranch %6481
+       %6481 = OpLabel
+       %6483 = OpIAdd %uint %9629 %int_1
+               OpBranch %6461
+       %6484 = OpLabel
+               OpSelectionMerge %6830 None
+               OpSwitch %3593 %6486 0 %6487 1 %6502 4 %6520 5 %6539 6 %6586 8 %6613 12 %6613 9 %6682 13 %6682 10 %6799
+       %6799 = OpLabel
+       %6800 = OpAccessChain %_ptr_Function_int %6414 %int_4
+       %6801 = OpLoad %int %6800
+       %6802 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6803 = OpLoad %int %6802
+       %6804 = OpAccessChain %_ptr_Function_int %6414 %int_3
+       %6805 = OpLoad %int %6804
+       %6806 = OpIMul %int %6803 %6805
+       %6807 = OpShiftRightArithmetic %int %6806 %int_8
+       %6808 = OpAccessChain %_ptr_Function_int %6414 %int_1
+       %6809 = OpLoad %int %6808
+       %6811 = OpLoad %int %6804
+       %6812 = OpIMul %int %6809 %6811
+       %6813 = OpShiftRightArithmetic %int %6812 %int_8
+       %6814 = OpAccessChain %_ptr_Function_int %6414 %int_2
+       %6815 = OpLoad %int %6814
+       %6817 = OpLoad %int %6804
+       %6818 = OpIMul %int %6815 %6817
+       %6819 = OpShiftRightArithmetic %int %6818 %int_8
+       %6820 = OpCompositeConstruct %v4int %6801 %6807 %6813 %6819
+       %6821 = OpAccessChain %_ptr_Function_int %6414 %int_5
+       %6822 = OpLoad %int %6821
+       %6824 = OpLoad %int %6802
+       %6826 = OpLoad %int %6808
+       %6828 = OpLoad %int %6814
+       %6829 = OpCompositeConstruct %v4int %6822 %6824 %6826 %6828
+               OpBranch %6830
+       %6682 = OpLabel
+       %6684 = OpIEqual %bool %3593 %uint_9
+       %6685 = OpSelect %uint %6684 %uint_3 %uint_4
+               OpBranch %6686
+       %6686 = OpLabel
+       %9630 = OpPhi %uint %uint_0 %6682 %6708 %6706
+       %6690 = OpULessThan %bool %9630 %6685
+               OpLoopMerge %6709 %6706 None
+               OpBranchConditional %6690 %6691 %6709
+       %6691 = OpLabel
+       %6693 = OpIMul %uint %uint_2 %9630
+       %6694 = OpIAdd %uint %6693 %uint_1
+       %6697 = OpAccessChain %_ptr_Function_int %6414 %6694
+       %6698 = OpLoad %int %6697
+       %6699 = OpAccessChain %_ptr_Function_int %6414 %6693
+       %6700 = OpLoad %int %6699
+       %6921 = OpShiftRightArithmetic %int %6700 %int_1
+       %6923 = OpBitwiseAnd %int %6698 %int_128
+       %6925 = OpBitwiseOr %int %6921 %6923
+       %6927 = OpShiftRightArithmetic %int %6698 %int_1
+       %6929 = OpBitwiseAnd %int %6927 %int_63
+       %6931 = OpBitwiseAnd %int %6927 %int_32
+       %6932 = OpINotEqual %bool %6931 %int_0
+               OpSelectionMerge %6936 None
+               OpBranchConditional %6932 %6933 %6936
+       %6933 = OpLabel
+       %6935 = OpISub %int %6929 %int_64
+               OpBranch %6936
+       %6936 = OpLabel
+       %9635 = OpPhi %int %6929 %6691 %6935 %6933
+               OpStore %6697 %9635
+               OpStore %6699 %6925
+               OpBranch %6706
+       %6706 = OpLabel
+       %6708 = OpIAdd %uint %9630 %int_1
+               OpBranch %6686
+       %6709 = OpLabel
+               OpSelectionMerge %6716 None
+               OpBranchConditional %6684 %6712 %6713
+       %6713 = OpLabel
+       %6714 = OpAccessChain %_ptr_Function_int %6414 %int_6
+       %6715 = OpLoad %int %6714
+               OpBranch %6716
+       %6712 = OpLabel
+               OpBranch %6716
+       %6716 = OpLabel
+       %9631 = OpPhi %int %int_255 %6712 %6715 %6713
+               OpSelectionMerge %6727 None
+               OpBranchConditional %6684 %6720 %6721
+       %6721 = OpLabel
+       %6722 = OpAccessChain %_ptr_Function_int %6414 %int_6
+       %6723 = OpLoad %int %6722
+       %6724 = OpAccessChain %_ptr_Function_int %6414 %int_7
+       %6725 = OpLoad %int %6724
+       %6726 = OpIAdd %int %6723 %6725
+               OpBranch %6727
+       %6720 = OpLabel
+               OpBranch %6727
+       %6727 = OpLabel
+       %9632 = OpPhi %int %int_255 %6720 %6726 %6721
+       %6729 = OpAccessChain %_ptr_Function_int %6414 %int_1
+       %6730 = OpLoad %int %6729
+       %6731 = OpAccessChain %_ptr_Function_int %6414 %int_3
+       %6732 = OpLoad %int %6731
+       %6733 = OpIAdd %int %6730 %6732
+       %6734 = OpAccessChain %_ptr_Function_int %6414 %int_5
+       %6735 = OpLoad %int %6734
+       %6736 = OpIAdd %int %6733 %6735
+       %6737 = OpSGreaterThanEqual %bool %6736 %int_0
+               OpSelectionMerge %6790 None
+               OpBranchConditional %6737 %6738 %6764
+       %6764 = OpLabel
+       %6765 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6766 = OpLoad %int %6765
+       %6768 = OpLoad %int %6729
+       %6769 = OpIAdd %int %6766 %6768
+       %6770 = OpAccessChain %_ptr_Function_int %6414 %int_2
+       %6771 = OpLoad %int %6770
+       %6773 = OpLoad %int %6731
+       %6774 = OpIAdd %int %6771 %6773
+       %6775 = OpAccessChain %_ptr_Function_int %6414 %int_4
+       %6776 = OpLoad %int %6775
+       %6778 = OpLoad %int %6734
+       %6779 = OpIAdd %int %6776 %6778
+       %6942 = OpIAdd %int %6769 %6779
+       %6943 = OpShiftRightArithmetic %int %6942 %int_1
+       %6946 = OpIAdd %int %6774 %6779
+       %6947 = OpShiftRightArithmetic %int %6946 %int_1
+       %6949 = OpCompositeConstruct %v4int %9632 %6943 %6947 %6779
+       %6784 = OpLoad %int %6765
+       %6786 = OpLoad %int %6770
+       %6788 = OpLoad %int %6775
+       %6955 = OpIAdd %int %6784 %6788
+       %6956 = OpShiftRightArithmetic %int %6955 %int_1
+       %6959 = OpIAdd %int %6786 %6788
+       %6960 = OpShiftRightArithmetic %int %6959 %int_1
+       %6962 = OpCompositeConstruct %v4int %9631 %6956 %6960 %6788
+               OpBranch %6790
+       %6738 = OpLabel
+       %6740 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6741 = OpLoad %int %6740
+       %6742 = OpAccessChain %_ptr_Function_int %6414 %int_2
+       %6743 = OpLoad %int %6742
+       %6744 = OpAccessChain %_ptr_Function_int %6414 %int_4
+       %6745 = OpLoad %int %6744
+       %6746 = OpCompositeConstruct %v4int %9631 %6741 %6743 %6745
+       %6749 = OpLoad %int %6740
+       %6751 = OpLoad %int %6729
+       %6752 = OpIAdd %int %6749 %6751
+       %6754 = OpLoad %int %6742
+       %6756 = OpLoad %int %6731
+       %6757 = OpIAdd %int %6754 %6756
+       %6759 = OpLoad %int %6744
+       %6761 = OpLoad %int %6734
+       %6762 = OpIAdd %int %6759 %6761
+       %6763 = OpCompositeConstruct %v4int %9632 %6752 %6757 %6762
+               OpBranch %6790
+       %6790 = OpLabel
+       %9634 = OpPhi %v4int %6763 %6738 %6962 %6764
+       %9633 = OpPhi %v4int %6746 %6738 %6949 %6764
+       %6794 = OpExtInst %v4int %1 SClamp %9633 %10615 %10616
+       %6798 = OpExtInst %v4int %1 SClamp %9634 %10615 %10616
+               OpBranch %6830
+       %6613 = OpLabel
+       %6615 = OpIEqual %bool %3593 %uint_8
+               OpSelectionMerge %6620 None
+               OpBranchConditional %6615 %6616 %6617
+       %6617 = OpLabel
+       %6618 = OpAccessChain %_ptr_Function_int %6414 %int_6
+       %6619 = OpLoad %int %6618
+               OpBranch %6620
+       %6616 = OpLabel
+               OpBranch %6620
+       %6620 = OpLabel
+       %9637 = OpPhi %int %int_255 %6616 %6619 %6617
+               OpSelectionMerge %6628 None
+               OpBranchConditional %6615 %6624 %6625
+       %6625 = OpLabel
+       %6626 = OpAccessChain %_ptr_Function_int %6414 %int_7
+       %6627 = OpLoad %int %6626
+               OpBranch %6628
+       %6624 = OpLabel
+               OpBranch %6628
+       %6628 = OpLabel
+       %9638 = OpPhi %int %int_255 %6624 %6627 %6625
+       %6630 = OpAccessChain %_ptr_Function_int %6414 %int_1
+       %6631 = OpLoad %int %6630
+       %6632 = OpAccessChain %_ptr_Function_int %6414 %int_3
+       %6633 = OpLoad %int %6632
+       %6634 = OpIAdd %int %6631 %6633
+       %6635 = OpAccessChain %_ptr_Function_int %6414 %int_5
+       %6636 = OpLoad %int %6635
+       %6637 = OpIAdd %int %6634 %6636
+       %6638 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6639 = OpLoad %int %6638
+       %6640 = OpAccessChain %_ptr_Function_int %6414 %int_2
+       %6641 = OpLoad %int %6640
+       %6642 = OpIAdd %int %6639 %6641
+       %6643 = OpAccessChain %_ptr_Function_int %6414 %int_4
+       %6644 = OpLoad %int %6643
+       %6645 = OpIAdd %int %6642 %6644
+       %6646 = OpSGreaterThanEqual %bool %6637 %6645
+               OpSelectionMerge %6681 None
+               OpBranchConditional %6646 %6647 %6664
+       %6664 = OpLabel
+       %6667 = OpLoad %int %6630
+       %6669 = OpLoad %int %6632
+       %6671 = OpLoad %int %6635
+       %6898 = OpIAdd %int %6667 %6671
+       %6899 = OpShiftRightArithmetic %int %6898 %int_1
+       %6902 = OpIAdd %int %6669 %6671
+       %6903 = OpShiftRightArithmetic %int %6902 %int_1
+       %6905 = OpCompositeConstruct %v4int %9638 %6899 %6903 %6671
+       %6675 = OpLoad %int %6638
+       %6677 = OpLoad %int %6640
+       %6679 = OpLoad %int %6643
+       %6911 = OpIAdd %int %6675 %6679
+       %6912 = OpShiftRightArithmetic %int %6911 %int_1
+       %6915 = OpIAdd %int %6677 %6679
+       %6916 = OpShiftRightArithmetic %int %6915 %int_1
+       %6918 = OpCompositeConstruct %v4int %9637 %6912 %6916 %6679
+               OpBranch %6681
+       %6647 = OpLabel
+       %6650 = OpLoad %int %6638
+       %6652 = OpLoad %int %6640
+       %6654 = OpLoad %int %6643
+       %6655 = OpCompositeConstruct %v4int %9637 %6650 %6652 %6654
+       %6658 = OpLoad %int %6630
+       %6660 = OpLoad %int %6632
+       %6662 = OpLoad %int %6635
+       %6663 = OpCompositeConstruct %v4int %9638 %6658 %6660 %6662
+               OpBranch %6681
+       %6681 = OpLabel
+       %9877 = OpPhi %v4int %6663 %6647 %6918 %6664
+       %9766 = OpPhi %v4int %6655 %6647 %6905 %6664
+               OpBranch %6830
+       %6586 = OpLabel
+       %6587 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6588 = OpLoad %int %6587
+       %6589 = OpAccessChain %_ptr_Function_int %6414 %int_3
+       %6590 = OpLoad %int %6589
+       %6591 = OpIMul %int %6588 %6590
+       %6592 = OpShiftRightArithmetic %int %6591 %int_8
+       %6593 = OpAccessChain %_ptr_Function_int %6414 %int_1
+       %6594 = OpLoad %int %6593
+       %6596 = OpLoad %int %6589
+       %6597 = OpIMul %int %6594 %6596
+       %6598 = OpShiftRightArithmetic %int %6597 %int_8
+       %6599 = OpAccessChain %_ptr_Function_int %6414 %int_2
+       %6600 = OpLoad %int %6599
+       %6602 = OpLoad %int %6589
+       %6603 = OpIMul %int %6600 %6602
+       %6604 = OpShiftRightArithmetic %int %6603 %int_8
+       %6605 = OpCompositeConstruct %v4int %int_255 %6592 %6598 %6604
+       %6607 = OpLoad %int %6587
+       %6609 = OpLoad %int %6593
+       %6611 = OpLoad %int %6599
+       %6612 = OpCompositeConstruct %v4int %int_255 %6607 %6609 %6611
+               OpBranch %6830
+       %6539 = OpLabel
+       %6540 = OpAccessChain %_ptr_Function_int %6414 %int_1
+       %6541 = OpLoad %int %6540
+       %6542 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6543 = OpLoad %int %6542
+       %6859 = OpShiftRightArithmetic %int %6543 %int_1
+       %6861 = OpBitwiseAnd %int %6541 %int_128
+       %6863 = OpBitwiseOr %int %6859 %6861
+       %6865 = OpShiftRightArithmetic %int %6541 %int_1
+       %6867 = OpBitwiseAnd %int %6865 %int_63
+       %6869 = OpBitwiseAnd %int %6865 %int_32
+       %6870 = OpINotEqual %bool %6869 %int_0
+               OpSelectionMerge %6874 None
+               OpBranchConditional %6870 %6871 %6874
+       %6871 = OpLabel
+       %6873 = OpISub %int %6867 %int_64
+               OpBranch %6874
+       %6874 = OpLabel
+       %9639 = OpPhi %int %6867 %6539 %6873 %6871
+               OpStore %6540 %9639
+               OpStore %6542 %6863
+       %6549 = OpAccessChain %_ptr_Function_int %6414 %int_3
+       %6550 = OpLoad %int %6549
+       %6551 = OpAccessChain %_ptr_Function_int %6414 %int_2
+       %6552 = OpLoad %int %6551
+       %6877 = OpShiftRightArithmetic %int %6552 %int_1
+       %6879 = OpBitwiseAnd %int %6550 %int_128
+       %6881 = OpBitwiseOr %int %6877 %6879
+       %6883 = OpShiftRightArithmetic %int %6550 %int_1
+       %6885 = OpBitwiseAnd %int %6883 %int_63
+       %6887 = OpBitwiseAnd %int %6883 %int_32
+       %6888 = OpINotEqual %bool %6887 %int_0
+               OpSelectionMerge %6892 None
+               OpBranchConditional %6888 %6889 %6892
+       %6889 = OpLabel
+       %6891 = OpISub %int %6885 %int_64
+               OpBranch %6892
+       %6892 = OpLabel
+       %9640 = OpPhi %int %6885 %6874 %6891 %6889
+               OpStore %6549 %9640
+               OpStore %6551 %6881
+       %6559 = OpLoad %int %6542
+       %6561 = OpLoad %int %6540
+       %6562 = OpIAdd %int %6559 %6561
+       %6564 = OpLoad %int %6551
+       %6566 = OpLoad %int %6549
+       %6567 = OpIAdd %int %6564 %6566
+       %6569 = OpLoad %int %6551
+       %6571 = OpLoad %int %6542
+       %6573 = OpLoad %int %6542
+       %6575 = OpLoad %int %6542
+       %6576 = OpCompositeConstruct %v4int %6569 %6571 %6573 %6575
+       %6579 = OpExtInst %v4int %1 SClamp %6576 %10615 %10616
+       %6582 = OpCompositeConstruct %v4int %6567 %6562 %6562 %6562
+       %6585 = OpExtInst %v4int %1 SClamp %6582 %10615 %10616
+               OpBranch %6830
+       %6520 = OpLabel
+       %6521 = OpAccessChain %_ptr_Function_int %6414 %int_2
+       %6522 = OpLoad %int %6521
+       %6523 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6524 = OpLoad %int %6523
+       %6526 = OpLoad %int %6523
+       %6528 = OpLoad %int %6523
+       %6529 = OpCompositeConstruct %v4int %6522 %6524 %6526 %6528
+       %6530 = OpAccessChain %_ptr_Function_int %6414 %int_3
+       %6531 = OpLoad %int %6530
+       %6532 = OpAccessChain %_ptr_Function_int %6414 %int_1
+       %6533 = OpLoad %int %6532
+       %6535 = OpLoad %int %6532
+       %6537 = OpLoad %int %6532
+       %6538 = OpCompositeConstruct %v4int %6531 %6533 %6535 %6537
+               OpBranch %6830
+       %6502 = OpLabel
+       %6503 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6504 = OpLoad %int %6503
+       %6505 = OpShiftRightArithmetic %int %6504 %int_2
+       %6506 = OpAccessChain %_ptr_Function_int %6414 %int_1
+       %6507 = OpLoad %int %6506
+       %6508 = OpBitwiseAnd %int %6507 %int_192
+       %6509 = OpBitwiseOr %int %6505 %6508
+       %6512 = OpLoad %int %6506
+       %6513 = OpBitwiseAnd %int %6512 %int_63
+       %6514 = OpIAdd %int %6509 %6513
+       %6515 = OpExtInst %int %1 SMin %6514 %int_255
+       %6517 = OpCompositeConstruct %v4int %int_255 %6509 %6509 %6509
+       %6519 = OpCompositeConstruct %v4int %int_255 %6515 %6515 %6515
+               OpBranch %6830
+       %6487 = OpLabel
+       %6488 = OpAccessChain %_ptr_Function_int %6414 %int_0
+       %6489 = OpLoad %int %6488
+       %6491 = OpLoad %int %6488
+       %6493 = OpLoad %int %6488
+       %6494 = OpCompositeConstruct %v4int %int_255 %6489 %6491 %6493
+       %6495 = OpAccessChain %_ptr_Function_int %6414 %int_1
+       %6496 = OpLoad %int %6495
+       %6498 = OpLoad %int %6495
+       %6500 = OpLoad %int %6495
+       %6501 = OpCompositeConstruct %v4int %int_255 %6496 %6498 %6500
+               OpBranch %6830
+       %6486 = OpLabel
+               OpBranch %6830
+       %6830 = OpLabel
+       %9879 = OpPhi %bool %false %6486 %9881 %6487 %9881 %6502 %9881 %6520 %9881 %6892 %9881 %6586 %9881 %6681 %9881 %6790 %9881 %6799
+       %9767 = OpPhi %v4int %9769 %6486 %6501 %6487 %6519 %6502 %6538 %6520 %6585 %6892 %6612 %6586 %9877 %6681 %6798 %6790 %6829 %6799
+       %9655 = OpPhi %v4int %9657 %6486 %6494 %6487 %6517 %6502 %6529 %6520 %6579 %6892 %6605 %6586 %9766 %6681 %6794 %6790 %6820 %6799
+       %9641 = OpPhi %bool %true %6486 %false %6487 %false %6502 %false %6520 %false %6892 %false %6586 %false %6681 %false %6790 %false %6799
+               OpSelectionMerge %6832 None
+               OpBranchConditional %9641 %6844 %6832
+       %6832 = OpLabel
+       %6834 = OpIMul %uint %uint_2 %9627
+       %6967 = OpBitcast %v4uint %9655
+       %6969 = OpCompositeExtract %uint %6967 0
+       %6971 = OpCompositeExtract %uint %6967 1
+       %6972 = OpShiftLeftLogical %uint %6971 %int_8
+       %6973 = OpBitwiseOr %uint %6969 %6972
+       %6975 = OpCompositeExtract %uint %6967 2
+       %6976 = OpShiftLeftLogical %uint %6975 %int_16
+       %6977 = OpBitwiseOr %uint %6973 %6976
+       %6979 = OpCompositeExtract %uint %6967 3
+       %6980 = OpShiftLeftLogical %uint %6979 %int_24
+       %6981 = OpBitwiseOr %uint %6977 %6980
+       %6837 = OpAccessChain %_ptr_Function_uint %1852 %6834
+               OpStore %6837 %6981
+       %6840 = OpIAdd %uint %6834 %uint_1
+       %6986 = OpBitcast %v4uint %9767
+       %6988 = OpCompositeExtract %uint %6986 0
+       %6990 = OpCompositeExtract %uint %6986 1
+       %6991 = OpShiftLeftLogical %uint %6990 %int_8
+       %6992 = OpBitwiseOr %uint %6988 %6991
+       %6994 = OpCompositeExtract %uint %6986 2
+       %6995 = OpShiftLeftLogical %uint %6994 %int_16
+       %6996 = OpBitwiseOr %uint %6992 %6995
+       %6998 = OpCompositeExtract %uint %6986 3
+       %6999 = OpShiftLeftLogical %uint %6998 %int_24
+       %7000 = OpBitwiseOr %uint %6996 %6999
+       %6843 = OpAccessChain %_ptr_Function_uint %1852 %6840
+               OpStore %6843 %7000
+               OpBranch %6844
+       %6844 = OpLabel
+       %9878 = OpPhi %bool %9879 %6830 %true %6832
+       %3596 = OpLogicalNot %bool %9878
+               OpSelectionMerge %3600 None
+               OpBranchConditional %3596 %3597 %3600
+       %3597 = OpLabel
+               OpBranch %7005
+       %7005 = OpLabel
+      %10032 = OpPhi %uint %uint_0 %3597 %7043 %7041
+       %7010 = OpULessThan %bool %10032 %3124
+               OpLoopMerge %7044 %7041 None
+               OpBranchConditional %7010 %7011 %7044
+       %7011 = OpLabel
+       %7017 = OpIAdd %uint %3086 %10032
+       %7020 = OpIMul %uint %7017 %3107
+       %7021 = OpIAdd %uint %3108 %7020
+       %7024 = OpIAdd %uint %7021 %3099
+               OpBranch %7025
+       %7025 = OpLabel
+      %10445 = OpPhi %uint %uint_0 %7011 %7039 %7031
+       %7030 = OpULessThan %bool %10445 %3117
+               OpLoopMerge %7040 %7031 None
+               OpBranchConditional %7030 %7031 %7040
+       %7031 = OpLabel
+       %7034 = OpIAdd %uint %7024 %10445
+       %7036 = OpAccessChain %_ptr_StorageBuffer_uint %2454 %int_0 %7034
+               OpStore %7036 %uint_0
+       %7039 = OpIAdd %uint %10445 %int_1
+               OpBranch %7025
+       %7040 = OpLabel
+               OpBranch %7041
+       %7041 = OpLabel
+       %7043 = OpIAdd %uint %10032 %int_1
+               OpBranch %7005
+       %7044 = OpLabel
+               OpBranch %3612
+       %3600 = OpLabel
+       %3603 = OpLoad %uint %3592
+       %3604 = OpShiftRightLogical %uint %3603 %int_2
+       %3605 = OpIMul %uint %3604 %uint_2
+       %3606 = OpIAdd %uint %3605 %uint_2
+       %3608 = OpIAdd %uint %9628 %3606
+               OpBranch %3609
+       %3609 = OpLabel
+       %3611 = OpIAdd %uint %9627 %int_1
+               OpBranch %3584
+       %3612 = OpLabel
+      %10033 = OpPhi %bool %false %3584 %true %7044
+               OpSelectionMerge %3614 None
+               OpBranchConditional %10033 %3802 %3614
+       %3614 = OpLabel
+       %3616 = OpCompositeExtract %uint %3147 3
+       %3617 = OpBitReverse %uint %3616
+       %3619 = OpCompositeExtract %uint %3147 2
+       %3620 = OpBitReverse %uint %3619
+       %3623 = OpBitReverse %uint %4323
+       %3626 = OpBitReverse %uint %4065
+       %3627 = OpCompositeConstruct %v4uint %3617 %3620 %3623 %3626
+               OpBranch %3628
+       %3628 = OpLabel
+      %10156 = OpPhi %uint %uint_0 %3614 %3637 %3632
+       %3631 = OpULessThan %bool %10156 %uint_32
+               OpLoopMerge %3638 %3632 None
+               OpBranchConditional %3631 %3632 %3638
+       %3632 = OpLabel
+       %3634 = OpAccessChain %_ptr_Function_uint %1992 %10156
+               OpStore %3634 %uint_0
+       %3637 = OpIAdd %uint %10156 %int_1
+               OpBranch %3628
+       %3638 = OpLabel
+               OpBranch %3639
+       %3639 = OpLabel
+      %10157 = OpPhi %uint %uint_0 %3638 %3667 %3665
+       %3643 = OpULessThan %bool %10157 %3439
+               OpLoopMerge %3668 %3665 None
+               OpBranchConditional %3643 %3644 %3668
+       %3644 = OpLabel
+               OpSelectionMerge %7259 None
+               OpSwitch %uint_0 %7108
+       %7108 = OpLabel
+       %7113 = OpIEqual %bool %9340 %uint_0
+               OpSelectionMerge %7125 None
+               OpBranchConditional %7113 %7114 %7125
+       %7114 = OpLabel
+       %7118 = OpIMul %uint %10157 %9328
+               OpStore %7048 %3627
+               OpSelectionMerge %7320 None
+               OpSwitch %uint_0 %7269
+       %7269 = OpLabel
+       %7271 = OpIEqual %bool %9328 %uint_0
+       %7274 = OpUGreaterThanEqual %bool %7118 %9404
+       %7275 = OpLogicalOr %bool %7271 %7274
+               OpSelectionMerge %7277 None
+               OpBranchConditional %7275 %7276 %7277
+       %7276 = OpLabel
+               OpBranch %7320
+       %7277 = OpLabel
+       %7281 = OpISub %uint %9404 %7118
+       %7282 = OpExtInst %uint %1 UMin %9328 %7281
+       %7284 = OpShiftRightLogical %uint %7118 %int_5
+       %7286 = OpBitwiseAnd %uint %7118 %uint_31
+       %7288 = OpAccessChain %_ptr_Function_uint %7048 %7284
+       %7289 = OpLoad %uint %7288
+       %7291 = OpShiftRightLogical %uint %7289 %7286
+       %7293 = OpINotEqual %bool %7286 %uint_0
+       %7295 = OpULessThan %bool %7284 %uint_3
+       %7296 = OpLogicalAnd %bool %7293 %7295
+               OpSelectionMerge %7307 None
+               OpBranchConditional %7296 %7297 %7307
+       %7297 = OpLabel
+       %7299 = OpIAdd %uint %7284 %uint_1
+       %7300 = OpAccessChain %_ptr_Function_uint %7048 %7299
+       %7301 = OpLoad %uint %7300
+       %7303 = OpISub %uint %uint_32 %7286
+       %7304 = OpShiftLeftLogical %uint %7301 %7303
+       %7306 = OpBitwiseOr %uint %7291 %7304
+               OpBranch %7307
+       %7307 = OpLabel
+      %10376 = OpPhi %uint %7291 %7277 %7306 %7297
+       %7309 = OpIEqual %bool %7282 %uint_32
+               OpSelectionMerge %7318 None
+               OpBranchConditional %7309 %7310 %7312
+       %7312 = OpLabel
+       %7315 = OpShiftLeftLogical %uint %uint_1 %7282
+       %7316 = OpISub %uint %7315 %uint_1
+       %7317 = OpBitwiseAnd %uint %10376 %7316
+               OpBranch %7318
+       %7310 = OpLabel
+               OpBranch %7318
+       %7318 = OpLabel
+      %10377 = OpPhi %uint %10376 %7310 %7317 %7312
+               OpBranch %7320
+       %7320 = OpLabel
+      %10378 = OpPhi %uint %uint_0 %7276 %10377 %7318
+       %7124 = OpCompositeConstruct %v2uint %10378 %uint_0
+               OpBranch %7259
+       %7125 = OpLabel
+               OpSelectionMerge %7204 None
+               OpBranchConditional %4583 %7129 %7204
+       %7129 = OpLabel
+       %7132 = OpUDiv %uint %10157 %uint_5
+       %7134 = OpIMul %uint %uint_5 %9328
+       %7135 = OpIAdd %uint %7134 %uint_8
+       %7136 = OpIMul %uint %7132 %7135
+       %7139 = OpUMod %uint %10157 %uint_5
+       %7142 = OpIAdd %uint %7136 %9328
+               OpStore %7055 %3627
+               OpSelectionMerge %7381 None
+               OpSwitch %uint_0 %7330
+       %7330 = OpLabel
+       %7335 = OpUGreaterThanEqual %bool %7142 %9404
+               OpSelectionMerge %7338 None
+               OpBranchConditional %7335 %7337 %7338
+       %7337 = OpLabel
+               OpBranch %7381
+       %7338 = OpLabel
+       %7342 = OpISub %uint %9404 %7142
+       %7343 = OpExtInst %uint %1 UMin %uint_2 %7342
+       %7345 = OpShiftRightLogical %uint %7142 %int_5
+       %7347 = OpBitwiseAnd %uint %7142 %uint_31
+       %7349 = OpAccessChain %_ptr_Function_uint %7055 %7345
+       %7350 = OpLoad %uint %7349
+       %7352 = OpShiftRightLogical %uint %7350 %7347
+       %7354 = OpINotEqual %bool %7347 %uint_0
+       %7356 = OpULessThan %bool %7345 %uint_3
+       %7357 = OpLogicalAnd %bool %7354 %7356
+               OpSelectionMerge %7368 None
+               OpBranchConditional %7357 %7358 %7368
+       %7358 = OpLabel
+       %7360 = OpIAdd %uint %7345 %uint_1
+       %7361 = OpAccessChain %_ptr_Function_uint %7055 %7360
+       %7362 = OpLoad %uint %7361
+       %7364 = OpISub %uint %uint_32 %7347
+       %7365 = OpShiftLeftLogical %uint %7362 %7364
+       %7367 = OpBitwiseOr %uint %7352 %7365
+               OpBranch %7368
+       %7368 = OpLabel
+      %10336 = OpPhi %uint %7352 %7338 %7367 %7358
+       %7370 = OpIEqual %bool %7343 %uint_32
+               OpSelectionMerge %7379 None
+               OpBranchConditional %7370 %7371 %7373
+       %7373 = OpLabel
+       %7376 = OpShiftLeftLogical %uint %uint_1 %7343
+       %7377 = OpISub %uint %7376 %uint_1
+       %7378 = OpBitwiseAnd %uint %10336 %7377
+               OpBranch %7379
+       %7371 = OpLabel
+               OpBranch %7379
+       %7379 = OpLabel
+      %10337 = OpPhi %uint %10336 %7371 %7378 %7373
+               OpBranch %7381
+       %7381 = OpLabel
+      %10338 = OpPhi %uint %uint_0 %7337 %10337 %7379
+       %7148 = OpIMul %uint %uint_2 %9328
+       %7149 = OpIAdd %uint %7136 %7148
+       %7150 = OpIAdd %uint %7149 %uint_2
+               OpStore %7059 %3627
+               OpSelectionMerge %7442 None
+               OpSwitch %uint_0 %7391
+       %7391 = OpLabel
+       %7396 = OpUGreaterThanEqual %bool %7150 %9404
+               OpSelectionMerge %7399 None
+               OpBranchConditional %7396 %7398 %7399
+       %7398 = OpLabel
+               OpBranch %7442
+       %7399 = OpLabel
+       %7403 = OpISub %uint %9404 %7150
+       %7404 = OpExtInst %uint %1 UMin %uint_2 %7403
+       %7406 = OpShiftRightLogical %uint %7150 %int_5
+       %7408 = OpBitwiseAnd %uint %7150 %uint_31
+       %7410 = OpAccessChain %_ptr_Function_uint %7059 %7406
+       %7411 = OpLoad %uint %7410
+       %7413 = OpShiftRightLogical %uint %7411 %7408
+       %7415 = OpINotEqual %bool %7408 %uint_0
+       %7417 = OpULessThan %bool %7406 %uint_3
+       %7418 = OpLogicalAnd %bool %7415 %7417
+               OpSelectionMerge %7429 None
+               OpBranchConditional %7418 %7419 %7429
+       %7419 = OpLabel
+       %7421 = OpIAdd %uint %7406 %uint_1
+       %7422 = OpAccessChain %_ptr_Function_uint %7059 %7421
+       %7423 = OpLoad %uint %7422
+       %7425 = OpISub %uint %uint_32 %7408
+       %7426 = OpShiftLeftLogical %uint %7423 %7425
+       %7428 = OpBitwiseOr %uint %7413 %7426
+               OpBranch %7429
+       %7429 = OpLabel
+      %10340 = OpPhi %uint %7413 %7399 %7428 %7419
+       %7431 = OpIEqual %bool %7404 %uint_32
+               OpSelectionMerge %7440 None
+               OpBranchConditional %7431 %7432 %7434
+       %7434 = OpLabel
+       %7437 = OpShiftLeftLogical %uint %uint_1 %7404
+       %7438 = OpISub %uint %7437 %uint_1
+       %7439 = OpBitwiseAnd %uint %10340 %7438
+               OpBranch %7440
+       %7432 = OpLabel
+               OpBranch %7440
+       %7440 = OpLabel
+      %10341 = OpPhi %uint %10340 %7432 %7439 %7434
+               OpBranch %7442
+       %7442 = OpLabel
+      %10342 = OpPhi %uint %uint_0 %7398 %10341 %7440
+       %7154 = OpShiftLeftLogical %uint %10342 %int_2
+       %7155 = OpBitwiseOr %uint %10338 %7154
+       %7158 = OpIMul %uint %uint_3 %9328
+       %7159 = OpIAdd %uint %7136 %7158
+       %7160 = OpIAdd %uint %7159 %uint_4
+               OpStore %7063 %3627
+               OpSelectionMerge %7503 None
+               OpSwitch %uint_0 %7452
+       %7452 = OpLabel
+       %7457 = OpUGreaterThanEqual %bool %7160 %9404
+               OpSelectionMerge %7460 None
+               OpBranchConditional %7457 %7459 %7460
+       %7459 = OpLabel
+               OpBranch %7503
+       %7460 = OpLabel
+       %7464 = OpISub %uint %9404 %7160
+       %7465 = OpExtInst %uint %1 UMin %uint_1 %7464
+       %7467 = OpShiftRightLogical %uint %7160 %int_5
+       %7469 = OpBitwiseAnd %uint %7160 %uint_31
+       %7471 = OpAccessChain %_ptr_Function_uint %7063 %7467
+       %7472 = OpLoad %uint %7471
+       %7474 = OpShiftRightLogical %uint %7472 %7469
+       %7476 = OpINotEqual %bool %7469 %uint_0
+       %7478 = OpULessThan %bool %7467 %uint_3
+       %7479 = OpLogicalAnd %bool %7476 %7478
+               OpSelectionMerge %7490 None
+               OpBranchConditional %7479 %7480 %7490
+       %7480 = OpLabel
+       %7482 = OpIAdd %uint %7467 %uint_1
+       %7483 = OpAccessChain %_ptr_Function_uint %7063 %7482
+       %7484 = OpLoad %uint %7483
+       %7486 = OpISub %uint %uint_32 %7469
+       %7487 = OpShiftLeftLogical %uint %7484 %7486
+       %7489 = OpBitwiseOr %uint %7474 %7487
+               OpBranch %7490
+       %7490 = OpLabel
+      %10344 = OpPhi %uint %7474 %7460 %7489 %7480
+       %7492 = OpIEqual %bool %7465 %uint_32
+               OpSelectionMerge %7501 None
+               OpBranchConditional %7492 %7493 %7495
+       %7495 = OpLabel
+       %7498 = OpShiftLeftLogical %uint %uint_1 %7465
+       %7499 = OpISub %uint %7498 %uint_1
+       %7500 = OpBitwiseAnd %uint %10344 %7499
+               OpBranch %7501
+       %7493 = OpLabel
+               OpBranch %7501
+       %7501 = OpLabel
+      %10345 = OpPhi %uint %10344 %7493 %7500 %7495
+               OpBranch %7503
+       %7503 = OpLabel
+      %10346 = OpPhi %uint %uint_0 %7459 %10345 %7501
+       %7164 = OpShiftLeftLogical %uint %10346 %int_4
+       %7165 = OpBitwiseOr %uint %7155 %7164
+       %7168 = OpIMul %uint %uint_4 %9328
+       %7169 = OpIAdd %uint %7136 %7168
+       %7170 = OpIAdd %uint %7169 %uint_5
+               OpStore %7067 %3627
+               OpSelectionMerge %7564 None
+               OpSwitch %uint_0 %7513
+       %7513 = OpLabel
+       %7518 = OpUGreaterThanEqual %bool %7170 %9404
+               OpSelectionMerge %7521 None
+               OpBranchConditional %7518 %7520 %7521
+       %7520 = OpLabel
+               OpBranch %7564
+       %7521 = OpLabel
+       %7525 = OpISub %uint %9404 %7170
+       %7526 = OpExtInst %uint %1 UMin %uint_2 %7525
+       %7528 = OpShiftRightLogical %uint %7170 %int_5
+       %7530 = OpBitwiseAnd %uint %7170 %uint_31
+       %7532 = OpAccessChain %_ptr_Function_uint %7067 %7528
+       %7533 = OpLoad %uint %7532
+       %7535 = OpShiftRightLogical %uint %7533 %7530
+       %7537 = OpINotEqual %bool %7530 %uint_0
+       %7539 = OpULessThan %bool %7528 %uint_3
+       %7540 = OpLogicalAnd %bool %7537 %7539
+               OpSelectionMerge %7551 None
+               OpBranchConditional %7540 %7541 %7551
+       %7541 = OpLabel
+       %7543 = OpIAdd %uint %7528 %uint_1
+       %7544 = OpAccessChain %_ptr_Function_uint %7067 %7543
+       %7545 = OpLoad %uint %7544
+       %7547 = OpISub %uint %uint_32 %7530
+       %7548 = OpShiftLeftLogical %uint %7545 %7547
+       %7550 = OpBitwiseOr %uint %7535 %7548
+               OpBranch %7551
+       %7551 = OpLabel
+      %10348 = OpPhi %uint %7535 %7521 %7550 %7541
+       %7553 = OpIEqual %bool %7526 %uint_32
+               OpSelectionMerge %7562 None
+               OpBranchConditional %7553 %7554 %7556
+       %7556 = OpLabel
+       %7559 = OpShiftLeftLogical %uint %uint_1 %7526
+       %7560 = OpISub %uint %7559 %uint_1
+       %7561 = OpBitwiseAnd %uint %10348 %7560
+               OpBranch %7562
+       %7554 = OpLabel
+               OpBranch %7562
+       %7562 = OpLabel
+      %10349 = OpPhi %uint %10348 %7554 %7561 %7556
+               OpBranch %7564
+       %7564 = OpLabel
+      %10350 = OpPhi %uint %uint_0 %7520 %10349 %7562
+       %7174 = OpShiftLeftLogical %uint %10350 %int_5
+       %7175 = OpBitwiseOr %uint %7165 %7174
+       %7179 = OpIAdd %uint %7136 %7134
+       %7180 = OpIAdd %uint %7179 %uint_7
+               OpStore %7071 %3627
+               OpSelectionMerge %7625 None
+               OpSwitch %uint_0 %7574
+       %7574 = OpLabel
+       %7579 = OpUGreaterThanEqual %bool %7180 %9404
+               OpSelectionMerge %7582 None
+               OpBranchConditional %7579 %7581 %7582
+       %7581 = OpLabel
+               OpBranch %7625
+       %7582 = OpLabel
+       %7586 = OpISub %uint %9404 %7180
+       %7587 = OpExtInst %uint %1 UMin %uint_1 %7586
+       %7589 = OpShiftRightLogical %uint %7180 %int_5
+       %7591 = OpBitwiseAnd %uint %7180 %uint_31
+       %7593 = OpAccessChain %_ptr_Function_uint %7071 %7589
+       %7594 = OpLoad %uint %7593
+       %7596 = OpShiftRightLogical %uint %7594 %7591
+       %7598 = OpINotEqual %bool %7591 %uint_0
+       %7600 = OpULessThan %bool %7589 %uint_3
+       %7601 = OpLogicalAnd %bool %7598 %7600
+               OpSelectionMerge %7612 None
+               OpBranchConditional %7601 %7602 %7612
+       %7602 = OpLabel
+       %7604 = OpIAdd %uint %7589 %uint_1
+       %7605 = OpAccessChain %_ptr_Function_uint %7071 %7604
+       %7606 = OpLoad %uint %7605
+       %7608 = OpISub %uint %uint_32 %7591
+       %7609 = OpShiftLeftLogical %uint %7606 %7608
+       %7611 = OpBitwiseOr %uint %7596 %7609
+               OpBranch %7612
+       %7612 = OpLabel
+      %10352 = OpPhi %uint %7596 %7582 %7611 %7602
+       %7614 = OpIEqual %bool %7587 %uint_32
+               OpSelectionMerge %7623 None
+               OpBranchConditional %7614 %7615 %7617
+       %7617 = OpLabel
+       %7620 = OpShiftLeftLogical %uint %uint_1 %7587
+       %7621 = OpISub %uint %7620 %uint_1
+       %7622 = OpBitwiseAnd %uint %10352 %7621
+               OpBranch %7623
+       %7615 = OpLabel
+               OpBranch %7623
+       %7623 = OpLabel
+      %10353 = OpPhi %uint %10352 %7615 %7622 %7617
+               OpBranch %7625
+       %7625 = OpLabel
+      %10354 = OpPhi %uint %uint_0 %7581 %10353 %7623
+       %7184 = OpShiftLeftLogical %uint %10354 %int_7
+       %7185 = OpBitwiseOr %uint %7175 %7184
+       %7189 = OpIMul %uint %7139 %9328
+       %7190 = OpIAdd %uint %7136 %7189
+               OpStore %7076 %662
+       %7192 = OpAccessChain %_ptr_Function_uint %7076 %7139
+       %7193 = OpLoad %uint %7192
+       %7194 = OpIAdd %uint %7190 %7193
+               OpStore %7077 %3627
+               OpSelectionMerge %7686 None
+               OpSwitch %uint_0 %7635
+       %7635 = OpLabel
+       %7637 = OpIEqual %bool %9328 %uint_0
+       %7640 = OpUGreaterThanEqual %bool %7194 %9404
+       %7641 = OpLogicalOr %bool %7637 %7640
+               OpSelectionMerge %7643 None
+               OpBranchConditional %7641 %7642 %7643
+       %7642 = OpLabel
+               OpBranch %7686
+       %7643 = OpLabel
+       %7647 = OpISub %uint %9404 %7194
+       %7648 = OpExtInst %uint %1 UMin %9328 %7647
+       %7650 = OpShiftRightLogical %uint %7194 %int_5
+       %7652 = OpBitwiseAnd %uint %7194 %uint_31
+       %7654 = OpAccessChain %_ptr_Function_uint %7077 %7650
+       %7655 = OpLoad %uint %7654
+       %7657 = OpShiftRightLogical %uint %7655 %7652
+       %7659 = OpINotEqual %bool %7652 %uint_0
+       %7661 = OpULessThan %bool %7650 %uint_3
+       %7662 = OpLogicalAnd %bool %7659 %7661
+               OpSelectionMerge %7673 None
+               OpBranchConditional %7662 %7663 %7673
+       %7663 = OpLabel
+       %7665 = OpIAdd %uint %7650 %uint_1
+       %7666 = OpAccessChain %_ptr_Function_uint %7077 %7665
+       %7667 = OpLoad %uint %7666
+       %7669 = OpISub %uint %uint_32 %7652
+       %7670 = OpShiftLeftLogical %uint %7667 %7669
+       %7672 = OpBitwiseOr %uint %7657 %7670
+               OpBranch %7673
+       %7673 = OpLabel
+      %10356 = OpPhi %uint %7657 %7643 %7672 %7663
+       %7675 = OpIEqual %bool %7648 %uint_32
+               OpSelectionMerge %7684 None
+               OpBranchConditional %7675 %7676 %7678
+       %7678 = OpLabel
+       %7681 = OpShiftLeftLogical %uint %uint_1 %7648
+       %7682 = OpISub %uint %7681 %uint_1
+       %7683 = OpBitwiseAnd %uint %10356 %7682
+               OpBranch %7684
+       %7676 = OpLabel
+               OpBranch %7684
+       %7684 = OpLabel
+      %10357 = OpPhi %uint %10356 %7676 %7683 %7678
+               OpBranch %7686
+       %7686 = OpLabel
+      %10358 = OpPhi %uint %uint_0 %7642 %10357 %7684
+       %7718 = OpShiftRightLogical %uint %7185 %int_2
+       %7719 = OpBitwiseAnd %uint %7718 %uint_7
+       %7720 = OpIEqual %bool %7719 %uint_7
+               OpSelectionMerge %7745 None
+               OpBranchConditional %7720 %7721 %7728
+       %7728 = OpLabel
+       %7730 = OpBitwiseAnd %uint %7185 %uint_31
+       %7732 = OpShiftRightLogical %uint %7185 %int_5
+       %7733 = OpBitwiseAnd %uint %7732 %uint_3
+       %7734 = OpIEqual %bool %7733 %uint_3
+               OpSelectionMerge %7744 None
+               OpBranchConditional %7734 %7735 %7738
+       %7738 = OpLabel
+       %7809 = OpShiftRightLogical %uint %7185 %uint_7
+       %7810 = OpBitwiseAnd %uint %7809 %uint_1
+               OpBranch %7744
+       %7735 = OpLabel
+       %7803 = OpShiftRightLogical %uint %7185 %uint_7
+       %7804 = OpBitwiseAnd %uint %7803 %uint_1
+               OpBranch %7744
+       %7744 = OpLabel
+      %10373 = OpPhi %uint %uint_2 %7735 %7810 %7738
+      %10369 = OpPhi %uint %7804 %7735 %7733 %7738
+               OpBranch %7745
+       %7721 = OpLabel
+       %7723 = OpShiftRightLogical %uint %7185 %int_5
+       %7724 = OpShiftLeftLogical %uint %7723 %int_2
+       %7726 = OpBitwiseAnd %uint %7185 %uint_3
+       %7727 = OpBitwiseOr %uint %7724 %7726
+               OpBranch %7745
+       %7745 = OpLabel
+      %10372 = OpPhi %uint %uint_2 %7721 %10373 %7744
+      %10368 = OpPhi %uint %uint_2 %7721 %10369 %7744
+      %10359 = OpPhi %uint %7727 %7721 %7730 %7744
+       %7747 = OpBitwiseAnd %uint %10359 %uint_3
+       %7748 = OpIEqual %bool %7747 %uint_3
+               OpSelectionMerge %7789 None
+               OpBranchConditional %7748 %7749 %7763
+       %7763 = OpLabel
+       %7765 = OpShiftRightLogical %uint %10359 %int_2
+       %7766 = OpBitwiseAnd %uint %7765 %uint_3
+       %7767 = OpIEqual %bool %7766 %uint_3
+               OpSelectionMerge %7788 None
+               OpBranchConditional %7767 %7768 %7771
+       %7771 = OpLabel
+       %7839 = OpShiftRightLogical %uint %10359 %uint_4
+       %7840 = OpBitwiseAnd %uint %7839 %uint_1
+       %7845 = OpShiftRightLogical %uint %10359 %uint_1
+       %7846 = OpBitwiseAnd %uint %7845 %uint_1
+       %7779 = OpShiftLeftLogical %uint %7846 %int_1
+       %7852 = OpBitwiseAnd %uint %10359 %uint_1
+       %7784 = OpNot %uint %7846
+       %7785 = OpBitwiseAnd %uint %7852 %7784
+       %7786 = OpBitwiseAnd %uint %7785 %uint_1
+       %7787 = OpBitwiseOr %uint %7779 %7786
+               OpBranch %7788
+       %7768 = OpLabel
+               OpBranch %7788
+       %7788 = OpLabel
+      %10366 = OpPhi %uint %uint_2 %7768 %7840 %7771
+      %10362 = OpPhi %uint %7747 %7768 %7787 %7771
+      %10629 = OpSelect %uint %7767 %uint_2 %7766
+               OpBranch %7789
+       %7749 = OpLabel
+       %7815 = OpShiftRightLogical %uint %10359 %uint_4
+       %7816 = OpBitwiseAnd %uint %7815 %uint_1
+       %7821 = OpShiftRightLogical %uint %10359 %uint_3
+       %7822 = OpBitwiseAnd %uint %7821 %uint_1
+       %7754 = OpShiftLeftLogical %uint %7822 %int_1
+       %7827 = OpShiftRightLogical %uint %10359 %uint_2
+       %7828 = OpBitwiseAnd %uint %7827 %uint_1
+       %7759 = OpNot %uint %7822
+       %7760 = OpBitwiseAnd %uint %7828 %7759
+       %7761 = OpBitwiseAnd %uint %7760 %uint_1
+       %7762 = OpBitwiseOr %uint %7754 %7761
+               OpBranch %7789
+       %7789 = OpLabel
+      %10365 = OpPhi %uint %uint_2 %7749 %10366 %7788
+      %10363 = OpPhi %uint %7816 %7749 %10629 %7788
+      %10361 = OpPhi %uint %7762 %7749 %10362 %7788
+       %7795 = OpCompositeConstruct %_arr_uint_uint_5 %10361 %10363 %10365 %10368 %10372
+               OpStore %7714 %7795
+       %7797 = OpAccessChain %_ptr_Function_uint %7714 %7139
+       %7798 = OpLoad %uint %7797
+       %7203 = OpCompositeConstruct %v2uint %10358 %7798
+               OpBranch %7259
+       %7204 = OpLabel
+       %7207 = OpUDiv %uint %10157 %uint_3
+       %7209 = OpIMul %uint %uint_3 %9328
+       %7210 = OpIAdd %uint %7209 %uint_7
+       %7211 = OpIMul %uint %7207 %7210
+       %7214 = OpUMod %uint %10157 %uint_3
+       %7217 = OpIAdd %uint %7211 %9328
+               OpStore %7086 %3627
+               OpSelectionMerge %7918 None
+               OpSwitch %uint_0 %7867
+       %7867 = OpLabel
+       %7872 = OpUGreaterThanEqual %bool %7217 %9404
+               OpSelectionMerge %7875 None
+               OpBranchConditional %7872 %7874 %7875
+       %7874 = OpLabel
+               OpBranch %7918
+       %7875 = OpLabel
+       %7879 = OpISub %uint %9404 %7217
+       %7880 = OpExtInst %uint %1 UMin %uint_3 %7879
+       %7882 = OpShiftRightLogical %uint %7217 %int_5
+       %7884 = OpBitwiseAnd %uint %7217 %uint_31
+       %7886 = OpAccessChain %_ptr_Function_uint %7086 %7882
+       %7887 = OpLoad %uint %7886
+       %7889 = OpShiftRightLogical %uint %7887 %7884
+       %7891 = OpINotEqual %bool %7884 %uint_0
+       %7893 = OpULessThan %bool %7882 %uint_3
+       %7894 = OpLogicalAnd %bool %7891 %7893
+               OpSelectionMerge %7905 None
+               OpBranchConditional %7894 %7895 %7905
+       %7895 = OpLabel
+       %7897 = OpIAdd %uint %7882 %uint_1
+       %7898 = OpAccessChain %_ptr_Function_uint %7086 %7897
+       %7899 = OpLoad %uint %7898
+       %7901 = OpISub %uint %uint_32 %7884
+       %7902 = OpShiftLeftLogical %uint %7899 %7901
+       %7904 = OpBitwiseOr %uint %7889 %7902
+               OpBranch %7905
+       %7905 = OpLabel
+      %10314 = OpPhi %uint %7889 %7875 %7904 %7895
+       %7907 = OpIEqual %bool %7880 %uint_32
+               OpSelectionMerge %7916 None
+               OpBranchConditional %7907 %7908 %7910
+       %7910 = OpLabel
+       %7913 = OpShiftLeftLogical %uint %uint_1 %7880
+       %7914 = OpISub %uint %7913 %uint_1
+       %7915 = OpBitwiseAnd %uint %10314 %7914
+               OpBranch %7916
+       %7908 = OpLabel
+               OpBranch %7916
+       %7916 = OpLabel
+      %10315 = OpPhi %uint %10314 %7908 %7915 %7910
+               OpBranch %7918
+       %7918 = OpLabel
+      %10316 = OpPhi %uint %uint_0 %7874 %10315 %7916
+       %7223 = OpIMul %uint %uint_2 %9328
+       %7224 = OpIAdd %uint %7211 %7223
+       %7225 = OpIAdd %uint %7224 %uint_3
+               OpStore %7090 %3627
+               OpSelectionMerge %7979 None
+               OpSwitch %uint_0 %7928
+       %7928 = OpLabel
+       %7933 = OpUGreaterThanEqual %bool %7225 %9404
+               OpSelectionMerge %7936 None
+               OpBranchConditional %7933 %7935 %7936
+       %7935 = OpLabel
+               OpBranch %7979
+       %7936 = OpLabel
+       %7940 = OpISub %uint %9404 %7225
+       %7941 = OpExtInst %uint %1 UMin %uint_2 %7940
+       %7943 = OpShiftRightLogical %uint %7225 %int_5
+       %7945 = OpBitwiseAnd %uint %7225 %uint_31
+       %7947 = OpAccessChain %_ptr_Function_uint %7090 %7943
+       %7948 = OpLoad %uint %7947
+       %7950 = OpShiftRightLogical %uint %7948 %7945
+       %7952 = OpINotEqual %bool %7945 %uint_0
+       %7954 = OpULessThan %bool %7943 %uint_3
+       %7955 = OpLogicalAnd %bool %7952 %7954
+               OpSelectionMerge %7966 None
+               OpBranchConditional %7955 %7956 %7966
+       %7956 = OpLabel
+       %7958 = OpIAdd %uint %7943 %uint_1
+       %7959 = OpAccessChain %_ptr_Function_uint %7090 %7958
+       %7960 = OpLoad %uint %7959
+       %7962 = OpISub %uint %uint_32 %7945
+       %7963 = OpShiftLeftLogical %uint %7960 %7962
+       %7965 = OpBitwiseOr %uint %7950 %7963
+               OpBranch %7966
+       %7966 = OpLabel
+      %10318 = OpPhi %uint %7950 %7936 %7965 %7956
+       %7968 = OpIEqual %bool %7941 %uint_32
+               OpSelectionMerge %7977 None
+               OpBranchConditional %7968 %7969 %7971
+       %7971 = OpLabel
+       %7974 = OpShiftLeftLogical %uint %uint_1 %7941
+       %7975 = OpISub %uint %7974 %uint_1
+       %7976 = OpBitwiseAnd %uint %10318 %7975
+               OpBranch %7977
+       %7969 = OpLabel
+               OpBranch %7977
+       %7977 = OpLabel
+      %10319 = OpPhi %uint %10318 %7969 %7976 %7971
+               OpBranch %7979
+       %7979 = OpLabel
+      %10320 = OpPhi %uint %uint_0 %7935 %10319 %7977
+       %7229 = OpShiftLeftLogical %uint %10320 %int_3
+       %7230 = OpBitwiseOr %uint %10316 %7229
+       %7234 = OpIAdd %uint %7211 %7209
+       %7235 = OpIAdd %uint %7234 %uint_5
+               OpStore %7094 %3627
+               OpSelectionMerge %8040 None
+               OpSwitch %uint_0 %7989
+       %7989 = OpLabel
+       %7994 = OpUGreaterThanEqual %bool %7235 %9404
+               OpSelectionMerge %7997 None
+               OpBranchConditional %7994 %7996 %7997
+       %7996 = OpLabel
+               OpBranch %8040
+       %7997 = OpLabel
+       %8001 = OpISub %uint %9404 %7235
+       %8002 = OpExtInst %uint %1 UMin %uint_2 %8001
+       %8004 = OpShiftRightLogical %uint %7235 %int_5
+       %8006 = OpBitwiseAnd %uint %7235 %uint_31
+       %8008 = OpAccessChain %_ptr_Function_uint %7094 %8004
+       %8009 = OpLoad %uint %8008
+       %8011 = OpShiftRightLogical %uint %8009 %8006
+       %8013 = OpINotEqual %bool %8006 %uint_0
+       %8015 = OpULessThan %bool %8004 %uint_3
+       %8016 = OpLogicalAnd %bool %8013 %8015
+               OpSelectionMerge %8027 None
+               OpBranchConditional %8016 %8017 %8027
+       %8017 = OpLabel
+       %8019 = OpIAdd %uint %8004 %uint_1
+       %8020 = OpAccessChain %_ptr_Function_uint %7094 %8019
+       %8021 = OpLoad %uint %8020
+       %8023 = OpISub %uint %uint_32 %8006
+       %8024 = OpShiftLeftLogical %uint %8021 %8023
+       %8026 = OpBitwiseOr %uint %8011 %8024
+               OpBranch %8027
+       %8027 = OpLabel
+      %10322 = OpPhi %uint %8011 %7997 %8026 %8017
+       %8029 = OpIEqual %bool %8002 %uint_32
+               OpSelectionMerge %8038 None
+               OpBranchConditional %8029 %8030 %8032
+       %8032 = OpLabel
+       %8035 = OpShiftLeftLogical %uint %uint_1 %8002
+       %8036 = OpISub %uint %8035 %uint_1
+       %8037 = OpBitwiseAnd %uint %10322 %8036
+               OpBranch %8038
+       %8030 = OpLabel
+               OpBranch %8038
+       %8038 = OpLabel
+      %10323 = OpPhi %uint %10322 %8030 %8037 %8032
+               OpBranch %8040
+       %8040 = OpLabel
+      %10324 = OpPhi %uint %uint_0 %7996 %10323 %8038
+       %7239 = OpShiftLeftLogical %uint %10324 %int_5
+       %7240 = OpBitwiseOr %uint %7230 %7239
+       %7244 = OpIMul %uint %7214 %9328
+       %7245 = OpIAdd %uint %7211 %7244
+               OpStore %7099 %741
+       %7247 = OpAccessChain %_ptr_Function_uint %7099 %7214
+       %7248 = OpLoad %uint %7247
+       %7249 = OpIAdd %uint %7245 %7248
+               OpStore %7100 %3627
+               OpSelectionMerge %8101 None
+               OpSwitch %uint_0 %8050
+       %8050 = OpLabel
+       %8052 = OpIEqual %bool %9328 %uint_0
+       %8055 = OpUGreaterThanEqual %bool %7249 %9404
+       %8056 = OpLogicalOr %bool %8052 %8055
+               OpSelectionMerge %8058 None
+               OpBranchConditional %8056 %8057 %8058
+       %8057 = OpLabel
+               OpBranch %8101
+       %8058 = OpLabel
+       %8062 = OpISub %uint %9404 %7249
+       %8063 = OpExtInst %uint %1 UMin %9328 %8062
+       %8065 = OpShiftRightLogical %uint %7249 %int_5
+       %8067 = OpBitwiseAnd %uint %7249 %uint_31
+       %8069 = OpAccessChain %_ptr_Function_uint %7100 %8065
+       %8070 = OpLoad %uint %8069
+       %8072 = OpShiftRightLogical %uint %8070 %8067
+       %8074 = OpINotEqual %bool %8067 %uint_0
+       %8076 = OpULessThan %bool %8065 %uint_3
+       %8077 = OpLogicalAnd %bool %8074 %8076
+               OpSelectionMerge %8088 None
+               OpBranchConditional %8077 %8078 %8088
+       %8078 = OpLabel
+       %8080 = OpIAdd %uint %8065 %uint_1
+       %8081 = OpAccessChain %_ptr_Function_uint %7100 %8080
+       %8082 = OpLoad %uint %8081
+       %8084 = OpISub %uint %uint_32 %8067
+       %8085 = OpShiftLeftLogical %uint %8082 %8084
+       %8087 = OpBitwiseOr %uint %8072 %8085
+               OpBranch %8088
+       %8088 = OpLabel
+      %10326 = OpPhi %uint %8072 %8058 %8087 %8078
+       %8090 = OpIEqual %bool %8063 %uint_32
+               OpSelectionMerge %8099 None
+               OpBranchConditional %8090 %8091 %8093
+       %8093 = OpLabel
+       %8096 = OpShiftLeftLogical %uint %uint_1 %8063
+       %8097 = OpISub %uint %8096 %uint_1
+       %8098 = OpBitwiseAnd %uint %10326 %8097
+               OpBranch %8099
+       %8091 = OpLabel
+               OpBranch %8099
+       %8099 = OpLabel
+      %10327 = OpPhi %uint %10326 %8091 %8098 %8093
+               OpBranch %8101
+       %8101 = OpLabel
+      %10328 = OpPhi %uint %uint_0 %8057 %10327 %8099
+               OpSelectionMerge %8211 None
+               OpSwitch %uint_0 %8126
+       %8126 = OpLabel
+       %8128 = OpShiftRightLogical %uint %7240 %int_1
+       %8129 = OpBitwiseAnd %uint %8128 %uint_3
+       %8130 = OpIEqual %bool %8129 %uint_3
+               OpSelectionMerge %8136 None
+               OpBranchConditional %8130 %8131 %8136
+       %8131 = OpLabel
+       %8133 = OpShiftRightLogical %uint %7240 %int_5
+       %8134 = OpBitwiseAnd %uint %8133 %uint_3
+       %8135 = OpIEqual %bool %8134 %uint_0
+               OpBranch %8136
+       %8136 = OpLabel
+       %8137 = OpPhi %bool %8130 %8126 %8135 %8131
+               OpSelectionMerge %8164 None
+               OpBranchConditional %8137 %8138 %8164
+       %8138 = OpLabel
+       %8218 = OpBitwiseAnd %uint %7240 %uint_1
+       %8141 = OpShiftLeftLogical %uint %8218 %int_2
+       %8223 = OpShiftRightLogical %uint %7240 %uint_4
+       %8224 = OpBitwiseAnd %uint %8223 %uint_1
+       %8146 = OpNot %uint %8218
+       %8147 = OpBitwiseAnd %uint %8224 %8146
+       %8148 = OpBitwiseAnd %uint %8147 %uint_1
+       %8149 = OpShiftLeftLogical %uint %8148 %int_1
+       %8150 = OpBitwiseOr %uint %8141 %8149
+       %8235 = OpShiftRightLogical %uint %7240 %uint_3
+       %8236 = OpBitwiseAnd %uint %8235 %uint_1
+       %8156 = OpBitwiseAnd %uint %8236 %8146
+       %8157 = OpBitwiseAnd %uint %8156 %uint_1
+       %8158 = OpBitwiseOr %uint %8150 %8157
+       %8160 = OpCompositeConstruct %_arr_uint_uint_3 %uint_4 %uint_4 %8158
+               OpStore %8116 %8160
+       %8162 = OpAccessChain %_ptr_Function_uint %8116 %7214
+       %8163 = OpLoad %uint %8162
+               OpBranch %8211
+       %8164 = OpLabel
+               OpSelectionMerge %8189 None
+               OpBranchConditional %8130 %8169 %8183
+       %8183 = OpLabel
+       %8185 = OpShiftRightLogical %uint %7240 %int_5
+       %8186 = OpBitwiseAnd %uint %8185 %uint_3
+       %8188 = OpBitwiseAnd %uint %7240 %uint_31
+               OpBranch %8189
+       %8169 = OpLabel
+       %8171 = OpShiftRightLogical %uint %7240 %int_3
+       %8172 = OpBitwiseAnd %uint %8171 %uint_3
+       %8173 = OpShiftLeftLogical %uint %8172 %int_3
+       %8175 = OpShiftRightLogical %uint %7240 %int_5
+       %8176 = OpNot %uint %8175
+       %8177 = OpBitwiseAnd %uint %8176 %uint_3
+       %8178 = OpShiftLeftLogical %uint %8177 %int_1
+       %8179 = OpBitwiseOr %uint %8173 %8178
+       %8248 = OpBitwiseAnd %uint %7240 %uint_1
+       %8182 = OpBitwiseOr %uint %8179 %8248
+               OpBranch %8189
+       %8189 = OpLabel
+      %10333 = OpPhi %uint %uint_4 %8169 %8186 %8183
+      %10329 = OpPhi %uint %8182 %8169 %8188 %8183
+       %8191 = OpBitwiseAnd %uint %10329 %uint_7
+       %8192 = OpIEqual %bool %8191 %uint_5
+               OpSelectionMerge %8203 None
+               OpBranchConditional %8192 %8193 %8197
+       %8197 = OpLabel
+       %8199 = OpShiftRightLogical %uint %10329 %int_3
+       %8200 = OpBitwiseAnd %uint %8199 %uint_3
+               OpBranch %8203
+       %8193 = OpLabel
+       %8195 = OpShiftRightLogical %uint %10329 %int_3
+       %8196 = OpBitwiseAnd %uint %8195 %uint_3
+               OpBranch %8203
+       %8203 = OpLabel
+      %10331 = OpPhi %uint %uint_4 %8193 %8200 %8197
+      %10330 = OpPhi %uint %8196 %8193 %8191 %8197
+       %8207 = OpCompositeConstruct %_arr_uint_uint_3 %10330 %10331 %10333
+               OpStore %8123 %8207
+       %8209 = OpAccessChain %_ptr_Function_uint %8123 %7214
+       %8210 = OpLoad %uint %8209
+               OpBranch %8211
+       %8211 = OpLabel
+      %10334 = OpPhi %uint %8163 %8138 %8210 %8203
+       %7258 = OpCompositeConstruct %v2uint %10328 %10334
+               OpBranch %7259
+       %7259 = OpLabel
+      %10379 = OpPhi %v2uint %7124 %7320 %7203 %7789 %7258 %8211
+               OpSelectionMerge %8350 None
+               OpBranchConditional %7113 %8271 %8276
+       %8276 = OpLabel
+       %8278 = OpIEqual %bool %9328 %uint_0
+               OpSelectionMerge %8349 None
+               OpBranchConditional %8278 %8279 %8295
+       %8295 = OpLabel
+       %8297 = OpCompositeExtract %uint %10379 0
+       %8298 = OpBitwiseAnd %uint %8297 %uint_1
+       %8299 = OpINotEqual %bool %8298 %uint_0
+       %8300 = OpSelect %uint %8299 %uint_127 %uint_0
+       %8303 = OpShiftRightLogical %uint %8297 %int_1
+               OpSelectionMerge %8335 None
+               OpBranchConditional %4583 %8307 %8322
+       %8322 = OpLabel
+       %8324 = OpIEqual %bool %9328 %uint_1
+       %8325 = OpSelect %uint %8324 %uint_28 %uint_13
+               OpSelectionMerge %8333 None
+               OpBranchConditional %8324 %8328 %8329
+       %8329 = OpLabel
+       %8331 = OpBitwiseAnd %uint %8303 %uint_1
+       %8332 = OpIMul %uint %8331 %uint_66
+               OpBranch %8333
+       %8328 = OpLabel
+               OpBranch %8333
+       %8333 = OpLabel
+      %10380 = OpPhi %uint %uint_0 %8328 %8332 %8329
+               OpBranch %8335
+       %8307 = OpLabel
+               OpSelectionMerge %8321 None
+               OpSwitch %9328 %8309 1 %8316 2 %8317
+       %8317 = OpLabel
+       %8319 = OpBitwiseAnd %uint %8303 %uint_1
+       %8320 = OpIMul %uint %8319 %uint_69
+               OpBranch %8321
+       %8316 = OpLabel
+               OpBranch %8321
+       %8309 = OpLabel
+       %8311 = OpBitwiseAnd %uint %8303 %uint_3
+       %8312 = OpShiftLeftLogical %uint %8311 %int_5
+       %8315 = OpBitwiseOr %uint %8312 %8311
+               OpBranch %8321
+       %8321 = OpLabel
+      %10385 = OpPhi %uint %8315 %8309 %uint_0 %8316 %8320 %8317
+      %10382 = OpPhi %uint %uint_11 %8309 %uint_50 %8316 %uint_23 %8317
+               OpBranch %8335
+       %8335 = OpLabel
+      %10384 = OpPhi %uint %10385 %8321 %10380 %8333
+      %10381 = OpPhi %uint %10382 %8321 %8325 %8333
+       %8337 = OpCompositeExtract %uint %10379 1
+       %8339 = OpIMul %uint %8337 %10381
+       %8341 = OpIAdd %uint %8339 %10384
+       %8343 = OpBitwiseXor %uint %8341 %8300
+       %8345 = OpBitwiseAnd %uint %8300 %uint_32
+       %8347 = OpShiftRightLogical %uint %8343 %int_2
+       %8348 = OpBitwiseOr %uint %8345 %8347
+               OpBranch %8349
+       %8279 = OpLabel
+               OpSelectionMerge %8293 None
+               OpBranchConditional %4583 %8283 %8288
+       %8288 = OpLabel
+       %8290 = OpCompositeExtract %uint %10379 1
+               OpStore %8256 %1903
+       %8291 = OpAccessChain %_ptr_Function_uint %8256 %8290
+       %8292 = OpLoad %uint %8291
+               OpBranch %8293
+       %8283 = OpLabel
+       %8285 = OpCompositeExtract %uint %10379 1
+               OpStore %8255 %1895
+       %8286 = OpAccessChain %_ptr_Function_uint %8255 %8285
+       %8287 = OpLoad %uint %8286
+               OpBranch %8293
+       %8293 = OpLabel
+      %10386 = OpPhi %uint %8287 %8283 %8292 %8288
+               OpBranch %8349
+       %8349 = OpLabel
+      %10392 = OpPhi %uint %10386 %8293 %8348 %8335
+               OpBranch %8350
+       %8271 = OpLabel
+       %8273 = OpCompositeExtract %uint %10379 0
+               OpSelectionMerge %8403 None
+               OpSwitch %uint_0 %8367
+       %8367 = OpLabel
+       %8369 = OpIEqual %bool %9328 %uint_0
+               OpSelectionMerge %8371 None
+               OpBranchConditional %8369 %8370 %8371
+       %8370 = OpLabel
+               OpBranch %8403
+       %8371 = OpLabel
+       %8373 = OpShiftLeftLogical %uint %uint_1 %9328
+       %8374 = OpISub %uint %8373 %uint_1
+       %8376 = OpBitwiseAnd %uint %8273 %8374
+               OpBranch %8377
+       %8377 = OpLabel
+      %10388 = OpPhi %uint %uint_0 %8371 %8396 %8382
+      %10387 = OpPhi %uint %uint_0 %8371 %8399 %8382
+       %8381 = OpULessThan %bool %10387 %uint_6
+               OpLoopMerge %8401 %8382 None
+               OpBranchConditional %8381 %8382 %8401
+       %8382 = OpLabel
+       %8386 = OpISub %uint %uint_6 %10387
+       %8387 = OpExtInst %uint %1 UMin %9328 %8386
+       %8390 = OpShiftLeftLogical %uint %10388 %8387
+       %8394 = OpISub %uint %9328 %8387
+       %8395 = OpShiftRightLogical %uint %8376 %8394
+       %8396 = OpBitwiseOr %uint %8390 %8395
+       %8399 = OpIAdd %uint %10387 %8387
+               OpBranch %8377
+       %8401 = OpLabel
+               OpBranch %8403
+       %8403 = OpLabel
+      %10390 = OpPhi %uint %uint_0 %8370 %10388 %8401
+               OpBranch %8350
+       %8350 = OpLabel
+      %10391 = OpPhi %uint %10390 %8403 %10392 %8349
+       %8352 = OpUGreaterThan %bool %10391 %uint_32
+               OpSelectionMerge %8358 None
+               OpBranchConditional %8352 %8353 %8356
+       %8356 = OpLabel
+               OpBranch %8358
+       %8353 = OpLabel
+       %8355 = OpIAdd %uint %10391 %uint_1
+               OpBranch %8358
+       %8358 = OpLabel
+      %10393 = OpPhi %uint %8355 %8353 %10391 %8356
+       %3655 = OpShiftRightLogical %uint %10157 %int_2
+       %3658 = OpBitwiseAnd %uint %10157 %uint_3
+       %3659 = OpIMul %uint %3658 %uint_8
+       %3660 = OpShiftLeftLogical %uint %10393 %3659
+       %3661 = OpAccessChain %_ptr_Function_uint %1992 %3655
+       %3662 = OpLoad %uint %3661
+       %3663 = OpBitwiseOr %uint %3662 %3660
+               OpStore %3661 %3663
+               OpBranch %3665
+       %3665 = OpLabel
+       %3667 = OpIAdd %uint %10157 %int_1
+               OpBranch %3639
+       %3668 = OpLabel
+       %3671 = OpIMul %uint %3098 %3085
+       %3672 = OpULessThan %bool %3671 %uint_32
+       %3674 = OpIAdd %uint %9410 %uint_1
+       %3675 = OpBitwiseAnd %uint %3674 %uint_3
+               OpBranch %3676
+       %3676 = OpLabel
+      %10158 = OpPhi %uint %uint_0 %3668 %3800 %3798
+       %3681 = OpULessThan %bool %10158 %3124
+               OpLoopMerge %3801 %3798 None
+               OpBranchConditional %3681 %3682 %3801
+       %3682 = OpLabel
+       %3688 = OpIAdd %uint %3086 %10158
+       %3691 = OpIMul %uint %3688 %3107
+       %3692 = OpIAdd %uint %3108 %3691
+       %3695 = OpIAdd %uint %3692 %3099
+               OpBranch %3696
+       %3696 = OpLabel
+      %10159 = OpPhi %uint %uint_0 %3682 %3796 %3794
+       %3701 = OpULessThan %bool %10159 %3117
+               OpLoopMerge %3797 %3794 None
+               OpBranchConditional %3701 %3702 %3797
+       %3702 = OpLabel
+               OpSelectionMerge %8577 None
+               OpSwitch %uint_0 %8422
+       %8422 = OpLabel
+               OpSelectionMerge %8426 None
+               OpBranchConditional %3414 %8425 %8426
+       %8425 = OpLabel
+               OpBranch %8577
+       %8426 = OpLabel
+               OpSelectionMerge %8433 None
+               OpBranchConditional %3672 %8428 %8433
+       %8428 = OpLabel
+       %8430 = OpIMul %uint %10159 %uint_2
+       %8432 = OpIMul %uint %10158 %uint_2
+               OpBranch %8433
+       %8433 = OpLabel
+      %10267 = OpPhi %uint %10158 %8426 %8432 %8428
+      %10264 = OpPhi %uint %10159 %8426 %8430 %8428
+       %8436 = OpIMul %uint %4339 %uint_1024
+       %8438 = OpIAdd %uint %10178 %8436
+       %8582 = OpShiftRightLogical %uint %8438 %int_15
+       %8584 = OpBitwiseXor %uint %8438 %8582
+       %8586 = OpShiftLeftLogical %uint %8584 %int_17
+       %8588 = OpISub %uint %8584 %8586
+       %8590 = OpShiftLeftLogical %uint %8588 %int_7
+       %8592 = OpIAdd %uint %8588 %8590
+       %8594 = OpShiftLeftLogical %uint %8592 %int_4
+       %8596 = OpIAdd %uint %8592 %8594
+       %8598 = OpShiftRightLogical %uint %8596 %int_5
+       %8600 = OpBitwiseXor %uint %8596 %8598
+       %8602 = OpShiftLeftLogical %uint %8600 %int_16
+       %8604 = OpIAdd %uint %8600 %8602
+       %8606 = OpShiftRightLogical %uint %8604 %int_7
+       %8608 = OpBitwiseXor %uint %8604 %8606
+       %8610 = OpShiftRightLogical %uint %8608 %int_3
+       %8612 = OpBitwiseXor %uint %8608 %8610
+       %8614 = OpShiftLeftLogical %uint %8612 %int_6
+       %8616 = OpBitwiseXor %uint %8612 %8614
+       %8618 = OpShiftRightLogical %uint %8616 %int_17
+       %8620 = OpBitwiseXor %uint %8616 %8618
+       %8442 = OpBitwiseAnd %uint %8438 %uint_1
+       %8443 = OpINotEqual %bool %8442 %uint_0
+               OpSelectionMerge %8460 None
+               OpBranchConditional %8443 %8444 %8452
+       %8452 = OpLabel
+       %8454 = OpIEqual %bool %3403 %uint_3
+       %8455 = OpSelect %uint %8454 %uint_6 %uint_5
+       %8457 = OpBitwiseAnd %uint %8438 %uint_2
+       %8458 = OpINotEqual %bool %8457 %uint_0
+       %8459 = OpSelect %uint %8458 %uint_4 %uint_5
+               OpBranch %8460
+       %8444 = OpLabel
+       %8446 = OpBitwiseAnd %uint %8438 %uint_2
+       %8447 = OpINotEqual %bool %8446 %uint_0
+       %8448 = OpSelect %uint %8447 %uint_4 %uint_5
+       %8450 = OpIEqual %bool %3403 %uint_3
+       %8451 = OpSelect %uint %8450 %uint_6 %uint_5
+               OpBranch %8460
+       %8460 = OpLabel
+      %10275 = OpPhi %uint %8451 %8444 %8459 %8452
+      %10273 = OpPhi %uint %8448 %8444 %8455 %8452
+               OpBranch %8461
+       %8461 = OpLabel
+      %10261 = OpPhi %uint %uint_0 %8460 %8485 %8465
+       %8464 = OpULessThan %bool %10261 %uint_8
+               OpLoopMerge %8486 %8465 None
+               OpBranchConditional %8464 %8465 %8486
+       %8465 = OpLabel
+       %8468 = OpIMul %uint %uint_4 %10261
+       %8469 = OpShiftRightLogical %uint %8620 %8468
+       %8470 = OpBitwiseAnd %uint %8469 %uint_15
+       %8474 = OpIMul %uint %8470 %8470
+       %8476 = OpBitwiseAnd %uint %10261 %uint_1
+       %8477 = OpIEqual %bool %8476 %uint_0
+       %8480 = OpSelect %uint %8477 %10273 %10275
+       %8481 = OpShiftRightLogical %uint %8474 %8480
+       %8482 = OpAccessChain %_ptr_Function_uint %8413 %10261
+               OpStore %8482 %8481
+       %8485 = OpIAdd %uint %10261 %int_1
+               OpBranch %8461
+       %8486 = OpLabel
+       %8487 = OpAccessChain %_ptr_Function_uint %8413 %int_0
+       %8488 = OpLoad %uint %8487
+       %8490 = OpIMul %uint %8488 %10264
+       %8491 = OpAccessChain %_ptr_Function_uint %8413 %int_1
+       %8492 = OpLoad %uint %8491
+       %8494 = OpIMul %uint %8492 %10267
+       %8495 = OpIAdd %uint %8490 %8494
+       %8497 = OpShiftRightLogical %uint %8620 %int_14
+       %8498 = OpIAdd %uint %8495 %8497
+       %8499 = OpBitwiseAnd %uint %8498 %uint_63
+       %8500 = OpAccessChain %_ptr_Function_uint %8413 %int_2
+       %8501 = OpLoad %uint %8500
+       %8503 = OpIMul %uint %8501 %10264
+       %8504 = OpAccessChain %_ptr_Function_uint %8413 %int_3
+       %8505 = OpLoad %uint %8504
+       %8507 = OpIMul %uint %8505 %10267
+       %8508 = OpIAdd %uint %8503 %8507
+       %8510 = OpShiftRightLogical %uint %8620 %int_10
+       %8511 = OpIAdd %uint %8508 %8510
+       %8512 = OpBitwiseAnd %uint %8511 %uint_63
+       %8514 = OpULessThan %bool %3403 %uint_3
+               OpSelectionMerge %8530 None
+               OpBranchConditional %8514 %8515 %8516
+       %8516 = OpLabel
+       %8517 = OpAccessChain %_ptr_Function_uint %8413 %int_4
+       %8518 = OpLoad %uint %8517
+       %8520 = OpIMul %uint %8518 %10264
+       %8521 = OpAccessChain %_ptr_Function_uint %8413 %int_5
+       %8522 = OpLoad %uint %8521
+       %8524 = OpIMul %uint %8522 %10267
+       %8525 = OpIAdd %uint %8520 %8524
+       %8527 = OpShiftRightLogical %uint %8620 %int_6
+       %8528 = OpIAdd %uint %8525 %8527
+       %8529 = OpBitwiseAnd %uint %8528 %uint_63
+               OpBranch %8530
+       %8515 = OpLabel
+               OpBranch %8530
+       %8530 = OpLabel
+      %10268 = OpPhi %uint %uint_0 %8515 %8529 %8516
+       %8533 = OpULessThan %bool %3403 %uint_4
+               OpSelectionMerge %8549 None
+               OpBranchConditional %8533 %8534 %8535
+       %8535 = OpLabel
+       %8536 = OpAccessChain %_ptr_Function_uint %8413 %int_6
+       %8537 = OpLoad %uint %8536
+       %8539 = OpIMul %uint %8537 %10264
+       %8540 = OpAccessChain %_ptr_Function_uint %8413 %int_7
+       %8541 = OpLoad %uint %8540
+       %8543 = OpIMul %uint %8541 %10267
+       %8544 = OpIAdd %uint %8539 %8543
+       %8546 = OpShiftRightLogical %uint %8620 %int_2
+       %8547 = OpIAdd %uint %8544 %8546
+       %8548 = OpBitwiseAnd %uint %8547 %uint_63
+               OpBranch %8549
+       %8534 = OpLabel
+               OpBranch %8549
+       %8549 = OpLabel
+      %10271 = OpPhi %uint %uint_0 %8534 %8548 %8535
+       %8553 = OpUGreaterThanEqual %bool %8499 %8512
+       %8556 = OpUGreaterThanEqual %bool %8499 %10268
+       %8557 = OpLogicalAnd %bool %8553 %8556
+       %8560 = OpUGreaterThanEqual %bool %8499 %10271
+       %8561 = OpLogicalAnd %bool %8557 %8560
+               OpSelectionMerge %8563 None
+               OpBranchConditional %8561 %8562 %8563
+       %8562 = OpLabel
+               OpBranch %8577
+       %8563 = OpLabel
+       %8566 = OpUGreaterThanEqual %bool %8512 %10268
+       %8569 = OpUGreaterThanEqual %bool %8512 %10271
+       %8570 = OpLogicalAnd %bool %8566 %8569
+               OpSelectionMerge %8572 None
+               OpBranchConditional %8570 %8571 %8572
+       %8571 = OpLabel
+               OpBranch %8577
+       %8572 = OpLabel
+       %8575 = OpUGreaterThanEqual %bool %10268 %10271
+       %8576 = OpSelect %uint %8575 %uint_2 %uint_3
+               OpBranch %8577
+       %8577 = OpLabel
+      %10276 = OpPhi %uint %uint_0 %8425 %uint_0 %8562 %uint_1 %8571 %8576 %8572
+       %8643 = OpUDiv %uint %3098 %uint_2
+       %8644 = OpIAdd %uint %uint_1024 %8643
+       %8647 = OpISub %uint %3098 %uint_1
+       %8648 = OpUDiv %uint %8644 %8647
+       %8649 = OpBitcast %int %8648
+       %8652 = OpUDiv %uint %3085 %uint_2
+       %8653 = OpIAdd %uint %uint_1024 %8652
+       %8656 = OpISub %uint %3085 %uint_1
+       %8657 = OpUDiv %uint %8653 %8656
+       %8658 = OpBitcast %int %8657
+       %8661 = OpBitcast %int %9368
+       %8665 = OpBitcast %int %9352
+       %8666 = OpIMul %int %8661 %8665
+       %8669 = OpBitcast %int %10159
+       %8670 = OpIMul %int %8649 %8669
+       %8672 = OpISub %int %8661 %int_1
+       %8673 = OpIMul %int %8670 %8672
+       %8674 = OpIAdd %int %8673 %int_32
+       %8675 = OpShiftRightArithmetic %int %8674 %int_6
+       %8678 = OpBitcast %int %10158
+       %8679 = OpIMul %int %8658 %8678
+       %8683 = OpISub %int %8665 %int_1
+       %8684 = OpIMul %int %8679 %8683
+       %8685 = OpIAdd %int %8684 %int_32
+       %8686 = OpShiftRightArithmetic %int %8685 %int_6
+       %8688 = OpShiftRightArithmetic %int %8675 %int_4
+       %8690 = OpBitwiseAnd %int %8675 %int_15
+       %8692 = OpShiftRightArithmetic %int %8686 %int_4
+       %8694 = OpBitwiseAnd %int %8686 %int_15
+       %8697 = OpIMul %int %8690 %8694
+       %8698 = OpIAdd %int %8697 %int_8
+       %8699 = OpShiftRightArithmetic %int %8698 %int_4
+       %8703 = OpIMul %int %8692 %8661
+       %8704 = OpIAdd %int %8688 %8703
+       %8707 = OpSLessThan %bool %8704 %8666
+               OpSelectionMerge %8747 None
+               OpBranchConditional %8707 %8708 %8747
+       %8708 = OpLabel
+       %8710 = OpBitcast %uint %8704
+       %8712 = OpIMul %uint %8710 %3432
+       %8799 = OpShiftRightLogical %uint %8712 %int_2
+       %8800 = OpAccessChain %_ptr_Function_uint %1992 %8799
+       %8801 = OpLoad %uint %8800
+       %8803 = OpBitwiseAnd %uint %8712 %uint_3
+       %8804 = OpIMul %uint %8803 %uint_8
+       %8805 = OpShiftRightLogical %uint %8801 %8804
+       %8806 = OpBitwiseAnd %uint %8805 %uint_255
+       %8716 = OpBitcast %int %8806
+       %8718 = OpISub %int %int_16 %8690
+       %8720 = OpISub %int %8718 %8694
+       %8722 = OpIAdd %int %8720 %8699
+       %8723 = OpIMul %int %8716 %8722
+       %8725 = OpIAdd %int %int_8 %8723
+       %8727 = OpIAdd %int %8704 %int_1
+       %8729 = OpSLessThan %bool %8727 %8666
+               OpSelectionMerge %8746 None
+               OpBranchConditional %8729 %8730 %8746
+       %8730 = OpLabel
+       %8733 = OpBitcast %uint %8727
+       %8735 = OpIMul %uint %8733 %3432
+       %8810 = OpShiftRightLogical %uint %8735 %int_2
+       %8811 = OpAccessChain %_ptr_Function_uint %1992 %8810
+       %8812 = OpLoad %uint %8811
+       %8814 = OpBitwiseAnd %uint %8735 %uint_3
+       %8815 = OpIMul %uint %8814 %uint_8
+       %8816 = OpShiftRightLogical %uint %8812 %8815
+       %8817 = OpBitwiseAnd %uint %8816 %uint_255
+       %8739 = OpBitcast %int %8817
+       %8742 = OpISub %int %8690 %8699
+       %8743 = OpIMul %int %8739 %8742
+       %8745 = OpIAdd %int %8725 %8743
+               OpBranch %8746
+       %8746 = OpLabel
+      %10290 = OpPhi %int %8725 %8708 %8745 %8730
+               OpBranch %8747
+       %8747 = OpLabel
+      %10289 = OpPhi %int %int_8 %8577 %10290 %8746
+       %8750 = OpIAdd %int %8704 %8661
+       %8752 = OpSLessThan %bool %8750 %8666
+               OpSelectionMerge %8793 None
+               OpBranchConditional %8752 %8753 %8793
+       %8753 = OpLabel
+       %8757 = OpBitcast %uint %8750
+       %8759 = OpIMul %uint %8757 %3432
+       %8821 = OpShiftRightLogical %uint %8759 %int_2
+       %8822 = OpAccessChain %_ptr_Function_uint %1992 %8821
+       %8823 = OpLoad %uint %8822
+       %8825 = OpBitwiseAnd %uint %8759 %uint_3
+       %8826 = OpIMul %uint %8825 %uint_8
+       %8827 = OpShiftRightLogical %uint %8823 %8826
+       %8828 = OpBitwiseAnd %uint %8827 %uint_255
+       %8763 = OpBitcast %int %8828
+       %8766 = OpISub %int %8694 %8699
+       %8767 = OpIMul %int %8763 %8766
+       %8769 = OpIAdd %int %10289 %8767
+       %8773 = OpIAdd %int %8750 %int_1
+       %8775 = OpSLessThan %bool %8773 %8666
+               OpSelectionMerge %8792 None
+               OpBranchConditional %8775 %8776 %8792
+       %8776 = OpLabel
+       %8781 = OpBitcast %uint %8773
+       %8783 = OpIMul %uint %8781 %3432
+       %8832 = OpShiftRightLogical %uint %8783 %int_2
+       %8833 = OpAccessChain %_ptr_Function_uint %1992 %8832
+       %8834 = OpLoad %uint %8833
+       %8836 = OpBitwiseAnd %uint %8783 %uint_3
+       %8837 = OpIMul %uint %8836 %uint_8
+       %8838 = OpShiftRightLogical %uint %8834 %8837
+       %8839 = OpBitwiseAnd %uint %8838 %uint_255
+       %8787 = OpBitcast %int %8839
+       %8789 = OpIMul %int %8787 %8699
+       %8791 = OpIAdd %int %8769 %8789
+               OpBranch %8792
+       %8792 = OpLabel
+      %10292 = OpPhi %int %8769 %8753 %8791 %8776
+               OpBranch %8793
+       %8793 = OpLabel
+      %10291 = OpPhi %int %10289 %8747 %10292 %8792
+       %8795 = OpShiftRightArithmetic %int %10291 %int_4
+               OpSelectionMerge %3724 None
+               OpBranchConditional %9317 %3716 %3722
+       %3722 = OpLabel
+               OpBranch %3724
+       %3716 = OpLabel
+               OpSelectionMerge %8965 None
+               OpBranchConditional %8707 %8926 %8965
+       %8926 = OpLabel
+       %8928 = OpBitcast %uint %8704
+       %8930 = OpIMul %uint %8928 %3432
+       %8932 = OpIAdd %uint %8930 %uint_1
+       %9017 = OpShiftRightLogical %uint %8932 %int_2
+       %9018 = OpAccessChain %_ptr_Function_uint %1992 %9017
+       %9019 = OpLoad %uint %9018
+       %9021 = OpBitwiseAnd %uint %8932 %uint_3
+       %9022 = OpIMul %uint %9021 %uint_8
+       %9023 = OpShiftRightLogical %uint %9019 %9022
+       %9024 = OpBitwiseAnd %uint %9023 %uint_255
+       %8934 = OpBitcast %int %9024
+       %8936 = OpISub %int %int_16 %8690
+       %8938 = OpISub %int %8936 %8694
+       %8940 = OpIAdd %int %8938 %8699
+       %8941 = OpIMul %int %8934 %8940
+       %8943 = OpIAdd %int %int_8 %8941
+       %8945 = OpIAdd %int %8704 %int_1
+       %8947 = OpSLessThan %bool %8945 %8666
+               OpSelectionMerge %8964 None
+               OpBranchConditional %8947 %8948 %8964
+       %8948 = OpLabel
+       %8951 = OpBitcast %uint %8945
+       %8953 = OpIMul %uint %8951 %3432
+       %8955 = OpIAdd %uint %8953 %uint_1
+       %9028 = OpShiftRightLogical %uint %8955 %int_2
+       %9029 = OpAccessChain %_ptr_Function_uint %1992 %9028
+       %9030 = OpLoad %uint %9029
+       %9032 = OpBitwiseAnd %uint %8955 %uint_3
+       %9033 = OpIMul %uint %9032 %uint_8
+       %9034 = OpShiftRightLogical %uint %9030 %9033
+       %9035 = OpBitwiseAnd %uint %9034 %uint_255
+       %8957 = OpBitcast %int %9035
+       %8960 = OpISub %int %8690 %8699
+       %8961 = OpIMul %int %8957 %8960
+       %8963 = OpIAdd %int %8943 %8961
+               OpBranch %8964
+       %8964 = OpLabel
+      %10302 = OpPhi %int %8943 %8926 %8963 %8948
+               OpBranch %8965
+       %8965 = OpLabel
+      %10301 = OpPhi %int %int_8 %3716 %10302 %8964
+               OpSelectionMerge %9011 None
+               OpBranchConditional %8752 %8971 %9011
+       %8971 = OpLabel
+       %8975 = OpBitcast %uint %8750
+       %8977 = OpIMul %uint %8975 %3432
+       %8979 = OpIAdd %uint %8977 %uint_1
+       %9039 = OpShiftRightLogical %uint %8979 %int_2
+       %9040 = OpAccessChain %_ptr_Function_uint %1992 %9039
+       %9041 = OpLoad %uint %9040
+       %9043 = OpBitwiseAnd %uint %8979 %uint_3
+       %9044 = OpIMul %uint %9043 %uint_8
+       %9045 = OpShiftRightLogical %uint %9041 %9044
+       %9046 = OpBitwiseAnd %uint %9045 %uint_255
+       %8981 = OpBitcast %int %9046
+       %8984 = OpISub %int %8694 %8699
+       %8985 = OpIMul %int %8981 %8984
+       %8987 = OpIAdd %int %10301 %8985
+       %8991 = OpIAdd %int %8750 %int_1
+       %8993 = OpSLessThan %bool %8991 %8666
+               OpSelectionMerge %9010 None
+               OpBranchConditional %8993 %8994 %9010
+       %8994 = OpLabel
+       %8999 = OpBitcast %uint %8991
+       %9001 = OpIMul %uint %8999 %3432
+       %9003 = OpIAdd %uint %9001 %uint_1
+       %9050 = OpShiftRightLogical %uint %9003 %int_2
+       %9051 = OpAccessChain %_ptr_Function_uint %1992 %9050
+       %9052 = OpLoad %uint %9051
+       %9054 = OpBitwiseAnd %uint %9003 %uint_3
+       %9055 = OpIMul %uint %9054 %uint_8
+       %9056 = OpShiftRightLogical %uint %9052 %9055
+       %9057 = OpBitwiseAnd %uint %9056 %uint_255
+       %9005 = OpBitcast %int %9057
+       %9007 = OpIMul %int %9005 %8699
+       %9009 = OpIAdd %int %8987 %9007
+               OpBranch %9010
+       %9010 = OpLabel
+      %10304 = OpPhi %int %8987 %8971 %9009 %8994
+               OpBranch %9011
+       %9011 = OpLabel
+      %10303 = OpPhi %int %10301 %8965 %10304 %9010
+       %9013 = OpShiftRightArithmetic %int %10303 %int_4
+               OpBranch %3724
+       %3724 = OpLabel
+      %10305 = OpPhi %int %9013 %9011 %8795 %3722
+       %3727 = OpIMul %uint %uint_2 %10276
+       %3728 = OpAccessChain %_ptr_Function_uint %1852 %3727
+       %3729 = OpLoad %uint %3728
+       %3730 = OpCompositeConstruct %v4uint %3729 %3729 %3729 %3729
+       %3731 = OpShiftRightLogical %v4uint %3730 %2980
+       %3733 = OpBitwiseAnd %v4uint %3731 %10614
+               OpStore %3332 %3733
+       %3736 = OpIAdd %uint %3727 %uint_1
+       %3737 = OpAccessChain %_ptr_Function_uint %1852 %3736
+       %3738 = OpLoad %uint %3737
+       %3739 = OpCompositeConstruct %v4uint %3738 %3738 %3738 %3738
+       %3740 = OpShiftRightLogical %v4uint %3739 %2980
+       %3742 = OpBitwiseAnd %v4uint %3740 %10614
+               OpStore %3333 %3742
+               OpBranch %3743
+       %3743 = OpLabel
+      %10306 = OpPhi %uint %uint_0 %3724 %3786 %3747
+       %3746 = OpULessThan %bool %10306 %uint_4
+               OpLoopMerge %3787 %3747 None
+               OpBranchConditional %3746 %3747 %3787
+       %3747 = OpLabel
+       %3752 = OpIEqual %bool %3675 %10306
+       %3753 = OpLogicalAnd %bool %9317 %3752
+       %3756 = OpSelect %int %3753 %10305 %8795
+       %3758 = OpAccessChain %_ptr_Function_uint %3332 %10306
+       %3759 = OpLoad %uint %3758
+       %3760 = OpBitcast %int %3759
+       %3761 = OpIMul %int %3760 %int_257
+       %3763 = OpAccessChain %_ptr_Function_uint %3333 %10306
+       %3764 = OpLoad %uint %3763
+       %3765 = OpBitcast %int %3764
+       %3766 = OpIMul %int %3765 %int_257
+       %3769 = OpISub %int %int_64 %3756
+       %3770 = OpIMul %int %3761 %3769
+       %3773 = OpIMul %int %3766 %3756
+       %3774 = OpIAdd %int %3770 %3773
+       %3775 = OpIAdd %int %3774 %int_32
+       %3776 = OpSDiv %int %3775 %int_64
+       %3779 = OpIMul %int %int_255 %3776
+       %3780 = OpIAdd %int %3779 %int_32768
+       %3781 = OpShiftRightArithmetic %int %3780 %int_16
+       %3782 = OpBitcast %uint %3781
+       %3783 = OpAccessChain %_ptr_Function_uint %3339 %10306
+               OpStore %3783 %3782
+       %3786 = OpIAdd %uint %10306 %int_1
+               OpBranch %3743
+       %3787 = OpLabel
+       %3790 = OpIAdd %uint %3695 %10159
+       %3791 = OpLoad %v4uint %3339
+       %9061 = OpCompositeExtract %uint %3791 1
+       %9063 = OpCompositeExtract %uint %3791 2
+       %9064 = OpShiftLeftLogical %uint %9063 %int_8
+       %9065 = OpBitwiseOr %uint %9061 %9064
+       %9067 = OpCompositeExtract %uint %3791 3
+       %9068 = OpShiftLeftLogical %uint %9067 %int_16
+       %9069 = OpBitwiseOr %uint %9065 %9068
+       %9071 = OpCompositeExtract %uint %3791 0
+       %9072 = OpShiftLeftLogical %uint %9071 %int_24
+       %9073 = OpBitwiseOr %uint %9069 %9072
+       %3793 = OpAccessChain %_ptr_StorageBuffer_uint %2454 %int_0 %3790
+               OpStore %3793 %9073
+               OpBranch %3794
+       %3794 = OpLabel
+       %3796 = OpIAdd %uint %10159 %int_1
+               OpBranch %3696
+       %3797 = OpLabel
+               OpBranch %3798
+       %3798 = OpLabel
+       %3800 = OpIAdd %uint %10158 %int_1
+               OpBranch %3676
+       %3801 = OpLabel
+               OpBranch %3802
+       %3802 = OpLabel
+               OpBranch %3154
+       %3154 = OpLabel
+               OpReturn
+               OpFunctionEnd

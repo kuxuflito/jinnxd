@@ -1,0 +1,61 @@
+// 32 invocations store and load strong global words, pairs, quads, bytes
+// and halfwords, match 64-bit values across the warp and read a constant
+// table at an index the whole workgroup shares.
+.version 7.8
+.target sm_86
+.address_size 64
+
+.const .align 4 .b32 table[8] = {11, 22, 33, 44, 55, 66, 77, 88};
+
+.visible .entry strong(.param .u64 out, .param .u32 pick)
+{
+  .reg .b32 t, u, v, w, x, y, z, m, k;
+  .reg .b64 a<2>, d;
+  .reg .b16 h;
+  .reg .pred p;
+  ld.param.u64 a0, [out];
+  ld.param.u32 k, [pick];
+  cvta.to.global.u64 a0, a0;
+  mov.u32 t, %tid.x;
+  mul.wide.u32 a1, t, 16;
+  add.s64 a1, a0, a1;
+  add.u32 u, t, 1;
+  add.u32 v, t, 2;
+  add.u32 w, t, 3;
+  st.relaxed.cta.global.v2.u32 [a1], {t, u};
+  st.relaxed.gpu.global.v4.u32 [a1+512], {t, u, v, w};
+  ld.relaxed.cta.global.v2.u32 {x, y}, [a1];
+  add.u32 x, x, y;
+  st.global.u32 [a1+1024], x;
+  ld.relaxed.gpu.global.v4.u32 {x, y, z, m}, [a1+512];
+  add.u32 x, x, y;
+  add.u32 x, x, z;
+  add.u32 x, x, m;
+  st.global.u32 [a1+1028], x;
+  sub.u32 x, t, 16;
+  cvt.u16.u32 h, x;
+  st.relaxed.gpu.global.u8 [a1+1536], h;
+  st.relaxed.gpu.global.u16 [a1+1538], h;
+  ld.relaxed.gpu.global.s16 h, [a1+1538];
+  cvt.s32.s16 x, h;
+  st.global.u32 [a1+1540], x;
+  cvt.u64.u32 d, t;
+  shl.b64 d, d, 32;
+  match.all.sync.b64 m|p, d, 0xffffffff;
+  selp.u32 x, 1, 0, p;
+  st.global.v2.u32 [a1+1032], {m, x};
+  cvt.u64.u32 d, k;
+  shl.b64 d, d, 32;
+  or.b64 d, d, 7;
+  match.all.sync.b64 m|p, d, 0xffffffff;
+  selp.u32 x, 1, 0, p;
+  st.global.v2.u32 [a1+1544], {m, x};
+  mov.u32 x, %ctaid.x;
+  add.u32 x, x, k;
+  shl.b32 x, x, 2;
+  mov.u32 y, table;
+  add.u32 x, x, y;
+  ld.const.u32 x, [x];
+  st.global.u32 [a1+2048], x;
+  ret;
+}

@@ -1,0 +1,15 @@
+Licences of the Rust crates in this jinnxd build, generated from Cargo.lock by
+cargo-about. Each licence text names the crates it applies to. Notices for code
+that is not a crate are in the other files of this directory.
+{{#each licenses}}
+
+================================================================================
+{{{name}}} ({{{id}}})
+Applies to:
+{{#each used_by}}
+    {{{crate.name}}} {{{crate.version}}}
+{{/each}}
+--------------------------------------------------------------------------------
+
+{{{text}}}
+{{/each}}

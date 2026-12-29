@@ -1,0 +1,4 @@
+
+.settings h1 { font-size: 28dp; white-space: nowrap; }
+.settings-scope { color: #b9bbc4; font-size: 17dp; margin-top: 6dp; }
+#settings-list { height: 368dp; overflow-y: auto; margin-top: 20dp; padding-right: 12dp; }

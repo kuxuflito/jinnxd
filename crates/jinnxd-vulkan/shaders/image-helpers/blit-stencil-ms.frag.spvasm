@@ -1,0 +1,63 @@
+; SPIR-V
+; Version: 1.0
+; Derived alpha stencil helper: unsigned stencil fetch, signed export.
+; Bound: 35
+; Schema: 0
+               OpCapability Shader
+               OpCapability SampleRateShading
+               OpCapability ImageQuery
+               OpCapability StencilExportEXT
+               OpExtension "SPV_EXT_shader_stencil_export"
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %gl_FragStencilRefARB %tex_coord %gl_SampleID
+               OpExecutionMode %main OriginUpperLeft
+               OpExecutionMode %main StencilRefReplacingEXT
+               OpSource GLSL 450
+               OpSourceExtension "GL_ARB_shader_stencil_export"
+               OpName %main "main"
+               OpName %gl_FragStencilRefARB "gl_FragStencilRefARB"
+               OpName %texStencil "texStencil"
+               OpName %tex_coord "tex_coord"
+               OpName %gl_SampleID "gl_SampleID"
+               OpDecorate %gl_FragStencilRefARB BuiltIn FragStencilRefEXT
+               OpDecorate %texStencil DescriptorSet 2
+               OpDecorate %texStencil Binding 0
+               OpDecorate %tex_coord Location 0
+               OpDecorate %gl_SampleID Flat
+               OpDecorate %gl_SampleID BuiltIn SampleId
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+%_ptr_Output_int = OpTypePointer Output %int
+%gl_FragStencilRefARB = OpVariable %_ptr_Output_int Output
+          %9 = OpTypeImage %uint 2D 0 0 1 1 Unknown
+         %10 = OpTypeSampledImage %9
+%_ptr_UniformConstant_10 = OpTypePointer UniformConstant %10
+ %texStencil = OpVariable %_ptr_UniformConstant_10 UniformConstant
+      %float = OpTypeFloat 32
+    %v2float = OpTypeVector %float 2
+%_ptr_Input_v2float = OpTypePointer Input %v2float
+  %tex_coord = OpVariable %_ptr_Input_v2float Input
+      %v2int = OpTypeVector %int 2
+%_ptr_Input_int = OpTypePointer Input %int
+%gl_SampleID = OpVariable %_ptr_Input_int Input
+      %v4uint = OpTypeVector %uint 4
+       %main = OpFunction %void None %3
+          %5 = OpLabel
+         %13 = OpLoad %10 %texStencil
+         %18 = OpLoad %v2float %tex_coord
+         %20 = OpImage %9 %13
+         %22 = OpImageQuerySize %v2int %20
+         %23 = OpConvertSToF %v2float %22
+         %24 = OpFMul %v2float %18 %23
+         %25 = OpConvertFToS %v2int %24
+         %28 = OpLoad %int %gl_SampleID
+         %29 = OpImage %9 %13
+         %31 = OpImageFetch %v4uint %29 %25 Sample %28
+         %34 = OpCompositeExtract %uint %31 0
+   %stencil_signed = OpBitcast %int %34
+               OpStore %gl_FragStencilRefARB %stencil_signed
+               OpReturn
+               OpFunctionEnd

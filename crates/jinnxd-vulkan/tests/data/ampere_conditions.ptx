@@ -1,0 +1,28 @@
+// ptxas -O0 input for ampere_conditions.sm86; the test names the
+// instructions replaced in its output.
+.version 7.8
+.target sm_86
+.address_size 64
+.visible .entry conditions(.param .u64 out, .param .u32 pick)
+{
+  .reg .b32 t, r, x, k;
+  .reg .b64 a<2>;
+  .reg .pred p1, p2;
+  ld.param.u64 a0, [out];
+  ld.param.u32 k, [pick];
+  cvta.to.global.u64 a0, a0;
+  mov.u32 t, %tid.x;
+  mul.wide.u32 a1, t, 4;
+  add.s64 a1, a0, a1;
+  setp.ge.u32 p1, t, 16;
+  and.b32 x, t, 1;
+  setp.ne.u32 p2, x, 0;
+  mov.u32 r, 1;
+  @p2 bra.uni DONE;
+  mov.u32 r, 2;
+DONE:
+  st.global.u32 [a1], r;
+  membar.cta;
+  st.global.u32 [a1+128], k;
+  ret;
+}

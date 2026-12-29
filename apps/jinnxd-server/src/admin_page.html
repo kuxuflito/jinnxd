@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jinnxd server</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 1rem/1.5 system-ui, sans-serif;
+      --background: #101013;
+      --panel: #191a1f;
+      --ink: #f5f1ed;
+      --muted: #bbb7bf;
+      --border: #36363e;
+      --accent: #ff9a66;
+      --accent-ink: #25140d;
+      --ready: #8addb3;
+      --error: #ffa3a7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--ink); }
+    main { width: min(100% - 2rem, 66rem); margin: 0 auto; padding: 2.75rem 0 4rem; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); line-height: 1.12; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.05rem; }
+    p + p { margin-top: 0.5rem; }
+    a { color: var(--accent); text-underline-offset: 0.2em; }
+    .topbar, .section-head, .request, .actions, .game-heading, .job {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .topbar, .section-head, .request, .job { justify-content: space-between; }
+    .topbar {
+      padding: 0.8rem max(1rem, calc((100% - 66rem) / 2)); border-bottom: 1px solid var(--border);
+      background: var(--panel); min-height: 3.6rem;
+    }
+    .brand { font-weight: 750; letter-spacing: 0.15em; text-transform: uppercase; }
+    .topbar a { text-decoration: none; }
+    nav { display: flex; align-items: center; gap: 0.3rem; }
+    nav a { color: var(--muted); padding: 0.4rem 0.7rem; border-radius: 0.4rem; }
+    nav a[aria-current="page"] { color: var(--ink); background: #303038; }
+    .back { display: inline-block; margin-bottom: 1.3rem; }
+    section, .game, .request {
+      border: 1px solid var(--border); border-radius: 0.7rem; background: var(--panel);
+    }
+    section, .game { padding: clamp(0.8rem, 3vw, 1.35rem); margin-top: 1rem; }
+    main > h1 { margin-bottom: 1.15rem; }
+    .section-head { flex-wrap: wrap; margin-bottom: 1rem; }
+    .section-head + p { margin: 0.8rem 0; }
+    .request { flex-wrap: wrap; padding: 0.85rem; margin-bottom: 0.625rem; }
+    .game-heading { margin-bottom: 0.9rem; flex-wrap: wrap; }
+    .content-link { display: inline-block; padding: 0.15rem 0; line-height: 1.25; }
+    .cover { width: 4rem; height: 4rem; object-fit: cover; border-radius: 0.35rem; flex: none; }
+    .library-table { border-collapse: collapse; width: 100%; text-align: left; }
+    .library-table th, .library-table td { padding: 0.55rem; border-top: 1px solid var(--border); }
+    .library-table th { color: var(--muted); font-weight: 550; }
+    .library-table caption { text-align: left; font-weight: 650; }
+    .metadata { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.45rem 0.9rem; }
+    .metadata dt, small { color: var(--muted); }
+    .metadata dd { margin: 0; overflow-wrap: anywhere; }
+    .preparation-form { display: grid; gap: 0.45rem; }
+    .preparation-form textarea {
+      width: 100%; padding: 0.5rem; resize: vertical;
+      background: var(--background); color: var(--ink); border: 1px solid var(--border); border-radius: 0.35rem;
+    }
+    .preparation-form button { justify-self: start; }
+    .job { padding-top: 0.75rem; flex-wrap: wrap; }
+    .job p { flex-basis: 100%; color: var(--muted); overflow-wrap: anywhere; }
+    .ready, .save-current { color: var(--ready); }
+    .save-previous { color: var(--muted); }
+    .error, .save-conflict { color: var(--error); }
+    code { overflow-wrap: anywhere; }
+    .request code { font-size: 1.15rem; letter-spacing: 0.1em; }
+    details { margin-top: 0.9rem; }
+    summary { cursor: pointer; }
+    #release-content { scroll-margin-top: 1rem; }
+    .content-picker {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem; align-items: start; margin-top: 0.7rem;
+    }
+    .content-picker select {
+      display: block; max-width: min(100%, 34rem); margin-top: 0.3rem; padding: 0.4rem;
+      font: inherit; background: var(--background); color: var(--ink);
+      border: 1px solid var(--border); border-radius: 0.35rem;
+    }
+    .content-picker fieldset {
+      min-width: 0; margin: 0; padding: 0.55rem; display: grid; gap: 0.4rem;
+      border: 1px solid var(--border); border-radius: 0.5rem;
+    }
+    .content-picker fieldset:only-of-type, .content-hint, .content-picker button { grid-column: 1 / -1; }
+    .content-picker legend { padding-inline: 0.25rem; }
+    .content-choice {
+      display: flex; align-items: center; gap: 0.65rem; min-height: 2.6rem; padding: 0.35rem 0.5rem;
+      background: var(--background); border: 1px solid var(--border); border-radius: 0.35rem;
+      cursor: pointer;
+    }
+    .content-choice:has(input:checked) { border-color: var(--accent); }
+    .content-choice input { flex: none; margin: 0; accent-color: var(--accent); }
+    .content-choice small { margin-inline-start: 0.25rem; }
+    .content-hint { color: var(--muted); }
+    .content-picker button { justify-self: start; }
+    button {
+      padding: 0.45rem 0.8rem; background: var(--background); color: var(--ink);
+      border: 1px solid var(--border); border-radius: 0.45rem; cursor: pointer; font: inherit;
+    }
+    button:hover { border-color: var(--accent); }
+    .primary, .approve { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 42rem) {
+      main { padding-top: 1.6rem; }
+      .content-picker { grid-template-columns: 1fr; }
+      .library-table { display: block; overflow-x: auto; }
+      .topbar { padding-inline: 1rem; }
+    }
+  </style>
+</head>
+<body>

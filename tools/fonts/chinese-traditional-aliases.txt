@@ -1,0 +1,121 @@
+# Guest identifier and Unicode source, or source filename and glyph name.
+# Adobe-CNS1-7/cid2code.txt, UniCNS-UTF32 and ETen-B5 columns.
+# Revision f5cf3bca7fdfeaceb77aa82847e974f2306c20b4.
+# SHA-256 fc4bb918f90dfec5a94412cc1b83e87123878ce78af1488e9127650ccdf943be.
+# Additional alias provenance and licences: third-party/shared-fonts/.
+F001 FB01
+F002 FB02
+F6DF 2F35
+F6E3 2F46
+F6E5 2F68
+F6E7 2FAA
+F6E9 02C6
+F6EE IBMPlexSansTC-Regular.ttf uni3003.variant
+F6EF 5168
+F7A0 0410
+F7A1 0411
+F7A2 0412
+F7A3 0413
+F7A4 0414
+F7A5 0415
+F7A6 0401
+F7A7 0416
+F7A8 0417
+F7A9 0418
+F7AA 0419
+F7AB 041A
+F7AC 041B
+F7AD 041C
+F7AE 041D
+F7AF 041E
+F7B0 041F
+F7B1 0420
+F7B2 0421
+F7B3 0422
+F7B4 0423
+F7B5 0424
+F7B6 0425
+F7B7 0426
+F7B8 0427
+F7B9 0428
+F7BA 0429
+F7BB 042A
+F7BC 042B
+F7BD 042C
+F7BE 042D
+F7BF 042E
+F7C0 042F
+F7C1 0430
+F7C2 0431
+F7C3 0432
+F7C4 0433
+F7C5 0434
+F7C6 0435
+F7C7 0451
+F7C8 0436
+F7C9 0437
+F7CA 0438
+F7CB 0439
+F7CC 043A
+F7CD 043B
+F7CE 043C
+F7CF 043D
+F7D0 043E
+F7D1 043F
+F7D2 0440
+F7D3 0441
+F7D4 0442
+F7D5 0443
+F7D6 0444
+F7D7 0445
+F7D8 0446
+F7D9 0447
+F7DA 0448
+F7DB 0449
+F7DC 044A
+F7DD 044B
+F7DE 044C
+F7DF 044D
+F7E0 044E
+F7E1 044F
+F7EF IBMPlexSansTC-Regular.ttf ETenC8A5
+F7F0 IBMPlexSansTC-Regular.ttf ETenC8A6
+F7F1 IBMPlexSansTC-Regular.ttf ETenC8A7
+F7F2 IBMPlexSansTC-Regular.ttf ETenC8A8
+F7F3 IBMPlexSansTC-Regular.ttf ETenC8A9
+F7F4 IBMPlexSansTC-Regular.ttf ETenC8AA
+F7F5 IBMPlexSansTC-Regular.ttf ETenC8AB
+F7F6 IBMPlexSansTC-Regular.ttf ETenC8AC
+F7F7 IBMPlexSansTC-Regular.ttf ETenC8AD
+F7F8 IBMPlexSansTC-Regular.ttf ETenC8AE
+F7F9 IBMPlexSansTC-Regular.ttf ETenC8AF
+F7FA IBMPlexSansTC-Regular.ttf ETenC8B0
+F7FB IBMPlexSansTC-Regular.ttf ETenC8B1
+F7FC IBMPlexSansTC-Regular.ttf ETenC8B2
+F7FD IBMPlexSansTC-Regular.ttf ETenC8B3
+F7FE IBMPlexSansTC-Regular.ttf ETenC8B4
+F7FF IBMPlexSansTC-Regular.ttf ETenC8B5
+F800 IBMPlexSansTC-Regular.ttf ETenC8B6
+F801 IBMPlexSansTC-Regular.ttf ETenC8B7
+F802 IBMPlexSansTC-Regular.ttf ETenC8B8
+F803 IBMPlexSansTC-Regular.ttf ETenC8B9
+F804 IBMPlexSansTC-Regular.ttf ETenC8BA
+F805 IBMPlexSansTC-Regular.ttf ETenC8BB
+F806 IBMPlexSansTC-Regular.ttf ETenC8BC
+F807 IBMPlexSansTC-Regular.ttf ETenC8BD
+F808 IBMPlexSansTC-Regular.ttf ETenC8BE
+F809 IBMPlexSansTC-Regular.ttf ETenC8BF
+F80A IBMPlexSansTC-Regular.ttf ETenC8C0
+F80B IBMPlexSansTC-Regular.ttf ETenC8C1
+F80C IBMPlexSansTC-Regular.ttf ETenC8C2
+F80D IBMPlexSansTC-Regular.ttf ETenC8C3
+F80E IBMPlexSansTC-Regular.ttf ETenC8C4
+F80F IBMPlexSansTC-Regular.ttf ETenC8C5
+F810 IBMPlexSansTC-Regular.ttf ETenC8C6
+F811 IBMPlexSansTC-Regular.ttf ETenC8C7
+F812 IBMPlexSansTC-Regular.ttf ETenC8C8
+F813 IBMPlexSansTC-Regular.ttf ETenC8C9
+F814 IBMPlexSansTC-Regular.ttf ETenC8CA
+F815 IBMPlexSansTC-Regular.ttf ETenC8CB
+F816 IBMPlexSansTC-Regular.ttf ETenC8CC
+F817 00AC

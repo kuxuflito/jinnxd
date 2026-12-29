@@ -1,0 +1,6 @@
+<rml><head><title>jinnxd applets</title><link type="text/rcss" href="style.rcss" /><link type="text/rcss" href="applets.rcss" /></head><body>
+<div id="modal"><div id="applet-sheet" class="sheet">
+  <div id="applet-body"></div>
+  <p id="applet-hint" class="modal-hint"></p>
+</div><div id="applet-layer" class="applet-layer"></div></div>
+</body></rml>

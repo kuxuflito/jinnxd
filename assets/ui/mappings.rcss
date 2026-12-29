@@ -1,0 +1,32 @@
+/* The controller diagram stays visible while the binding list scrolls. */
+.settings-scope { color: #b9bbc4; font-size: 17dp; margin-top: 6dp; }
+#settings-list { height: 368dp; overflow-y: auto; margin-top: 20dp; padding-right: 12dp; }
+.mapping-sheet { width: 1160dp; height: 664dp; margin: -332dp 0 0 -580dp; padding: 24dp 32dp; }
+.mapping-sheet h1 { font-size: 30dp; }
+.mapping-sheet h2 { font-size: 24dp; }
+.mapping-tabs { height: 30dp; margin-top: 15dp; color: #a9abb5; font-size: 17dp; }
+.mapping-tabs span { display: inline-block; padding: 4dp 12dp; margin-right: 8dp; }
+.mapping-tabs .active { background-color: #1e1f26; color: #e65c1f; }
+.mapping-body { display: flex; height: 320dp; margin-top: 18dp; }
+.mapping-left { width: 390dp; flex-shrink: 0; text-align: center; }
+.mapping-diagram { position: relative; width: 340dp; height: 237.5342dp; margin: 6dp auto 8dp; }
+.controller-base { display: block; width: 340dp; height: 237.5342dp; }
+.controller-highlight { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.mapping-source { color: #a9abb5; font-size: 17dp; margin-top: 4dp; }
+.mapping-right { margin-left: 32dp; flex: 1; }
+.mapping-columns { color: #a9abb5; font-size: 15dp; margin-bottom: 8dp; }
+.mapping-columns span { display: inline-block; width: 49%; }
+.mapping-sheet #settings-list { margin-top: 0; height: 290dp; padding-right: 8dp; }
+.mapping-sheet .setting-row { height: 48dp; font-size: 20dp; }
+.mapping-sheet .setting-label { width: 49%; }
+.mapping-sheet .setting-value { width: 49%; text-align: left; }
+.mapping-prompt { font-size: 21dp; margin: 15dp 0; line-height: 1.3; }
+.mapping-listening { color: #e65c1f; font-size: 22dp; margin: 20dp 0; }
+.mapping-tools,.mapping-save { display: flex; height: 42dp; margin-top: 10dp; }
+.mapping-tools .control,.mapping-save .control { flex: 1; margin: 0 8dp 0 0; font-size: 18dp; text-align: center; padding: 9dp 12dp; }
+.mapping-tools .control { background-color: #1a1b22; }
+/* Back under the tools, one tool wide (changes save as they are made, so there is no Save or Discard). */
+.mapping-save .control { flex: 0 0 auto; width: 31.5%; }
+.mapping-tools .control.selected { background-color: #e65c1f; }
+.mapping-help { font-size: 16dp; color: #b9bbc4; margin-top: 6dp; height: 40dp; }
+.mapping-hint { position: absolute; bottom: 14dp; left: 32dp; font-size: 14dp; color: #b9bbc4; }

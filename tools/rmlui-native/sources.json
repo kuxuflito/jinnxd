@@ -1,0 +1,64 @@
+{
+  "schema": 2,
+  "omit": ["CMakeLists.txt", "*.mk", "*.rc"],
+  "sources": {
+    "rmlui": {
+      "url": "https://codeload.github.com/mikke89/RmlUi/tar.gz/3045e6e3510425ef2870f7647b3f59d3ae9970f5",
+      "sha256": "13aa43d6144ec567b791f5f633eea4d505640bafdc6953d7d07af903e056d531",
+      "archive": "rmlui.tar.gz",
+      "vendor": "vendor/rmlui",
+      "notices": "third-party/rmlui-6.4-dev+3045e6e",
+      "keep": ["LICENSE.txt", "Include/RmlUi/Core.h", "Include/RmlUi/Config", "Include/RmlUi/Core", "Include/RmlUi/SVG",
+               "Source/Core", "Source/SVG"],
+      "licenses": ["LICENSE.txt", "Include/RmlUi/Core/Containers/LICENSE.txt"]
+    },
+    "freetype": {
+      "url": "https://download.savannah.gnu.org/releases/freetype/freetype-2.13.3.tar.xz",
+      "sha256": "0550350666d427c74daeb85d5ac7bb353acba5f76956395995311a9c6f063289",
+      "archive": "freetype.tar.xz",
+      "vendor": "vendor/freetype",
+      "notices": "third-party/freetype-2.13.3",
+      "keep": ["LICENSE.TXT", "docs/FTL.TXT", "docs/GPLv2.TXT", "include/ft2build.h", "include/freetype",
+               "builds/unix/ftsystem.c", "builds/windows/ftsystem.c", "builds/windows/ftdebug.c",
+               "src/autofit", "src/base", "src/bdf", "src/bzip2", "src/cache", "src/cff", "src/cid", "src/gzip",
+               "src/lzw", "src/pcf", "src/pfr", "src/psaux", "src/pshinter", "src/psnames", "src/raster", "src/sdf",
+               "src/sfnt", "src/smooth", "src/svg", "src/truetype", "src/type1", "src/type42", "src/winfonts"],
+      "licenses": ["LICENSE.TXT", "docs/FTL.TXT", "docs/GPLv2.TXT", "src/bdf/README", "src/pcf/README"],
+      "license_excerpts": [
+        {"path": "src/base/fthash.c", "lines": [9, 31], "output": "fthash-c-notice.txt"},
+        {"path": "include/freetype/internal/fthash.h", "lines": [9, 31], "output": "fthash-h-notice.txt"},
+        {"path": "src/gzip/zlib.h", "lines": [1, 29], "output": "zlib-notice.txt"}
+      ]
+    },
+    "lunasvg": {
+      "url": "https://codeload.github.com/sammycage/lunasvg/tar.gz/f8aabfb444bb37f69df7290790f57e4a27730a93",
+      "sha256": "65a70e5908e31715ea9a990bf73abbc2583703dac4242cd4dcbd38d93e1afef5",
+      "archive": "lunasvg.tar.gz",
+      "vendor": "vendor/lunasvg",
+      "notices": "third-party/lunasvg-3.2.1+f8aabfb",
+      "keep": ["LICENSE", "include", "source"],
+      "licenses": ["LICENSE"]
+    },
+    "plutovg": {
+      "url": "https://codeload.github.com/sammycage/plutovg/tar.gz/5e4712cf873b0c7829a4a6157763e2ad3ac49164",
+      "sha256": "556c3a1da41154516340f987bffe872dde7b596a4908e29b3b29489d349fa234",
+      "archive": "plutovg.tar.gz",
+      "vendor": "vendor/plutovg",
+      "notices": "third-party/plutovg-0.0.13+5e4712c",
+      "keep": ["LICENSE", "include", "source"],
+      "licenses": ["LICENSE"],
+      "license_excerpts": [
+        {"path": "source/plutovg-ft-math.c", "lines": [1, 16], "output": "ft-math-c-notice.txt"},
+        {"path": "source/plutovg-ft-math.h", "lines": [1, 16], "output": "ft-math-h-notice.txt"},
+        {"path": "source/plutovg-ft-raster.c", "lines": [1, 16], "output": "ft-raster-c-notice.txt"},
+        {"path": "source/plutovg-ft-raster.h", "lines": [1, 17], "output": "ft-raster-h-notice.txt"},
+        {"path": "source/plutovg-ft-stroker.c", "lines": [1, 17], "output": "ft-stroker-c-notice.txt"},
+        {"path": "source/plutovg-ft-stroker.h", "lines": [1, 16], "output": "ft-stroker-h-notice.txt"},
+        {"path": "source/plutovg-ft-types.h", "lines": [1, 16], "output": "ft-types-notice.txt"},
+        {"path": "source/plutovg-stb-image.h", "lines": [7948, 7988], "output": "stb-image-notice.txt"},
+        {"path": "source/plutovg-stb-image-write.h", "lines": [1684, 1724], "output": "stb-image-write-notice.txt"},
+        {"path": "source/plutovg-stb-truetype.h", "lines": [5037, 5077], "output": "stb-truetype-notice.txt"}
+      ]
+    }
+  }
+}

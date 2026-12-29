@@ -1,0 +1,36 @@
+[package]
+name = "jinnxd-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[features]
+# Fixtures for this crate's tests and dependent crates' tests.
+test-support = ["dep:base64ct", "dep:serde_json"]
+
+[dependencies]
+base64ct = { version = "1.8", features = ["alloc"], optional = true }
+cpal = { version = "=0.18.2", default-features = false }
+jinnxd-common = { path = "../jinnxd-common" }
+jinnxd-memory = { path = "../jinnxd-memory" }
+log = "0.4"
+opusic-sys = { version = "=0.7.5", features = ["fixed-point"] }
+serde_json = { version = "1.0", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+futures = { version = "0.3", default-features = false, features = ["executor"] }
+mio = { version = "1", features = ["net"] }
+pulseaudio = "=0.3.1"
+
+[dev-dependencies]
+base64ct = { version = "1.8", features = ["alloc"] }
+jinnxd-audio = { path = ".", features = ["test-support"] }
+serde_json = "1.0"
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+socket2 = "0.6"
+
+[lints]
+workspace = true

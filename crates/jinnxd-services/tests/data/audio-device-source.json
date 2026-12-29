@@ -1,0 +1,80 @@
+{
+  "source": "4c241c534d5c55797c171eb7f75de14ee3f559a2",
+  "cases": [
+    {
+      "name": "callback-before-third",
+      "pcm": [
+        513,
+        1027,
+        1541,
+        2055,
+        2569,
+        3083
+      ],
+      "played": 2,
+      "consumed": [
+        true,
+        true,
+        true
+      ],
+      "signaled": true,
+      "beforePlayed": 1,
+      "beforeConsumed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "3+5",
+      "pcm": [
+        513,
+        1027,
+        1541,
+        2055
+      ],
+      "played": 1,
+      "consumed": [
+        true,
+        true
+      ],
+      "signaled": true
+    },
+    {
+      "name": "zero+frame",
+      "pcm": [
+        513,
+        1027
+      ],
+      "played": 1,
+      "consumed": [
+        true,
+        true
+      ],
+      "signaled": true
+    },
+    {
+      "name": "stop2+2",
+      "pcm": [
+        513,
+        1027
+      ],
+      "played": 0,
+      "consumed": [
+        true,
+        true
+      ],
+      "signaled": true
+    },
+    {
+      "name": "converted6+6",
+      "pcm": [],
+      "played": 0,
+      "consumed": [
+        false,
+        true
+      ],
+      "signaled": false
+    }
+  ]
+}

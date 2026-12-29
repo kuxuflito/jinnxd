@@ -1,0 +1,16 @@
+<rml><head><title>jinnxd</title><link type="text/rcss" href="style.rcss" /><link type="text/rcss" href="shell.rcss" /></head><body>
+<div id="backdrop"></div>
+<div id="controller-notice" class="controller-notice-frame"></div>
+<div id="library">
+<div id="browse">
+  <div id="row"><div id="tiles"></div><div id="row-hints"></div><div id="row-notice"></div></div>
+  <div id="lists"></div>
+  <div class="brand"><div id="playing-user" class="playing-user"></div><svg src="icons/mark.svg" /></div>
+  <div id="setup-banner"></div>
+  <p id="library-status"></p>
+  <div id="card-pointer"></div>
+  <div class="card"><div id="card-info"></div><div id="cues"></div></div>
+</div>
+<div id="launch"><div id="launch-stage"></div><div id="launch-cue"></div></div>
+</div>
+</body></rml>

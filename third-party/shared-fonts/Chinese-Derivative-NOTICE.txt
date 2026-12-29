@@ -1,0 +1,27 @@
+Jinnxd Chinese Simplified and Jinnxd Chinese Simplified Extended are modified
+font derivatives distributed under the SIL Open Font License, Version 1.1.
+
+The fonts combine Droid Sans Fallback Full outlines with Noto and, for the
+extended font, M PLUS outlines. jinnxd subsets character coverage, adds public
+legacy character aliases, merges the selected glyphs and layout tables, removes
+hinting, scales outlines and metrics to 1024 units per em, normalizes line
+metrics, generates empty control glyphs, and changes family names and metadata.
+
+Droid-derived components originate from the Android Open Source Project,
+frameworks/base revision 1cdfff555f4a21f71ccc978290e2e212e2f8b168,
+data/fonts/DroidSansFallbackFull.ttf. They were supplied under the Apache
+License, Version 2.0. The Apache licence and applicable original NOTICE are
+preserved in Droid-Apache-2.0.txt and in the derivative font's licence metadata.
+
+Original Droid font credits:
+Manufacturer: Ascender Corporation.
+Designer: Steve Matteson.
+
+Digitized data copyright Google Corporation © 2006.
+Copyright (c) 2005-2008, The Android Open Source Project.
+Droid is a trademark of Google and may be registered in certain jurisdictions.
+Source is a trademark of Adobe in the United States and/or other countries.
+
+The new family names identify the modified fonts; source names identify origin
+and do not imply endorsement. Original source copyrights and licence texts are
+preserved in the font's metadata and in the accompanying source notices.

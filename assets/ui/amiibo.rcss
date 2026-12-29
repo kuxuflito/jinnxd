@@ -1,0 +1,51 @@
+.amiibo-picker .subtitle { font-size: 18dp; }
+.amiibo-tabs { display: flex; align-items: center; height: 31dp; margin-top: 18dp; font-size: 17dp; color: #a9abb5; white-space: nowrap; }
+.amiibo-strip { display: flex; flex: 0 1 auto; min-width: 0dp; overflow: hidden; }
+.amiibo-tab { padding: 4dp 12dp; margin-right: 8dp; }
+.amiibo-tab.active { background-color: #1e1f26; color: #e65c1f; }
+.amiibo-key { flex: 0 0 auto; padding: 1dp 8dp; margin-right: 8dp; border: 1dp #5a5d6a; font-size: 14dp; color: #b9bbc4; }
+.amiibo-tabs .amiibo-key:last-child { margin-right: 0; }
+.amiibo-body { display: flex; margin-top: 16dp; }
+/* 4 x 154dp tiles + 3 x 12dp gaps = 652dp, then the bar's gap and the 8dp bar. */
+.amiibo-grid { flex: 1 1 0dp; min-width: 0dp; height: 340dp; margin-right: 24dp; overflow-y: auto; }
+.amiibo-grid scrollbarvertical { margin-left: 8dp; }
+.amiibo-tiles { display: flex; flex-wrap: wrap; width: 652dp; }
+.amiibo-picker .control.amiibo-figure { box-sizing: border-box; display: block; width: 154dp; height: 164dp; margin: 0 12dp 12dp 0; padding: 8dp; font-size: 16dp; line-height: 20dp; text-align: center; }
+.amiibo-tiles > .amiibo-figure:nth-child(4n) { margin-right: 0; }
+/* The grid's scroll anchor (the last focused figure while a side row has focus): it covers its tile, so native scrolling
+   it into view keeps that tile's row in view. Invisible. */
+.amiibo-picker .control.amiibo-figure { position: relative; }
+.amiibo-anchor { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+/* Pictures (at most 160px on their longest side) fill the 100dp-high box at their own aspect, centred (contain). */
+.amiibo-photo { display: block; height: 100dp; }
+.amiibo-placeholder { display: block; height: 100dp; background-color: #2a2c35; }
+.amiibo-figure.selected .amiibo-placeholder { background-color: #a8461a; }
+/* Up to two lines; a longer name is clamped with an ellipsis by the session and cut here. */
+.amiibo-name { display: block; height: 40dp; margin-top: 6dp; overflow: hidden; text-align: left; white-space: normal; }
+.amiibo-state { margin-top: 4dp; font-size: 20dp; color: #b9bbc4; }
+.amiibo-side { flex: 0 0 260dp; width: 260dp; }
+.amiibo-picker .control.amiibo-row { box-sizing: border-box; display: flex; align-items: center; padding: 12dp 20dp; margin: 0 0 8dp; font-size: 20dp; line-height: 30dp; white-space: nowrap; }
+.amiibo-row .value { margin-left: 16dp; color: #b9bbc4; }
+.amiibo-row.on .value { color: #e65c1f; }
+.amiibo-row.selected .value { color: #0b0b0e; }
+.amiibo-help { margin-top: 8dp; font-size: 17dp; line-height: 21dp; color: #b9bbc4; }
+/* Under the rows, next to Load figure file (style.rcss .operation-error colour). */
+.amiibo-help.amiibo-error { color: #eecb9d; }
+.amiibo-picker .modal-hint { bottom: 36dp; font-size: 14dp; color: #cbcdd4; white-space: nowrap; }
+/* Compact confirmations size to content and centre their actions side by side. */
+.sheet.mods-confirm { position: relative; top: 0; left: 0; margin: 0; width: 460dp; height: auto; padding: 32dp 44dp; }
+.mods-confirm h1 { font-size: 28dp; white-space: nowrap; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+.mods-confirm-actions { display: flex; justify-content: center; margin-top: 24dp; }
+.mods-confirm-actions .control { margin: 0 6dp; padding: 12dp 32dp; font-size: 22dp; }
+.mods-confirm .modal-hint { position: static; margin-top: 24dp; text-align: center; font-size: 14dp; color: #cbcdd4; }
+.amiibo-picker .scenery.amiibo-figure { box-sizing: border-box; display: block; position: relative; width: 154dp; height: 164dp; margin: 0 12dp 12dp 0; padding: 8dp; font-size: 16dp; line-height: 20dp; text-align: center; background-color: #1e1f26; color: #f2f2f4; }
+/* The scenery tile rule above outranks .amiibo-tiles > .amiibo-figure:nth-child(4n) (same specificity, later), so the fourth
+   tile in a row keeps its 12dp margin and the grid would reflow to three a row under the dialog. */
+.amiibo-picker .amiibo-tiles > .scenery.amiibo-figure:nth-child(4n) { margin-right: 0; }
+.amiibo-picker .scenery.amiibo-row { box-sizing: border-box; display: flex; align-items: center; padding: 12dp 20dp; margin: 0 0 8dp; font-size: 20dp; line-height: 30dp; white-space: nowrap; background-color: #1e1f26; color: #f2f2f4; }
+.amiibo-picker .scenery.amiibo-row.row-disabled { color: #7c7f8a; }
+.amiibo-picker .scenery.amiibo-figure.selected, .amiibo-picker .scenery.amiibo-row.selected { background-color: #e65c1f; color: #0b0b0e; }
+.sheet.mods-confirm.amiibo-settings-dialog { width: 540dp; }
+.amiibo-settings-figure { margin-top: 8dp; text-align: center; font-size: 18dp; line-height: 24dp; color: #b9bbc4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.content-name { flex: 1 1 0dp; min-width: 0dp; overflow: hidden; text-overflow: ellipsis; }
+.mods-dim { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #00000099; }

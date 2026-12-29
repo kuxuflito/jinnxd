@@ -1,0 +1,19 @@
+oozextract 0.5.7
+
+The crate's manifest declares the MIT licence (license = "MIT"). Its crate
+archive carries no licence file and names no copyright holder; the generated
+crate notices give the MIT licence text for it.
+
+The crate presents itself as a Rust port of the ooz decompressor
+(https://github.com/powzix/ooz): its repository,
+https://github.com/lvlvllvlvllvlvl/oozextract, describes it as a "rust port of
+ooz oodle decompressor", the crate has a module named ooz, and its
+src/main.rs refers to files "created by ooz.cpp". The source files of
+powzix/ooz carry the header "Copyright (C) 2016, Powzix" and the GNU General
+Public License, version 3 or later.
+
+The crate archive records commit 8acaeb2bc375dd56c413a83aae4e87156136fdac of
+its repository as its source.
+
+jinnxd-gpu compiles the crate to decode the Oodle-compressed blocks of Unreal
+Engine archives while it scans game files for shaders.

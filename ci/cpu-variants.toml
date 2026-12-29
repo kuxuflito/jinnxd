@@ -1,0 +1,36 @@
+# The CPU families that get their own package on each platform. `cpu` is the
+# rustc `-C target-cpu` value and names the package; `fits` is the release
+# text that tells players which package their CPU runs. Packaging, the checksum
+# manifest and publication read this list through ci/release_assets.py.
+
+[[variant]]
+cpu = "znver1"
+fits = "AMD Zen and Zen+: Ryzen 1000 and 2000, Ryzen 3000 with graphics (3200G, 3400G, 3x00U, 3x50H), Threadripper 1000 and 2000, EPYC 7001"
+
+[[variant]]
+cpu = "znver2"
+fits = "AMD Zen 2: Ryzen 3000 desktop except the 3200G and 3400G, Ryzen 4000, Ryzen 5300U, 5500U and 5700U, Ryzen 7x20, Threadripper 3000, EPYC 7002, Steam Deck"
+
+[[variant]]
+cpu = "znver3"
+fits = "AMD Zen 3 and Zen 3+: Ryzen 5000 except the Zen 2 models above, Ryzen 6000, Ryzen 7x30, 7x35 and 7736U, Ryzen Z2 Go, Threadripper 5000, EPYC 7003"
+
+[[variant]]
+cpu = "znver4"
+fits = "AMD Zen 4 and Zen 5: Ryzen 7000 except 7x20, 7x30, 7x35 and 7736U, Ryzen 8000 and 9000, Ryzen AI, Ryzen Z1, Ryzen Z2 and Z2 Extreme, Threadripper 7000 and 9000, EPYC 9004 and 9005"
+
+[[variant]]
+cpu = "haswell"
+fits = "Intel Core 4th and 5th generation"
+
+[[variant]]
+cpu = "skylake"
+fits = "Intel Core 6th generation and newer, Core Ultra (Lakefield i5-L16G7 and i3-L13G4 have no AVX: use the x86-64-v2 package)"
+
+[[variant]]
+cpu = "x86-64-v3"
+fits = "any other CPU with AVX2"
+
+[[variant]]
+cpu = "x86-64-v2"
+fits = "CPUs with SSE4.2 but without AVX2: Intel Core 1st to 3rd generation, Pentium, Celeron and Atom models without AVX2, AMD FX"

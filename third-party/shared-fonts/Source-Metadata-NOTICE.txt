@@ -1,0 +1,44 @@
+Embedded shared-font source copyright and trademark notices.
+
+NotoSansTC-VF.ttf
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Source is a trademark of Adobe in the United States and/or other countries.
+
+IBMPlexSansTC-Regular.ttf
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex". Copyright 2018 IBM Corp. All rights reserved.
+IBM Plex® is a trademark of IBM Corp, registered in many jurisdictions worldwide.
+
+DroidSansFallbackFull.ttf
+Digitized data copyright Google Corporation © 2006. Copyright (c) 2005-2008, The Android Open Source Project.
+Droid is a trademark of Google and may be registered in certain jurisdictions.
+
+MPLUS1p-Regular.ttf
+Copyright 2016 The M+ Project Authors.
+
+NotoSansJP-VF.ttf
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Source is a trademark of Adobe in the United States and/or other countries.
+
+assets/ui/font.ttf
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).
+Noto is a trademark of Google LLC.
+
+NanumGothic-Regular.ttf
+Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com). Copyright © 2011 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+NanumGothic Regular is a registered trademark of NHN Corporation.
+
+NotoSansCJKkr-VF.ttf
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Source is a trademark of Adobe in the United States and/or other countries.
+
+NotoSansCJKsc-VF.ttf
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Source is a trademark of Adobe in the United States and/or other countries.
+
+NotoSansMath-Regular.ttf
+Copyright 2012 Google Inc. All Rights Reserved. Copyright 2018 Google LLC. All Rights Reserved.
+Noto is a trademark of Google Inc.
+
+NotoSansSymbols2-Regular.ttf
+Copyright 2012 Google Inc. All Rights Reserved. Copyright 2017 Google Inc. All Rights Reserved.
+Noto is a trademark of Google Inc.

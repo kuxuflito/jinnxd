@@ -1,0 +1,17 @@
+#include "common.glsl"
+// input0: pressure, input1: divergence, input2: solid. One Jacobi iteration;
+// solid cells mirror the centre and the open top holds zero pressure.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+void main() {
+    ivec2 texel; vec2 uv;
+    ivec2 size = imageSize(result);
+    if (!cell(size, texel, uv)) return;
+    vec2 tx = 1.0 / vec2(size);
+    float C = at(input0, uv).r;
+    float L = mix(at(input0, uv - vec2(tx.x, 0.0)).r, C, at(input2, uv - vec2(tx.x, 0.0)).r);
+    float R = mix(at(input0, uv + vec2(tx.x, 0.0)).r, C, at(input2, uv + vec2(tx.x, 0.0)).r);
+    float T = mix(at(input0, uv + vec2(0.0, tx.y)).r, C, at(input2, uv + vec2(0.0, tx.y)).r);
+    float B = mix(at(input0, uv - vec2(0.0, tx.y)).r, C, at(input2, uv - vec2(0.0, tx.y)).r);
+    if (uv.y + tx.y > 1.0) T = 0.0;
+    imageStore(result, texel, vec4((L + R + T + B - at(input1, uv).r) * 0.25, 0.0, 0.0, 1.0));
+}

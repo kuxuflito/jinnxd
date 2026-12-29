@@ -1,0 +1,12 @@
+#include "common.glsl"
+// input0: velocity.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+void main() {
+    ivec2 texel; vec2 uv;
+    ivec2 size = imageSize(result);
+    if (!cell(size, texel, uv)) return;
+    vec2 tx = 1.0 / vec2(size);
+    float L = at(input0, uv - vec2(tx.x, 0.0)).y, R = at(input0, uv + vec2(tx.x, 0.0)).y;
+    float T = at(input0, uv + vec2(0.0, tx.y)).x, B = at(input0, uv - vec2(0.0, tx.y)).x;
+    imageStore(result, texel, vec4(0.5 * ((R - L) - (T - B)), 0.0, 0.0, 1.0));
+}

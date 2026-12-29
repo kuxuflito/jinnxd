@@ -1,0 +1,8 @@
+#include "common.glsl"
+// input0: pressure. The previous step's pressure, damped, starts the solve.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+void main() {
+    ivec2 texel; vec2 uv;
+    if (!cell(imageSize(result), texel, uv)) return;
+    imageStore(result, texel, at(input0, uv) * c.carry);
+}

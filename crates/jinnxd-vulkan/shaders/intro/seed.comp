@@ -1,0 +1,12 @@
+#include "common.glsl"
+// Smoke present before the first step: densest low, thinning upward.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+void main() {
+    ivec2 texel; vec2 uv;
+    if (!cell(imageSize(result), texel, uv)) return;
+    vec2 p = (uv - 0.5) * vec2(c.aspect, 1.0);
+    float a = fbm(p * 1.8 + vec2(3.1, 1.7)), b = fbm(p * 3.6 + vec2(a * 1.5, 5.3));
+    float layer = ramp(0.95, 0.15, uv.y);
+    float density = (ramp(0.35, 0.8, a) * 0.55 + ramp(0.45, 0.85, b) * 0.35) * layer * 0.9;
+    imageStore(result, texel, vec4(density, 0.0, 0.0, 0.0));
+}

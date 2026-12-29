@@ -1,0 +1,3 @@
+<rml><head><title>jinnxd keyboard</title><link type="text/rcss" href="style.rcss" /><link type="text/rcss" href="keyboard.rcss" /></head><body>
+<div id="modal"><div id="keyboard"></div></div>
+</body></rml>

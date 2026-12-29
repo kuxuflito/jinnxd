@@ -1,0 +1,30 @@
+#include "common.glsl"
+// input0: dye, input1: mask. Dye x is smoke density, y is heat. Heat spreads
+// sideways; the ember along the bottom feeds the whole width evenly; smoke
+// peels off the letters where the front light arrives.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+const float BURN = 0.5;
+const float RATE = 0.5;
+const float EMBER_WIDTH = 1.05;
+void main() {
+    ivec2 texel; vec2 uv;
+    if (!cell(imageSize(result), texel, uv)) return;
+    vec4 d = at(input0, uv);
+    float spread = 0.0;
+    for (int i = -4; i <= 4; i++) spread += at(input0, uv + vec2(float(i) * 0.012, 0.0)).y;
+    d.y = mix(d.y, spread / 9.0, 0.3);
+    vec2 p = (uv - 0.5) * vec2(c.aspect, 1.0);
+    float band = ramp(0.12, 0.0, uv.y);
+    float shape = ramp(EMBER_WIDTH, EMBER_WIDTH * 0.25, abs(p.x));
+    float on = band * shape * (1.0 - c.exit_fade) * smoothstep(0.2, 1.0, c.time);
+    float grain = fbm(vec2(p.x * 9.0 + c.time * 0.35 + 0.6 * sin(c.time * 0.23), c.time * 0.9 + uv.y * 6.0));
+    d.x += c.dt * on * (0.6 + 0.8 * smoothstep(0.3, 0.75, grain)) * 1.1 * RATE;
+    d.y += c.dt * on * 1.6 * RATE;
+    float l = lit_at(uv);
+    vec4 mask = at(input1, uv);
+    float edge = mask.b * (1.0 - mask.r);
+    float peel = BURN * edge * l * (1.0 - l) * 4.0 * (1.0 - c.exit_fade);
+    d.x += c.dt * peel * 3.0;
+    d.y += c.dt * peel * 2.0;
+    imageStore(result, texel, d);
+}

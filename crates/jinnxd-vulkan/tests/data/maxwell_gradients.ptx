@@ -1,0 +1,20 @@
+// One invocation samples a 1x4 texture of three levels at (0.5, 0.3) with a
+// dP/dx of (0, 0.5) and a dP/dy of zero, which selects level 1, and stores
+// the four components at words 0..4. The same four gradient values paired
+// as a dP/dy of (0.5, 0) select level 0, since width and height scale the
+// axes.
+.version 7.8
+.target sm_52
+.address_size 64
+
+.visible .entry gradients(.param .u64 out, .param .u64 tall)
+{
+  .reg .b32 r<4>;
+  .reg .b64 a<2>;
+  ld.param.u64 a0, [out];
+  cvta.to.global.u64 a0, a0;
+  ld.param.u64 a1, [tall];
+  tex.grad.2d.v4.u32.f32 {r0, r1, r2, r3}, [a1, {0f3F000000, 0f3E99999A}], {0f00000000, 0f3F000000}, {0f00000000, 0f00000000};
+  st.global.v4.u32 [a0], {r0, r1, r2, r3};
+  ret;
+}

@@ -1,0 +1,757 @@
+#version 450
+// Decodes ASTC blocks to RGBA8 texels, one block per invocation. A port of
+// jinnxd-texture's astc::block and astc::ise; see README.md for the
+// behaviour it reproduces.
+//
+// One dispatch covers the images of one mip level: invocation (x, y) decodes
+// block column x of block row y, and z selects the layer. An image is
+// `width` texels wide and `rows` texels high, where a 3D level stacks its
+// slices into one image; `blockRows` may cover more rows than `rows`, and
+// texels below the last row are dropped.
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std140) uniform Parameters {
+    uint width;
+    uint rows;
+    uint blocksX;
+    uint blockRows;
+    uint blockWidth;
+    uint blockHeight;
+} parameters;
+
+layout(set = 0, binding = 1, std430) readonly buffer Blocks {
+    uvec4 blocks[];
+};
+
+layout(set = 0, binding = 2, std430) writeonly buffer DecodedTexels {
+    uint texels[];
+};
+
+const uint BLOCK_BITS = 128u;
+
+// Integer sequence encodings: plain bits, or bits with a trit or quint digit.
+const uint KIND_BITS = 0u;
+const uint KIND_TRIT = 1u;
+const uint KIND_QUINT = 2u;
+
+struct Encoding {
+    uint kind;
+    uint bits;
+};
+
+// The largest values of the encodings with at least one value bit or digit,
+// in descending order: the endpoint range search tries them in this order.
+const uint ENCODING_MAXIMA[21] = uint[](
+    255u, 191u, 159u, 127u, 95u, 79u, 63u, 47u, 39u, 31u, 23u,
+    19u, 15u, 11u, 9u, 7u, 5u, 4u, 3u, 2u, 1u);
+
+// Bit offset of value bits j in a group of five trits or three quints,
+// beyond j times the value width.
+const uint TRIT_VALUE_GAPS[5] = uint[](0u, 2u, 4u, 5u, 7u);
+const uint QUINT_VALUE_GAPS[3] = uint[](0u, 3u, 5u);
+
+const uint TRIT_WEIGHTS[3] = uint[](0u, 32u, 63u);
+const uint QUINT_WEIGHTS[5] = uint[](0u, 16u, 32u, 47u, 63u);
+
+const uint LOW_PRECISION_WEIGHT_MAXIMA[6] = uint[](1u, 2u, 3u, 4u, 5u, 7u);
+const uint HIGH_PRECISION_WEIGHT_MAXIMA[6] = uint[](9u, 11u, 15u, 19u, 23u, 31u);
+
+// Decoded endpoint colour values (one byte each), endpoint pairs (two
+// colours per partition, each alpha, red, green, blue from the low byte up)
+// and unquantized grid weights (one byte each, planes interleaved).
+uint colorValues[8];
+uint endpoints[8];
+uint gridWeights[32];
+
+// Bits [position, position + count) of `data`, least significant first, for
+// count up to 32. Bits at or past `end` read as zero.
+uint readBits(uvec4 data, uint position, uint count, uint end) {
+    if (count == 0u || position >= end) {
+        return 0u;
+    }
+    count = min(count, end - position);
+    uint word = position >> 5;
+    uint shift = position & 31u;
+    uint value = data[word] >> shift;
+    if (shift != 0u && word < 3u) {
+        value |= data[word + 1u] << (32u - shift);
+    }
+    return count == 32u ? value : value & ((1u << count) - 1u);
+}
+
+uint bitAt(uint value, uint index) {
+    return (value >> index) & 1u;
+}
+
+// The encoding of exactly `maximum` values (Encoding::compute for a maximum
+// that is one of the encodings' own).
+Encoding encodingOf(uint maximum) {
+    uint count = maximum + 1u;
+    if ((count & (count - 1u)) == 0u) {
+        return Encoding(KIND_BITS, uint(bitCount(maximum)));
+    }
+    if (count % 3u == 0u) {
+        return Encoding(KIND_TRIT, uint(findLSB(count / 3u)));
+    }
+    return Encoding(KIND_QUINT, uint(findLSB(count / 5u)));
+}
+
+uint bitLength(Encoding encoding, uint count) {
+    uint plain = encoding.bits * count;
+    if (encoding.kind == KIND_TRIT) {
+        return plain + (count * 8u + 4u) / 5u;
+    }
+    if (encoding.kind == KIND_QUINT) {
+        return plain + (count * 7u + 2u) / 3u;
+    }
+    return plain;
+}
+
+uint decodedCount(Encoding encoding, uint count) {
+    if (encoding.kind == KIND_TRIT) {
+        return (count + 4u) / 5u * 5u;
+    }
+    if (encoding.kind == KIND_QUINT) {
+        return (count + 2u) / 3u * 3u;
+    }
+    return count;
+}
+
+// Trit `index` of five packed in eight bits (ASTC specification C.2.12).
+uint tritDigit(uint packedDigits, uint index) {
+    uint c;
+    uint t4;
+    uint t3;
+    if (((packedDigits >> 2) & 7u) == 7u) {
+        c = ((packedDigits >> 5) << 2) | (packedDigits & 3u);
+        t4 = 2u;
+        t3 = 2u;
+    } else {
+        c = packedDigits & 0x1fu;
+        if (((packedDigits >> 5) & 3u) == 3u) {
+            t4 = 2u;
+            t3 = bitAt(packedDigits, 7u);
+        } else {
+            t4 = bitAt(packedDigits, 7u);
+            t3 = (packedDigits >> 5) & 3u;
+        }
+    }
+    uint t2;
+    uint t1;
+    uint t0;
+    if ((c & 3u) == 3u) {
+        t2 = 2u;
+        t1 = bitAt(c, 4u);
+        t0 = (bitAt(c, 3u) << 1) | (bitAt(c, 2u) & ~bitAt(c, 3u) & 1u);
+    } else if (((c >> 2) & 3u) == 3u) {
+        t2 = 2u;
+        t1 = 2u;
+        t0 = c & 3u;
+    } else {
+        t2 = bitAt(c, 4u);
+        t1 = (c >> 2) & 3u;
+        t0 = (bitAt(c, 1u) << 1) | (bitAt(c, 0u) & ~bitAt(c, 1u) & 1u);
+    }
+    uint digits[5] = uint[](t0, t1, t2, t3, t4);
+    return digits[index];
+}
+
+// Quint `index` of three packed in seven bits (ASTC specification C.2.12).
+uint quintDigit(uint packedDigits, uint index) {
+    if (((packedDigits >> 1) & 3u) == 3u && ((packedDigits >> 5) & 3u) == 0u) {
+        uint q2 = (bitAt(packedDigits, 0u) << 2)
+            | ((bitAt(packedDigits, 4u) & ~bitAt(packedDigits, 0u) & 1u) << 1)
+            | (bitAt(packedDigits, 3u) & ~bitAt(packedDigits, 0u) & 1u);
+        uint digits[3] = uint[](4u, 4u, q2);
+        return digits[index];
+    }
+    uint q2;
+    uint c;
+    if (((packedDigits >> 1) & 3u) == 3u) {
+        q2 = 4u;
+        c = (((packedDigits >> 3) & 3u) << 3) | ((~(packedDigits >> 5) & 3u) << 1) | bitAt(packedDigits, 0u);
+    } else {
+        q2 = (packedDigits >> 5) & 3u;
+        c = packedDigits & 0x1fu;
+    }
+    uint q1;
+    uint q0;
+    if ((c & 7u) == 5u) {
+        q1 = 4u;
+        q0 = (c >> 3) & 3u;
+    } else {
+        q1 = (c >> 3) & 3u;
+        q0 = c & 7u;
+    }
+    uint digits[3] = uint[](q0, q1, q2);
+    return digits[index];
+}
+
+// Value `index` of an integer sequence that starts at bit `start` of `data`
+// and ends at bit `end`: its value bits and its trit or quint digit. Values
+// are read where the sequential decoder would read them: groups of five
+// trits take 5n + 8 bits and groups of three quints 3n + 7.
+uvec2 sequenceValue(uvec4 data, uint start, uint end, Encoding encoding, uint index) {
+    uint n = encoding.bits;
+    if (encoding.kind == KIND_BITS) {
+        return uvec2(readBits(data, start + index * n, n, end), 0u);
+    }
+    if (encoding.kind == KIND_TRIT) {
+        uint group = start + index / 5u * (5u * n + 8u);
+        uint j = index % 5u;
+        uint packedDigits = readBits(data, group + n, 2u, end)
+            | (readBits(data, group + 2u * n + 2u, 2u, end) << 2)
+            | (readBits(data, group + 3u * n + 4u, 1u, end) << 4)
+            | (readBits(data, group + 4u * n + 5u, 2u, end) << 5)
+            | (readBits(data, group + 5u * n + 7u, 1u, end) << 7);
+        uint bits = readBits(data, group + j * n + TRIT_VALUE_GAPS[j], n, end);
+        return uvec2(bits, tritDigit(packedDigits, j));
+    }
+    uint group = start + index / 3u * (3u * n + 7u);
+    uint j = index % 3u;
+    uint packedDigits = readBits(data, group + n, 3u, end)
+        | (readBits(data, group + 2u * n + 3u, 2u, end) << 3)
+        | (readBits(data, group + 3u * n + 5u, 2u, end) << 5);
+    uint bits = readBits(data, group + j * n + QUINT_VALUE_GAPS[j], n, end);
+    return uvec2(bits, quintDigit(packedDigits, j));
+}
+
+// The low `bits` of `value` replicated to `target` bits.
+uint replicate(uint value, uint bits, uint target) {
+    if (bits == 0u) {
+        return 0u;
+    }
+    value &= (1u << bits) - 1u;
+    uint result = 0u;
+    uint length = 0u;
+    while (length < target) {
+        uint take = min(bits, target - length);
+        result = (result << take) | (value >> (bits - take));
+        length += take;
+    }
+    return result;
+}
+
+uint byteAt(uint words[8], uint index) {
+    return (words[index >> 2] >> ((index & 3u) * 8u)) & 0xffu;
+}
+
+void setByte(inout uint words[8], uint index, uint value) {
+    uint shift = (index & 3u) * 8u;
+    words[index >> 2] = (words[index >> 2] & ~(0xffu << shift)) | (value << shift);
+}
+
+struct WeightGrid {
+    uint width;
+    uint height;
+    Encoding encoding;
+    bool dualPlane;
+};
+
+const uint MODE_REJECTED = 0u;
+const uint MODE_VOID_EXTENT = 1u;
+const uint MODE_GRID = 2u;
+
+// Parses the 11-bit block mode and, for void-extent blocks, the reserved bit
+// after it.
+uint blockMode(uvec4 block, out WeightGrid grid) {
+    grid = WeightGrid(0u, 0u, Encoding(KIND_BITS, 0u), false);
+    uint mode = readBits(block, 0u, 11u, BLOCK_BITS);
+    if ((mode & 0x1ffu) == 0x1fcu) {
+        // The HDR flag is bit 9; bits 10 and 11 must be one.
+        if ((mode & 0x400u) == 0u || readBits(block, 11u, 1u, BLOCK_BITS) == 0u
+            || (mode & 0x200u) != 0u) {
+            return MODE_REJECTED;
+        }
+        return MODE_VOID_EXTENT;
+    }
+    if ((mode & 0xfu) == 0u || ((mode & 3u) == 0u && (mode & 0x1c0u) == 0x1c0u)) {
+        return MODE_REJECTED;
+    }
+    uint a = (mode >> 5) & 3u;
+    uint b = (mode >> 7) & 3u;
+    uint gridLayout;
+    uint range;
+    if ((mode & 3u) != 0u) {
+        if ((mode & 8u) == 0u) {
+            gridLayout = (mode & 4u) == 0u ? 0u : 1u;
+        } else if ((mode & 4u) == 0u) {
+            gridLayout = 2u;
+        } else {
+            gridLayout = (mode & 0x100u) == 0u ? 3u : 4u;
+        }
+        range = ((mode >> 4) & 1u) | ((mode & 3u) << 1);
+    } else {
+        if ((mode & 0x100u) == 0u) {
+            gridLayout = (mode & 0x80u) == 0u ? 5u : 6u;
+        } else if ((mode & 0x80u) != 0u) {
+            gridLayout = (mode & 0x20u) == 0u ? 7u : 8u;
+        } else {
+            gridLayout = 9u;
+        }
+        range = ((mode >> 4) & 1u) | (((mode >> 2) & 3u) << 1);
+    }
+    switch (gridLayout) {
+    case 0u: grid.width = b + 4u; grid.height = a + 2u; break;
+    case 1u: grid.width = b + 8u; grid.height = a + 2u; break;
+    case 2u: grid.width = a + 2u; grid.height = b + 8u; break;
+    case 3u: grid.width = a + 2u; grid.height = (b & 1u) + 6u; break;
+    case 4u: grid.width = (b & 1u) + 2u; grid.height = a + 2u; break;
+    case 5u: grid.width = 12u; grid.height = a + 2u; break;
+    case 6u: grid.width = a + 2u; grid.height = 12u; break;
+    case 7u: grid.width = 6u; grid.height = 10u; break;
+    case 8u: grid.width = 10u; grid.height = 6u; break;
+    default: grid.width = a + 6u; grid.height = ((mode >> 9) & 3u) + 6u; break;
+    }
+    bool highPrecision = gridLayout != 9u && (mode & 0x200u) != 0u;
+    uint maximum = highPrecision
+        ? HIGH_PRECISION_WEIGHT_MAXIMA[range - 2u]
+        : LOW_PRECISION_WEIGHT_MAXIMA[range - 2u];
+    grid.encoding = encodingOf(maximum);
+    grid.dualPlane = gridLayout != 9u && (mode & 0x400u) != 0u;
+    return MODE_GRID;
+}
+
+// Decodes and unquantizes the endpoint values of every partition into
+// `colorValues`, using the largest range whose encoding fits `bits`. False
+// for ranges whose trit or quint carries no bits and for more than 32
+// decoded values.
+bool decodeColorValues(uvec4 block, uint start, int bits, uint count) {
+    Encoding encoding = Encoding(KIND_BITS, 0u);
+    for (uint i = 0u; i < 21u; i++) {
+        Encoding candidate = encodingOf(ENCODING_MAXIMA[i]);
+        if (int(bitLength(candidate, count)) <= bits) {
+            encoding = candidate;
+            break;
+        }
+    }
+    uint decoded = decodedCount(encoding, count);
+    if (decoded > 32u) {
+        return false;
+    }
+    uint n = encoding.bits;
+    if (encoding.kind != KIND_BITS && n == 0u) {
+        return false;
+    }
+    uint end = start + uint(max(bits, 0));
+    for (uint i = 0u; i < 8u; i++) {
+        colorValues[i] = 0u;
+    }
+    for (uint i = 0u; i < decoded; i++) {
+        uvec2 value = sequenceValue(block, start, end, encoding, i);
+        uint unquantized;
+        if (encoding.kind == KIND_BITS) {
+            unquantized = replicate(value.x, n, 8u);
+        } else {
+            uint a = (value.x & 1u) != 0u ? 0x1ffu : 0u;
+            uint v = value.x >> 1;
+            uint c;
+            uint b;
+            if (encoding.kind == KIND_TRIT) {
+                switch (n) {
+                case 1u: c = 204u; b = 0u; break;
+                case 2u: c = 93u; b = (v & 1u) * 0x116u; break;
+                case 3u: c = 44u; b = ((v & 3u) << 7) | ((v & 3u) << 2) | (v & 3u); break;
+                case 4u: c = 22u; b = ((v & 7u) << 6) | (v & 7u); break;
+                case 5u: c = 11u; b = ((v & 0xfu) << 5) | ((v & 0xfu) >> 2); break;
+                default: c = 5u; b = ((v & 0x1fu) << 4) | ((v & 0x1fu) >> 4); break;
+                }
+            } else {
+                switch (n) {
+                case 1u: c = 113u; b = 0u; break;
+                case 2u: c = 54u; b = (v & 1u) * 0x10cu; break;
+                case 3u: c = 26u; b = ((v & 3u) << 7) | ((v & 3u) << 1) | ((v & 3u) >> 1); break;
+                case 4u: c = 13u; b = ((v & 7u) << 6) | ((v & 7u) >> 1); break;
+                default: c = 6u; b = ((v & 0xfu) << 5) | ((v & 0xfu) >> 3); break;
+                }
+            }
+            uint t = (value.y * c + b) ^ a;
+            unquantized = (a & 0x80u) | (t >> 2);
+        }
+        setByte(colorValues, i, unquantized);
+    }
+    return true;
+}
+
+// Moves the top bit of `offset` into `base` and leaves `offset` as a signed
+// six-bit value (ASTC specification C.2.14).
+void bitTransferSigned(inout int offset, inout int base) {
+    base >>= 1;
+    base |= offset & 0x80;
+    offset >>= 1;
+    offset &= 0x3f;
+    if ((offset & 0x20) != 0) {
+        offset -= 0x40;
+    }
+}
+
+// Endpoint colours are alpha, red, green, blue.
+ivec4 blueContract(int a, int r, int g, int b) {
+    return ivec4(a, (r + b) >> 1, (g + b) >> 1, b);
+}
+
+uint packEndpoint(ivec4 color) {
+    uvec4 bytes = uvec4(color);
+    return bytes.x | (bytes.y << 8) | (bytes.z << 16) | (bytes.w << 24);
+}
+
+// Stores the endpoint pair of partition `number` for LDR mode `mode`,
+// whose values start at `position`. False for HDR modes.
+bool computeEndpoints(uint number, uint mode, uint position) {
+    int v[8];
+    for (uint i = 0u; i < 8u; i++) {
+        uint index = position + i;
+        v[i] = index < 32u ? int(byteAt(colorValues, index)) : 0;
+    }
+    ivec4 first;
+    ivec4 second;
+    switch (mode) {
+    case 0u:
+        first = ivec4(0xff, v[0], v[0], v[0]);
+        second = ivec4(0xff, v[1], v[1], v[1]);
+        break;
+    case 1u: {
+        int l0 = (v[0] >> 2) | (v[1] & 0xc0);
+        int l1 = min(l0 + (v[1] & 0x3f), 0xff);
+        first = ivec4(0xff, l0, l0, l0);
+        second = ivec4(0xff, l1, l1, l1);
+        break;
+    }
+    case 4u:
+        first = ivec4(v[2], v[0], v[0], v[0]);
+        second = ivec4(v[3], v[1], v[1], v[1]);
+        break;
+    case 5u: {
+        bitTransferSigned(v[1], v[0]);
+        bitTransferSigned(v[3], v[2]);
+        int l = v[0] + v[1];
+        int a = v[2] + v[3];
+        first = clamp(ivec4(v[2], v[0], v[0], v[0]), 0, 255);
+        second = clamp(ivec4(a, l, l, l), 0, 255);
+        break;
+    }
+    case 6u:
+        first = ivec4(0xff, (v[0] * v[3]) >> 8, (v[1] * v[3]) >> 8, (v[2] * v[3]) >> 8);
+        second = ivec4(0xff, v[0], v[1], v[2]);
+        break;
+    case 8u:
+    case 12u: {
+        int a0 = mode == 8u ? 0xff : v[6];
+        int a1 = mode == 8u ? 0xff : v[7];
+        if (v[1] + v[3] + v[5] >= v[0] + v[2] + v[4]) {
+            first = ivec4(a0, v[0], v[2], v[4]);
+            second = ivec4(a1, v[1], v[3], v[5]);
+        } else {
+            first = blueContract(a1, v[1], v[3], v[5]);
+            second = blueContract(a0, v[0], v[2], v[4]);
+        }
+        break;
+    }
+    case 9u:
+    case 13u: {
+        uint pairs = mode == 9u ? 3u : 4u;
+        for (uint i = 0u; i < pairs; i++) {
+            bitTransferSigned(v[2u * i + 1u], v[2u * i]);
+        }
+        int a0 = mode == 9u ? 0xff : v[6];
+        int a1 = mode == 9u ? 0xff : v[6] + v[7];
+        if (v[1] + v[3] + v[5] >= 0) {
+            first = ivec4(a0, v[0], v[2], v[4]);
+            second = ivec4(a1, v[0] + v[1], v[2] + v[3], v[4] + v[5]);
+        } else {
+            first = blueContract(a1, v[0] + v[1], v[2] + v[3], v[4] + v[5]);
+            second = blueContract(a0, v[0], v[2], v[4]);
+        }
+        first = clamp(first, 0, 255);
+        second = clamp(second, 0, 255);
+        break;
+    }
+    case 10u:
+        first = ivec4(v[4], (v[0] * v[3]) >> 8, (v[1] * v[3]) >> 8, (v[2] * v[3]) >> 8);
+        second = ivec4(v[5], v[0], v[1], v[2]);
+        break;
+    default:
+        return false;
+    }
+    endpoints[2u * number] = packEndpoint(first);
+    endpoints[2u * number + 1u] = packEndpoint(second);
+    return true;
+}
+
+// Unquantizes one weight to 0..=64.
+uint unquantizeWeight(uvec2 value, Encoding encoding) {
+    uint n = encoding.bits;
+    uint result;
+    if (encoding.kind == KIND_BITS) {
+        result = replicate(value.x, n, 6u);
+    } else if (n == 0u) {
+        result = encoding.kind == KIND_TRIT ? TRIT_WEIGHTS[value.y] : QUINT_WEIGHTS[value.y];
+    } else {
+        uint a = (value.x & 1u) != 0u ? 0x7fu : 0u;
+        uint v = value.x >> 1;
+        uint c;
+        uint b;
+        if (encoding.kind == KIND_TRIT) {
+            switch (n) {
+            case 1u: c = 50u; b = 0u; break;
+            case 2u: c = 23u; b = (v & 1u) * 0x45u; break;
+            default: c = 11u; b = ((v & 3u) << 5) | (v & 3u); break;
+            }
+        } else {
+            c = n == 1u ? 28u : 13u;
+            b = n == 1u ? 0u : (v & 1u) * 0x42u;
+        }
+        uint t = (value.y * c + b) ^ a;
+        result = (a & 0x20u) | (t >> 2);
+    }
+    return result > 32u ? result + 1u : result;
+}
+
+uint gridWeight(uint index) {
+    return (gridWeights[index >> 2] >> ((index & 3u) * 8u)) & 0xffu;
+}
+
+// The weight of texel (s, t) in `plane`, bilinear in the grid weights
+// (ASTC specification C.2.18).
+int infilledWeight(WeightGrid grid, uint planes, uint plane, uint s, uint t) {
+    int ds = int((1024u + parameters.blockWidth / 2u) / (parameters.blockWidth - 1u));
+    int dt = int((1024u + parameters.blockHeight / 2u) / (parameters.blockHeight - 1u));
+    int width = int(grid.width);
+    int size = width * int(grid.height);
+    int gs = (ds * int(s) * (width - 1) + 32) >> 6;
+    int gt = (dt * int(t) * (int(grid.height) - 1) + 32) >> 6;
+    int js = gs >> 4;
+    int fs = gs & 0xf;
+    int jt = gt >> 4;
+    int ft = gt & 0xf;
+    int w11 = (fs * ft + 8) >> 4;
+    int v0 = js + jt * width;
+    int weight = 8;
+    if (v0 < size) {
+        weight += int(gridWeight(uint(v0) * planes + plane)) * (16 - fs - ft + w11);
+        if (v0 + 1 < size) {
+            weight += int(gridWeight(uint(v0 + 1) * planes + plane)) * (fs - w11);
+        }
+    }
+    if (v0 + width < size) {
+        weight += int(gridWeight(uint(v0 + width) * planes + plane)) * (ft - w11);
+        if (v0 + width + 1 < size) {
+            weight += int(gridWeight(uint(v0 + width + 1) * planes + plane)) * w11;
+        }
+    }
+    return weight >> 4;
+}
+
+uint hash52(uint v) {
+    v ^= v >> 15;
+    v -= v << 17;
+    v += v << 7;
+    v += v << 4;
+    v ^= v >> 5;
+    v += v << 16;
+    v ^= v >> 7;
+    v ^= v >> 3;
+    v ^= v << 6;
+    v ^= v >> 17;
+    return v;
+}
+
+// Partition of texel (x, y) from the partition hash (ASTC specification
+// C.2.21).
+uint selectPartition(uint seed, uint x, uint y, uint partitions, bool smallBlock) {
+    if (partitions == 1u) {
+        return 0u;
+    }
+    if (smallBlock) {
+        x *= 2u;
+        y *= 2u;
+    }
+    seed += (partitions - 1u) * 1024u;
+    uint hash = hash52(seed);
+    uint sh1;
+    uint sh2;
+    if ((seed & 1u) != 0u) {
+        sh1 = (seed & 2u) != 0u ? 4u : 5u;
+        sh2 = partitions == 3u ? 6u : 5u;
+    } else {
+        sh1 = partitions == 3u ? 6u : 5u;
+        sh2 = (seed & 2u) != 0u ? 4u : 5u;
+    }
+    uint s[8];
+    for (uint i = 0u; i < 8u; i++) {
+        uint nibble = (hash >> (4u * i)) & 0xfu;
+        s[i] = (nibble * nibble) >> ((i & 1u) == 0u ? sh1 : sh2);
+    }
+    uint a = (s[0] * x + s[1] * y + (hash >> 14)) & 0x3fu;
+    uint b = (s[2] * x + s[3] * y + (hash >> 10)) & 0x3fu;
+    uint c = partitions < 3u ? 0u : (s[4] * x + s[5] * y + (hash >> 6)) & 0x3fu;
+    uint d = partitions < 4u ? 0u : (s[6] * x + s[7] * y + (hash >> 2)) & 0x3fu;
+    if (a >= b && a >= c && a >= d) {
+        return 0u;
+    }
+    if (b >= c && b >= d) {
+        return 1u;
+    }
+    return c >= d ? 2u : 3u;
+}
+
+uint packTexel(uvec4 argb) {
+    return argb.y | (argb.z << 8) | (argb.w << 16) | (argb.x << 24);
+}
+
+struct VisibleTexels {
+    uint first;
+    uint x;
+    uint y;
+    uint columns;
+    uint rows;
+};
+
+void fill(VisibleTexels target, uint color) {
+    for (uint row = 0u; row < target.rows; row++) {
+        uint start = target.first + (target.y + row) * parameters.width + target.x;
+        for (uint column = 0u; column < target.columns; column++) {
+            texels[start + column] = color;
+        }
+    }
+}
+
+// Decodes `block` into its visible texels; rejected blocks are zero.
+void decode(uvec4 block, VisibleTexels target) {
+    uint blockWidth = parameters.blockWidth;
+    uint blockHeight = parameters.blockHeight;
+    WeightGrid grid;
+    uint kind = blockMode(block, grid);
+    if (kind == MODE_VOID_EXTENT) {
+        // Bits 12-63 hold the ignored extent coordinates; the colour takes
+        // the high byte of each 16-bit channel.
+        uint color = ((block.z >> 8) & 0xffu) | (((block.z >> 24) & 0xffu) << 8)
+            | (((block.w >> 8) & 0xffu) << 16) | (((block.w >> 24) & 0xffu) << 24);
+        fill(target, color);
+        return;
+    }
+    if (kind == MODE_REJECTED || grid.width > blockWidth || grid.height > blockHeight) {
+        fill(target, 0u);
+        return;
+    }
+    uint partitions = readBits(block, 11u, 2u, BLOCK_BITS) + 1u;
+    if (partitions == 4u && grid.dualPlane) {
+        fill(target, 0u);
+        return;
+    }
+    uint modes[4] = uint[](0u, 0u, 0u, 0u);
+    uint partitionIndex = 0u;
+    uint baseModeField = 0u;
+    if (partitions == 1u) {
+        modes[0] = readBits(block, 13u, 4u, BLOCK_BITS);
+    } else {
+        partitionIndex = readBits(block, 13u, 10u, BLOCK_BITS);
+        baseModeField = readBits(block, 23u, 6u, BLOCK_BITS);
+    }
+    uint headerBits = partitions == 1u ? 17u : 29u;
+    uint baseMode = baseModeField & 3u;
+    uint planes = grid.dualPlane ? 2u : 1u;
+    uint weightCount = grid.width * grid.height * planes;
+    uint weightBits = bitLength(grid.encoding, weightCount);
+    // Weights are read bit-reversed from the top of the block.
+    if (weightBits >= BLOCK_BITS) {
+        fill(target, 0u);
+        return;
+    }
+    uint extraModeBits = 0u;
+    if (baseMode != 0u && partitions != 1u) {
+        extraModeBits = partitions == 2u ? 2u : partitions == 3u ? 5u : 8u;
+    }
+    uint planeSelectorBits = grid.dualPlane ? 2u : 0u;
+    int colorBits = 128 - int(headerBits) - int(weightBits) - int(extraModeBits)
+        - int(planeSelectorBits);
+    uint position = headerBits + uint(max(colorBits, 0));
+    uint planeSelector = readBits(block, position, planeSelectorBits, BLOCK_BITS);
+    position += planeSelectorBits;
+    if (baseMode != 0u) {
+        uint extra = readBits(block, position, extraModeBits, BLOCK_BITS);
+        uint selectors = ((extra << 6) | baseModeField) >> 2;
+        uint classes = selectors;
+        selectors >>= partitions;
+        for (uint i = 0u; i < partitions; i++) {
+            uint modeClass = baseMode - 1u + ((classes >> i) & 1u);
+            modes[i] = (modeClass << 2) | ((selectors >> (2u * i)) & 3u);
+        }
+    } else if (partitions > 1u) {
+        for (uint i = 0u; i < partitions; i++) {
+            modes[i] = baseModeField >> 2;
+        }
+    }
+
+    uint valueCount = 0u;
+    for (uint i = 0u; i < partitions; i++) {
+        valueCount += ((modes[i] >> 2) + 1u) * 2u;
+    }
+    if (!decodeColorValues(block, headerBits, colorBits, valueCount)) {
+        fill(target, 0u);
+        return;
+    }
+    uint valuePosition = 0u;
+    for (uint i = 0u; i < partitions; i++) {
+        if (!computeEndpoints(i, modes[i], valuePosition)) {
+            fill(target, 0u);
+            return;
+        }
+        valuePosition += (modes[i] >> 2) * 2u + 2u;
+    }
+
+    uvec4 reversed = uvec4(bitfieldReverse(block.w), bitfieldReverse(block.z),
+        bitfieldReverse(block.y), bitfieldReverse(block.x));
+    for (uint i = 0u; i < 32u; i++) {
+        gridWeights[i] = 0u;
+    }
+    for (uint i = 0u; i < weightCount; i++) {
+        uint weight = unquantizeWeight(
+            sequenceValue(reversed, 0u, weightBits, grid.encoding, i), grid.encoding);
+        gridWeights[i >> 2] |= weight << ((i & 3u) * 8u);
+    }
+
+    bool smallBlock = blockWidth * blockHeight < 32u;
+    uint dualChannel = (planeSelector + 1u) & 3u;
+    for (uint row = 0u; row < target.rows; row++) {
+        uint start = target.first + (target.y + row) * parameters.width + target.x;
+        for (uint column = 0u; column < target.columns; column++) {
+            uint texelPartition = selectPartition(partitionIndex, column, row, partitions, smallBlock);
+            int weight0 = infilledWeight(grid, planes, 0u, column, row);
+            int weight1 = grid.dualPlane ? infilledWeight(grid, planes, 1u, column, row) : weight0;
+            uvec4 low = (uvec4(endpoints[2u * texelPartition]) >> uvec4(0u, 8u, 16u, 24u)) & 0xffu;
+            uvec4 high = (uvec4(endpoints[2u * texelPartition + 1u]) >> uvec4(0u, 8u, 16u, 24u)) & 0xffu;
+            uvec4 argb;
+            for (uint channel = 0u; channel < 4u; channel++) {
+                int weight = grid.dualPlane && dualChannel == channel ? weight1 : weight0;
+                int c0 = int(low[channel]) * 257;
+                int c1 = int(high[channel]) * 257;
+                int value = (c0 * (64 - weight) + c1 * weight + 32) / 64;
+                // Equals (int)(255.0 * (value / 65536.0) + 0.5).
+                argb[channel] = uint((255 * value + 32768) >> 16);
+            }
+            texels[start + column] = packTexel(argb);
+        }
+    }
+}
+
+void main() {
+    uvec3 id = gl_GlobalInvocationID;
+    if (id.x >= parameters.blocksX || id.y >= parameters.blockRows) {
+        return;
+    }
+    uint y = id.y * parameters.blockHeight;
+    if (y >= parameters.rows) {
+        return;
+    }
+    uint x = id.x * parameters.blockWidth;
+    VisibleTexels target = VisibleTexels(
+        id.z * parameters.rows * parameters.width,
+        x,
+        y,
+        min(parameters.width - x, parameters.blockWidth),
+        min(parameters.rows - y, parameters.blockHeight));
+    uvec4 block = blocks[(id.z * parameters.blockRows + id.y) * parameters.blocksX + id.x];
+    decode(block, target);
+}

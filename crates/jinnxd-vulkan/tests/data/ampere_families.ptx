@@ -1,0 +1,123 @@
+// One warp exercises floating-point, conversion, subgroup, shared, local and
+// global atomic instructions. Thread t writes words t*16..t*16+16 of the
+// output buffer; words 512 and 513 take reductions and 514+t a swap.
+.version 7.8
+.target sm_86
+.address_size 64
+
+.visible .entry families(.param .u64 out)
+{
+  .reg .b32 t, r<24>;
+  .reg .f32 f<12>;
+  .reg .f64 d<4>;
+  .reg .b64 a<4>;
+  .reg .pred p<2>;
+  .reg .b16 h;
+  .shared .align 4 .b32 sh[65];
+  .local .align 4 .b32 lo[4];
+
+  ld.param.u64 a0, [out];
+  cvta.to.global.u64 a0, a0;
+  mov.u32 t, %tid.x;
+  mul.wide.u32 a1, t, 64;
+  add.s64 a1, a0, a1;
+
+  cvt.rn.f32.u32 f0, t;
+  fma.rn.f32 f0, f0, 0f3F000000, 0f3FA00000;      // f = t / 2 + 1.25
+  neg.f32 f1, f0;
+  fma.rn.f32 f2, f0, f0, 0fC0400000;              // f * f - 3
+  st.global.f32 [a1], f2;
+  min.f32 f3, f0, 0f40E00000;
+  max.f32 f3, f3, 0f40000000;                     // clamp(f, 2, 7)
+  st.global.f32 [a1+4], f3;
+  mul.rn.f32 f4, f1, 0f40533333;                  // -f * 3.3
+  cvt.rzi.s32.f32 r0, f4;
+  st.global.u32 [a1+8], r0;
+  mul.rn.f32 f5, f0, 0f3FD9999A;                  // f * 1.7
+  cvt.rmi.f32.f32 f5, f5;
+  st.global.f32 [a1+12], f5;
+  cvt.rn.f16.f32 h, f0;
+  mov.b32 r1, {h, h};
+  add.rn.f16x2 r1, r1, r1;
+  st.global.u32 [a1+16], r1;
+  cvt.f64.f32 d0, f0;
+  fma.rn.f64 d1, d0, d0, 0d3FB999999999999A;      // f * f + 0.1
+  cvt.rn.f32.f64 f6, d1;
+  st.global.f32 [a1+20], f6;
+
+  mul.lo.u32 r2, t, 0x08000000;
+  add.u32 r2, r2, 0xf0000000;
+  cvt.u64.u32 a2, r2;
+  shl.b64 a2, a2, 4;
+  add.u64 a2, a2, 0x123456789;
+  mov.b64 {r3, r4}, a2;
+  st.global.u32 [a1+24], r4;
+
+  mul.lo.u32 r5, t, 3;
+  shfl.sync.bfly.b32 r5, r5, 1, 31, -1;
+  st.global.u32 [a1+28], r5;
+  mul.lo.u32 r6, t, 7;
+  add.u32 r7, t, 5;
+  and.b32 r7, r7, 31;
+  shfl.sync.idx.b32 r6, r6, r7, 31, -1;
+  st.global.u32 [a1+32], r6;
+  and.b32 r8, t, 1;
+  setp.ne.u32 p0, r8, 0;
+  vote.sync.ballot.b32 r8, p0, -1;
+  st.global.u32 [a1+36], r8;
+  shr.u32 r9, t, 5;
+  match.all.sync.b32 r9|p1, r9, -1;
+  st.global.u32 [a1+40], r9;
+  redux.sync.add.u32 r10, t, -1;
+  st.global.u32 [a1+44], r10;
+  sub.u32 r11, t, 16;
+  redux.sync.min.s32 r11, r11, -1;
+  st.global.u32 [a1+48], r11;
+
+  mul.wide.u32 a3, t, 4;
+  mov.u32 r12, sh;
+  cvt.u32.u64 r13, a3;
+  add.u32 r13, r12, r13;
+  mul.lo.u32 r14, t, t;
+  st.shared.u32 [r13], r14;
+  setp.eq.u32 p0, t, 0;
+  @p0 st.shared.u32 [sh+256], 0;
+  bar.sync 0;
+  sub.u32 r15, 31, t;
+  shl.b32 r15, r15, 2;
+  add.u32 r15, r12, r15;
+  ld.shared.u32 r16, [r15];
+  st.global.u32 [a1+52], r16;
+  add.u32 r17, t, 1;
+  atom.shared.add.u32 r18, [sh+256], r17;
+  bar.sync 0;
+  ld.shared.u32 r18, [sh+256];
+  st.global.u32 [a1+56], r18;
+
+  mul.lo.u32 r19, t, 11;
+  and.b32 r20, t, 3;
+  mul.wide.u32 a3, r20, 4;
+  mov.u64 a2, lo;
+  add.u64 a2, a2, a3;
+  st.local.u32 [a2], r19;
+  add.u32 r21, t, 1;
+  and.b32 r21, r21, 3;
+  mul.wide.u32 a3, r21, 4;
+  mov.u64 a2, lo;
+  add.u64 a2, a2, a3;
+  st.local.u32 [a2], t;
+  mul.wide.u32 a3, r20, 4;
+  mov.u64 a2, lo;
+  add.u64 a2, a2, a3;
+  ld.local.u32 r22, [a2];
+  st.global.u32 [a1+60], r22;
+
+  red.global.add.u32 [a0+2048], t;
+  mul.lo.u32 r23, t, 5;
+  sub.u32 r23, r23, 7;
+  atom.global.min.s32 r23, [a0+2052], r23;
+  mul.wide.u32 a3, t, 4;
+  add.s64 a3, a0, a3;
+  atom.global.cas.b32 r23, [a3+2056], 0x5a5a5a5a, t;
+  ret;
+}

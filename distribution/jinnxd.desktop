@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=jinnxd
+Exec=jinnxd %f
+Icon=jinnxd
+Categories=Game;Emulator;
+Terminal=false
+Comment=Nintendo Switch emulator

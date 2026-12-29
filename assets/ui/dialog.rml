@@ -1,0 +1,6 @@
+<rml><head><title>jinnxd dialog</title><link type="text/rcss" href="style.rcss" /><link type="text/rcss" href="dialog.rcss" /></head><body>
+<div id="dialog" class="open"><div id="dialog-dim" class="setup-dim"></div><div class="details-frame"><div id="dialog-sheet" class="sheet mods-confirm">
+  <div id="dialog-heading"></div>
+  <div id="dialog-body"></div>
+</div></div></div>
+</body></rml>

@@ -1,0 +1,13 @@
+/* The status bar at the bottom of a running game. The frontend sets its height. In full screen the game shows through its background; the shadow keeps the figures readable over a bright picture. */
+#status-bar { box-sizing: border-box; position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 4dp; background-color: #12131899; color: #f2f2f4; font-size: 13dp; font-effect: glow(1dp 2dp 0dp 0dp #000000); white-space: nowrap; }
+.status-group { display: flex; flex: 0 1 auto; min-width: 0dp; align-items: center; }
+.status-details { margin-left: 10dp; }
+.status-item { display: flex; flex: 0 0 auto; align-items: center; padding: 0 6dp; }
+.status-icon { flex: 0 0 auto; width: 15dp; height: 15dp; margin-right: 4dp; }
+.status-icon.alone { margin-right: 0; }
+/* The GPU's name gives way first when the window is narrow. */
+.status-gpu { flex: 0 1 auto; min-width: 0dp; }
+.status-gpu-power { flex: 0 0 auto; margin-right: 5dp; }
+.status-gpu-name { flex: 0 1 auto; min-width: 0dp; overflow: hidden; text-overflow: ellipsis; color: #dcdde3; }
+.status-item.hitch { color: #ffc06a; }
+.status-item.hitch .status-icon { image-color: #ffc06a; }

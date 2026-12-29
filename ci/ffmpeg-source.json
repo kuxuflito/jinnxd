@@ -1,0 +1,10 @@
+{
+  "version": "6.1.6",
+  "url": "https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.xz",
+  "sha256": "d4fcb164028dd3beee5d92c0ac72e46aac6973c75ea12dc14de07bf8f407370a",
+  "signature_url": "https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.xz.asc",
+  "signature_sha256": "d723aad27d00de29dc98a8718002c05cb4293eb2f6240baac70cf066a5607b88",
+  "key_url": "https://ffmpeg.org/ffmpeg-devel.asc",
+  "key_sha256": "397b3becedcd5a98769967ff1ff8501ddc89f8368b8f766e4701377d7dbaabe5",
+  "signer": "FCF986EA15E6E293A5644F10B4322F04D67658D8"
+}

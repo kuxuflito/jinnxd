@@ -1,0 +1,28 @@
+// Invocations 8..31 of 32 exchange their index with their neighbour through
+// a full-mask shuffle inside a branch the others skip; each stores the
+// result, or zero when it skipped, at word t. The compiler tests whether the
+// active lanes are converged with BRA.CONV and calls a warp-synchronous
+// shuffle when they are not.
+.version 7.8
+.target sm_86
+.address_size 64
+
+.visible .entry convergence(.param .u64 out)
+{
+  .reg .b32 t, r<3>;
+  .reg .b64 a<2>;
+  .reg .pred p;
+  ld.param.u64 a0, [out];
+  cvta.to.global.u64 a0, a0;
+  mov.u32 t, %tid.x;
+  mul.wide.u32 a1, t, 4;
+  add.s64 a1, a0, a1;
+  setp.lt.u32 p, t, 8;
+  mov.u32 r1, 0;
+  @p bra skip;
+  activemask.b32 r2;
+  shfl.sync.bfly.b32 r1, t, 1, 31, r2;
+skip:
+  st.global.u32 [a1], r1;
+  ret;
+}

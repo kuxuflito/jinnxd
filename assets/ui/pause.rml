@@ -1,0 +1,8 @@
+<rml><head><title>jinnxd pause menu</title><link type="text/rcss" href="style.rcss" /><link type="text/rcss" href="pause.rcss" /></head><body>
+<div id="overlay"><div class="panel">
+  <div class="menu-title"><h1 id="running-title"></h1><div id="menu-user" class="playing-user"></div></div>
+  <p id="pause-picture" class="menu-picture"></p>
+  <div class="menu-actions"><div id="menu0" class="menu-item">Resume</div><div id="menu1" class="menu-item">Library</div><div id="menu2" class="menu-item">Stop game</div><div id="menu3" class="menu-item">Settings</div><div id="menu4" class="menu-item">Game controls</div><div id="menu5" class="menu-item">Controllers</div><div id="menu6" class="menu-item">Cheats</div><div id="menu7" class="menu-item">Full screen</div><div id="menu8" class="menu-item">Hide status bar</div></div>
+  <p id="pause-hint" class="hint"><span class="prompt-entry"><span class="prompt-pad prompt-wide">D-pad</span><span class="prompt-or"> / </span><span class="prompt-key">Arrows</span> <span class="prompt-label">Move</span></span> <span class="prompt-entry"><span class="prompt-pad">A</span><span class="prompt-or"> / </span><span class="prompt-key">Enter</span> <span class="prompt-label">Select</span></span> <span class="prompt-entry"><span class="prompt-pad">B</span><span class="prompt-or"> / </span><span class="prompt-key">Esc</span> <span class="prompt-label">Back</span></span></p>
+</div></div>
+</body></rml>

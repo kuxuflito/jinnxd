@@ -1,0 +1,46 @@
+; Sampler regression coordinates are supplied by a GAL uniform buffer.
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint Fragment %main "main" %uv %color
+OpExecutionMode %main OriginUpperLeft
+OpDecorate %uv Location 0
+OpDecorate %color Location 0
+OpDecorate %texture DescriptorSet 0
+OpDecorate %texture Binding 0
+OpDecorate %params Block
+OpDecorate %pc DescriptorSet 0
+OpDecorate %pc Binding 1
+OpMemberDecorate %params 0 Offset 0
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%float = OpTypeFloat 32
+%int = OpTypeInt 32 1
+%v2 = OpTypeVector %float 2
+%v4 = OpTypeVector %float 4
+%image = OpTypeImage %float 2D 0 0 0 1 Unknown
+%sampled = OpTypeSampledImage %image
+%uniform = OpTypePointer UniformConstant %sampled
+%texture = OpVariable %uniform UniformConstant
+%params = OpTypeStruct %v4
+%push = OpTypePointer Uniform %params
+%pushv4 = OpTypePointer Uniform %v4
+%pc = OpVariable %push Uniform
+%in = OpTypePointer Input %v2
+%out = OpTypePointer Output %v4
+%uv = OpVariable %in Input
+%color = OpVariable %out Output
+%zero = OpConstant %int 0
+%main = OpFunction %void None %fn
+%entry = OpLabel
+%p = OpAccessChain %pushv4 %pc %zero
+%transform = OpLoad %v4 %p
+%offset = OpVectorShuffle %v2 %transform %transform 0 1
+%scale = OpVectorShuffle %v2 %transform %transform 2 3
+%coord = OpLoad %v2 %uv
+%scaled = OpFMul %v2 %coord %scale
+%final = OpFAdd %v2 %scaled %offset
+%s = OpLoad %sampled %texture
+%pixel = OpImageSampleImplicitLod %v4 %s %final
+OpStore %color %pixel
+OpReturn
+OpFunctionEnd

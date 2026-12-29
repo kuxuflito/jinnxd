@@ -1,0 +1,68 @@
+[workspace]
+members = [
+    "apps/jinnxd",
+    "apps/jinnxd-server",
+    "crates/jinnxd-common",
+    "crates/jinnxd-diagnostics",
+    "crates/jinnxd-ipc",
+    "crates/jinnxd-services",
+    "crates/jinnxd-memory",
+    "crates/jinnxd-kernel",
+    "crates/jinnxd-cpu",
+    "crates/jinnxd-shader",
+    "crates/jinnxd-content",
+    "crates/jinnxd-catalog",
+    "crates/jinnxd-cheats",
+    "crates/jinnxd-mods",
+    "crates/jinnxd-patches",
+    "crates/jinnxd-filesystem",
+    "crates/jinnxd-texture",
+    "crates/jinnxd-vp9",
+    "crates/jinnxd-vic",
+    "crates/jinnxd-codec",
+    "crates/jinnxd-nvdec",
+    "crates/jinnxd-audio",
+    "crates/jinnxd-gpu",
+    "crates/jinnxd-vulkan",
+    "crates/jinnxd-host",
+    "crates/jinnxd-local",
+    "crates/jinnxd-rmlui",
+    "crates/jinnxd-runtime",
+    "crates/jinnxd-nvn",
+]
+exclude = ["vendor/regalloc2", "vendor/dicebear-core", "vendor/ruzstd"]
+resolver = "3"
+
+[workspace.dependencies]
+# HTTPS through rustls with the ring provider (`_ring`) and the operating system's
+# verifier; the `rustls` feature would add bundled WebPKI roots.
+ureq = { version = "=3.5.0", default-features = false, features = ["rustls-no-provider", "_ring", "platform-verifier"] }
+# Streaming XML reader for UPnP replies; the version plist already uses.
+quick-xml = "=0.42.0"
+
+[workspace.package]
+version = "0.1.0-dev"
+edition = "2024"
+rust-version = "1.92"
+license-file = "LICENSE.txt"
+# No workspace crate goes to a registry; licence checks treat them as the project's own.
+publish = false
+
+# Lints the workspace has no findings for, across all targets.
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+# The CPU tests' reference interpreter reaches guest memory through this crate;
+# unoptimised, it dominates the slowest CPU tests.
+[profile.dev.package.jinnxd-memory]
+opt-level = 1
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[patch.crates-io]
+regalloc2 = { path = "vendor/regalloc2" }
+ruzstd = { path = "vendor/ruzstd" }

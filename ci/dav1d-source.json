@@ -1,0 +1,15 @@
+{
+  "version": "1.5.4",
+  "url": "https://downloads.videolan.org/pub/videolan/dav1d/1.5.4/dav1d-1.5.4.tar.xz",
+  "sha256": "686616b7c69eb88d44459391ab25cac13b6647a3b288835c5784e71c1514a5c5",
+  "signature_url": "https://downloads.videolan.org/pub/videolan/dav1d/1.5.4/dav1d-1.5.4.tar.xz.asc",
+  "signature_sha256": "b7e9664c8d847b2e88b059843b9977a74df2a7c7d911b094821dc236671bf9fc",
+  "key_url": "https://download.videolan.org/pub/keys/7180713BE58D1ADC.asc",
+  "key_sha256": "44323ffc2f7fdf7a4d7d7cff940d5961a2436abc86e5cfa309644bae0a203b2f",
+  "signer": "65F7C6B4206BD057A7EB73787180713BE58D1ADC",
+  "meson": {
+    "version": "1.12.1",
+    "url": "https://github.com/mesonbuild/meson/releases/download/1.12.1/meson-1.12.1.tar.gz",
+    "sha256": "ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743"
+  }
+}

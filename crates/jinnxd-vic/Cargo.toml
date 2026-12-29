@@ -1,0 +1,17 @@
+[package]
+name = "jinnxd-vic"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+jinnxd-texture = { path = "../jinnxd-texture" }
+log = "0.4"
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[lints]
+workspace = true

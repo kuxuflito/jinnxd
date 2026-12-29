@@ -1,0 +1,21 @@
+[package]
+name = "jinnxd-rmlui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[features]
+default = []
+native = []
+# Layout queries for behavioural tests of documents.
+inspect = ["native"]
+
+[build-dependencies]
+cc = { version = "=1.6.0", features = ["parallel"] }
+
+[dependencies]
+png = { version = "0.18", default-features = false }
+jpeg-decoder = { version = "=0.3.2", default-features = false }

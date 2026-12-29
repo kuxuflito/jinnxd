@@ -1,0 +1,50 @@
+/* Compact dialogs are 460dp wide and size to their content; confirmation actions sit side by side. */
+#dialog { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.sheet.mods-confirm { position: relative; top: 0; left: 0; margin: 0; width: 460dp; height: auto; padding: 32dp 44dp; }
+.mods-confirm h1 { font-size: 28dp; white-space: nowrap; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+/* Long questions wrap so their ending remains visible. */
+.mods-confirm h1.question { white-space: normal; overflow: visible; line-height: 1.3; }
+
+.question-detail { margin-top: 8dp; text-align: center; font-size: 18dp; line-height: 24dp; color: #b9bbc4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.progress-detail { margin-top: 6dp; text-align: center; font-size: 18dp; color: #b9bbc4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.dialog-error { margin: 10dp 0 0; font-size: 17dp; line-height: 21dp; }
+.mods-confirm-actions { display: flex; justify-content: center; margin-top: 24dp; }
+.mods-confirm-actions .control { margin: 0 6dp; padding: 12dp 32dp; font-size: 22dp; }
+.mods-confirm-actions.progress-actions { margin-top: 22dp; }
+.mods-confirm .modal-hint { position: static; margin-top: 24dp; text-align: center; font-size: 14dp; color: #cbcdd4; }
+.tools-progress-line { display: flex; align-items: center; margin-top: 18dp; }
+.tools-bar { flex: 1 1 0dp; height: 12dp; background-color: #1e1f26; }
+.tools-fill { height: 12dp; background-color: #7cc4f5; }
+.tools-count { flex: 0 0 auto; margin-left: 16dp; font-size: 18dp; color: #b9bbc4; white-space: nowrap; }
+/* Keys, firmware dialogs and notices use taller buttons and a closer hint. Notices are 540dp
+   wide and allow the title to wrap. */
+.mods-confirm.system-files-dialog h1, .mods-confirm.notice h1 { line-height: 1.3; }
+.mods-confirm.system-files-dialog h1.question { white-space: nowrap; overflow: hidden; }
+.mods-confirm.notice h1 { white-space: normal; overflow: visible; }
+.notice-line { margin-top: 8dp; text-align: center; font-size: 18dp; line-height: 1.3; color: #b9bbc4; }
+.system-files-dialog .mods-confirm-actions .control, .notice .mods-confirm-actions .control { font-size: 24dp; line-height: 32dp; }
+.system-files-dialog .modal-hint, .notice .modal-hint { margin-top: 20dp; }
+.system-files-progress .tools-progress-line { margin-top: 22dp; }
+
+.system-files-dialog .question-detail, .system-files-dialog .progress-detail { margin-top: 8dp; line-height: 1.3; }
+.sheet.mods-confirm.notice { width: 540dp; }
+/* Save actions pair names with values; import destinations pair user names with pictures. */
+.saves-dialog-rows { margin-top: 20dp; }
+.saves-import-users { max-height: 380dp; overflow-y: auto; }
+.saves-action, .saves-user, .saves-cancel { box-sizing: border-box; display: flex; align-items: center; margin: 0 0 6dp; padding: 10dp 20dp; font-size: 21dp; line-height: 28dp; white-space: nowrap; }
+.saves-action .content-name, .saves-user .content-name, .saves-cancel .content-name { flex: 1 1 0dp; min-width: 0dp; overflow: hidden; text-overflow: ellipsis; }
+.saves-action .value { margin-left: 16dp; font-size: 17dp; color: #b9bbc4; }
+.saves-action.row-disabled .value { color: #7c7f8a; }
+.saves-action.selected .value { color: #0b0b0e; }
+.saves-user-pic { display: block; flex: 0 0 36dp; width: 36dp; height: 36dp; margin-right: 14dp; }
+.saves-letter { background-color: #2a2c35; color: #f2f2f4; text-align: center; font-size: 20dp; line-height: 36dp; }
+.saves-dialog-notes { margin-top: 10dp; }
+.saves-dialog-notes .saves-error { margin: 0; font-size: 17dp; line-height: 21dp; }
+.saves-dialog-notes .saves-help { font-size: 17dp; line-height: 21dp; color: #b9bbc4; }
+/* Save dialogs use a darker dimming layer and allow the title to wrap. */
+.mods-dim { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #00000099; }
+.saves-dialog h1 { white-space: normal; overflow: visible; line-height: 1.3; }
+.saves-dialog .progress-detail { margin-top: 8dp; line-height: 24dp; }
+.saves-dialog .modal-hint { margin-top: 20dp; }
+.saves-progress .tools-progress-line { margin-top: 22dp; }

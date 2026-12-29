@@ -1,0 +1,22 @@
+
+.settings h1 { font-size: 28dp; white-space: nowrap; }
+.settings-scope { color: #b9bbc4; font-size: 17dp; margin-top: 6dp; }
+#settings-list { height: 368dp; overflow-y: auto; margin-top: 20dp; padding-right: 12dp; }
+/* Controller pages reserve space for a notice by shortening the scrolling list. */
+.settings.controllers h1 { line-height: 38dp; }
+.controllers .settings-scope { line-height: 23dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.controllers .setting-value { width: 36%; color: #b9bbc4; }
+.controllers .setting-row.selected .setting-value { color: #0b0b0e; }
+.controllers .modal-hint { bottom: 36dp; font-size: 14dp; color: #cbcdd4; white-space: nowrap; }
+.controllers-notice { margin-top: 6dp; height: 22dp; color: #eecb9d; font-size: 17dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.controllers.with-notice #settings-list { height: 340dp; }
+
+.mapping-prompt { font-size: 21dp; margin: 15dp 0; line-height: 1.3; }
+.mapping-listening { color: #e65c1f; font-size: 22dp; margin: 20dp 0; }
+
+/* When a setting's saved change applies, after its label. */
+.setting-tag { margin-left: 12dp; font-size: 15dp; }
+.setting-tag.applies-now { color: #b9bbc4; }
+.setting-tag.applies-game { color: #e65c1f; }
+.setting-tag.applies-jinnxd { color: #eecb9d; }
+.setting-row.selected .setting-tag { color: #0b0b0e; }

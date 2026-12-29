@@ -1,0 +1,39 @@
+[package]
+name = "jinnxd-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+jinnxd-audio = { path = "../jinnxd-audio" }
+jinnxd-catalog = { path = "../jinnxd-catalog" }
+jinnxd-cheats = { path = "../jinnxd-cheats" }
+jinnxd-common = { path = "../jinnxd-common" }
+jinnxd-content = { path = "../jinnxd-content" }
+jinnxd-cpu = { path = "../jinnxd-cpu" }
+jinnxd-diagnostics = { path = "../jinnxd-diagnostics" }
+jinnxd-filesystem = { path = "../jinnxd-filesystem" }
+jinnxd-gpu = { path = "../jinnxd-gpu" }
+jinnxd-host = { path = "../jinnxd-host" }
+jinnxd-ipc = { path = "../jinnxd-ipc" }
+jinnxd-kernel = { path = "../jinnxd-kernel" }
+jinnxd-nvn = { path = "../jinnxd-nvn" }
+jinnxd-mods = { path = "../jinnxd-mods" }
+jinnxd-services = { path = "../jinnxd-services" }
+jinnxd-vulkan = { path = "../jinnxd-vulkan" }
+log = "0.4"
+serde_json = "1"
+sha2 = { version = "0.11", default-features = false }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+aes = "=0.9.3"
+xts-mode = "=0.6.0"
+jinnxd-memory = { path = "../jinnxd-memory" }
+jinnxd-services = { path = "../jinnxd-services", features = ["test-support"] }
+jinnxd-kernel = { path = "../jinnxd-kernel", features = ["fault-injection"] }
+
+[lints]
+workspace = true

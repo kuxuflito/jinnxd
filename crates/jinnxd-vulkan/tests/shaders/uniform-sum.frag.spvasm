@@ -1,0 +1,35 @@
+; Writes the sum of the vec4 uniform blocks at set 0 bindings 0 and 1.
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint Fragment %main "main" %color
+OpExecutionMode %main OriginUpperLeft
+OpDecorate %color Location 0
+OpDecorate %block Block
+OpMemberDecorate %block 0 Offset 0
+OpDecorate %first DescriptorSet 0
+OpDecorate %first Binding 0
+OpDecorate %second DescriptorSet 0
+OpDecorate %second Binding 1
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%float = OpTypeFloat 32
+%int = OpTypeInt 32 1
+%v4 = OpTypeVector %float 4
+%block = OpTypeStruct %v4
+%uniform = OpTypePointer Uniform %block
+%uniformv4 = OpTypePointer Uniform %v4
+%first = OpVariable %uniform Uniform
+%second = OpVariable %uniform Uniform
+%out = OpTypePointer Output %v4
+%color = OpVariable %out Output
+%zero = OpConstant %int 0
+%main = OpFunction %void None %fn
+%entry = OpLabel
+%p0 = OpAccessChain %uniformv4 %first %zero
+%a = OpLoad %v4 %p0
+%p1 = OpAccessChain %uniformv4 %second %zero
+%b = OpLoad %v4 %p1
+%sum = OpFAdd %v4 %a %b
+OpStore %color %sum
+OpReturn
+OpFunctionEnd

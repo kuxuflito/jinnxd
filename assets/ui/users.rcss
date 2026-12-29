@@ -1,0 +1,91 @@
+
+/* User cards dim through their colours. The two-row layout fits five smaller cards per row. */
+.user-cards { display: flex; margin-top: 30dp; }
+.user-cards.two-rows { flex-wrap: wrap; margin-top: 20dp; }
+.users .user-card, .users .user-add { flex: 0 0 auto; width: 229dp; height: 290dp; margin: 0 12dp 0 0; padding: 20dp 16dp; border: 2dp #ffffff00; background-color: #17181e; color: #f2f2f4; text-align: center; transition: background-color 0.12s, border-color 0.12s, transform 0.12s; }
+.users .user-cards > .control:last-child { margin-right: 0; }
+.users .user-card.selected, .users .user-add.selected { background-color: #22150f; color: #f2f2f4; border-color: #e65c1f; transform: translateY(-3dp); }
+.user-card .user-picture, .user-card .user-placeholder, .user-add-box { display: block; width: 180dp; height: 180dp; margin: 0 auto; }
+.user-add-box { background-color: #2a2c35; color: #b9bbc4; text-align: center; }
+.user-card .user-placeholder { font-size: 72dp; line-height: 180dp; }
+.user-add-box { font-size: 72dp; line-height: 172dp; }
+.user-name { display: block; margin-top: 16dp; font-size: 22dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-add .user-name { color: #b9bbc4; }
+.user-tag { display: block; margin-top: 4dp; font-size: 14dp; color: #e65c1f; }
+.users .user-card.invalid, .users .user-card.invalid.selected { background-color: #14151a; }
+.users .user-card.invalid.selected { border-color: #b8501f; }
+.user-card.invalid .user-picture { image-color: #5c5d66; }
+.user-card.invalid .user-placeholder { background-color: #1c1d23; color: #696c77; }
+.user-card.invalid .user-name { color: #858894; }
+.users .user-add.disabled .user-name { color: #696c77; }
+.two-rows .user-card, .two-rows .user-add { width: 180dp; height: 200dp; margin-bottom: 12dp; padding: 14dp 12dp; }
+.users .two-rows > .control:nth-child(5n) { margin-right: 0; }
+.two-rows .user-picture, .two-rows .user-placeholder, .two-rows .user-add-box { width: 130dp; height: 130dp; }
+.two-rows .user-placeholder { font-size: 52dp; line-height: 130dp; }
+.two-rows .user-add-box { font-size: 52dp; line-height: 124dp; }
+.two-rows .user-name { margin-top: 6dp; font-size: 20dp; }
+/* The tag of the user who plays stays inside the shorter card. */
+.two-rows .user-tag { margin-top: 0; }
+.user-page-body { display: flex; margin-top: 28dp; }
+.user-page-body .user-picture, .user-page-body .user-placeholder { flex: 0 0 auto; width: 300dp; height: 300dp; }
+.user-page-body .user-placeholder { font-size: 120dp; line-height: 300dp; }
+.user-rows { flex: 1; margin: -8dp 0 0 44dp; }
+.user-row { box-sizing: border-box; background-color: #1e1f26; color: #f2f2f4; padding: 14dp 20dp; margin: 8dp 0; font-size: 24dp; white-space: nowrap; }
+.user-label { display: inline-block; width: 40%; vertical-align: top; }
+.user-value { display: inline-block; width: 60%; vertical-align: top; text-align: right; color: #b9bbc4; overflow: hidden; text-overflow: ellipsis; }
+.user-row.selected .user-value { color: #0b0b0e; }
+/* Two rows of user cards shrink to leave room for the actions below. */
+.user-select-actions { margin-top: 28dp; }
+.user-select .user-skip, .user-select .user-select-cancel, .user-wait-cancel { width: 229dp; text-align: center; }
+.user-select .user-skip, .user-select .user-select-cancel { margin: 0; }
+.user-wait-cancel { margin-top: 28dp; }
+.user-select .user-cards.two-rows { margin-top: 16dp; }
+.user-select .two-rows .user-card, .user-select .two-rows .user-add { height: 180dp; padding: 10dp 12dp; }
+.user-select .two-rows .user-picture, .user-select .two-rows .user-placeholder, .user-select .two-rows .user-add-box { width: 110dp; height: 110dp; }
+.user-select .two-rows .user-placeholder { font-size: 44dp; line-height: 110dp; }
+.user-select .two-rows .user-add-box { font-size: 44dp; line-height: 104dp; }
+.user-select .two-rows + .user-select-actions { margin-top: 8dp; }
+/* The confirmation covers the user page: a solid dimming layer, then a compact sheet like the launch prompts. */
+.users-dim { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #00000099; }
+.sheet.users-confirm { height: auto; margin-top: -180dp; padding-bottom: 72dp; }
+.users-confirm h1 { font-size: 28dp; }
+.confirm-actions { margin-top: 22dp; }
+.confirm-actions .control { text-align: center; }
+/* Avatar tiles, styles and swatches use an ember border for focus and a light border for selection.
+   Swatch and style colours are supplied inline by the host. */
+.avatar-tabs { display: flex; align-items: center; margin-top: 18dp; font-size: 17dp; color: #a9abb5; }
+.avatar-tab { padding: 4dp 12dp; margin-right: 8dp; }
+.avatar-tab.active { background-color: #1e1f26; color: #e65c1f; }
+.avatar-key { padding: 1dp 8dp; margin-right: 8dp; border: 1dp #5a5d6a; font-size: 14dp; color: #b9bbc4; }
+.avatar-body { display: flex; margin-top: 18dp; }
+.avatar-preview { flex: 0 0 auto; width: 240dp; height: 240dp; background-color: #2a2c35; }
+.avatar-preview svg, .avatar-preview-image, .avatar-preview-placeholder { display: block; width: 240dp; height: 240dp; }
+.avatar-side { flex: 1; margin-left: 40dp; }
+.avatar-eyebrow { font-size: 15dp; color: #a9abb5; margin-bottom: 10dp; }
+.avatar-block { margin-top: 16dp; }
+.avatar-grid { display: flex; flex-wrap: wrap; width: 600dp; }
+.avatar-picker .avatar-tile { box-sizing: border-box; width: 88dp; height: 88dp; margin: 0 12dp 12dp 0; padding: 0; border: 3dp #ffffff00; background-color: #1e1f26; }
+.avatar-tile img, .avatar-tile-placeholder { display: block; width: 82dp; height: 82dp; }
+.avatar-tile-placeholder { background-color: #2a2c35; }
+.avatar-picker .avatar-tile.current { border-color: #f2f2f4; }
+.avatar-picker .avatar-tile.selected { background-color: #1e1f26; border-color: #e65c1f; }
+/* Switch avatars: Background and Use above the grid. */
+.avatar-side > .avatar-block:first-child { margin-top: 0; }
+.avatar-actions + .avatar-grid { margin-top: 18dp; }
+.avatar-swatches, .avatar-styles { display: flex; }
+/* Swatches and style thumbnails carry their colour inline: the .control background transition would end on the class
+   colour once focus leaves them, so they have none. */
+.avatar-picker .avatar-swatch { box-sizing: border-box; width: 44dp; height: 44dp; margin: 0 12dp 0 0; padding: 0; border: 3dp #ffffff00; transition: none; }
+.avatar-picker .avatar-swatch.current { border-color: #f2f2f4; }
+.avatar-picker .avatar-swatch.selected { border-color: #e65c1f; }
+.avatar-picker .avatar-style { box-sizing: border-box; width: 80dp; height: 80dp; margin: 0 12dp 0 0; padding: 0; border: 3dp #ffffff00; background-color: #1e1f26; transition: none; }
+.avatar-style svg, .avatar-style-placeholder { display: block; width: 74dp; height: 74dp; }
+.avatar-picker .avatar-style.current { border-color: #f2f2f4; }
+.avatar-picker .avatar-style.selected { border-color: #e65c1f; }
+.avatar-actions { display: flex; width: 672dp; margin-top: 18dp; }
+.avatar-actions.single { width: 288dp; }
+.avatar-actions .control { flex: 1; margin: 0 12dp 0 0; text-align: center; }
+.avatar-actions .control:last-child { margin-right: 0; }
+.avatar-picker .avatar-choose { margin-top: 0; }
+.avatar-file { margin-top: 12dp; font-size: 18dp; color: #b9bbc4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.no-firmware { font-size: 20dp; color: #b9bbc4; margin-bottom: 4dp; }

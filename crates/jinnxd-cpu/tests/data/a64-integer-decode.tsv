@@ -1,0 +1,3232 @@
+0a020020	And	32	1	0	shifted	2	0	0
+0a020420	And	32	1	0	shifted	2	0	1
+0a027c20	And	32	1	0	shifted	2	0	31
+0a028020	unsupported
+0a02fc20	unsupported
+0a1e0231	And	32	17	17	shifted	30	0	0
+0a1e0631	And	32	17	17	shifted	30	0	1
+0a1e7e31	And	32	17	17	shifted	30	0	31
+0a1e8231	unsupported
+0a1efe31	unsupported
+0a1f03ff	And	32	31	31	shifted	31	0	0
+0a1f07ff	And	32	31	31	shifted	31	0	1
+0a1f7fff	And	32	31	31	shifted	31	0	31
+0a1f83ff	unsupported
+0a1fffff	unsupported
+0a220020	Bic	32	1	0	shifted	2	0	0
+0a220420	Bic	32	1	0	shifted	2	0	1
+0a227c20	Bic	32	1	0	shifted	2	0	31
+0a228020	unsupported
+0a22fc20	unsupported
+0a3e0231	Bic	32	17	17	shifted	30	0	0
+0a3e0631	Bic	32	17	17	shifted	30	0	1
+0a3e7e31	Bic	32	17	17	shifted	30	0	31
+0a3e8231	unsupported
+0a3efe31	unsupported
+0a3f03ff	Bic	32	31	31	shifted	31	0	0
+0a3f07ff	Bic	32	31	31	shifted	31	0	1
+0a3f7fff	Bic	32	31	31	shifted	31	0	31
+0a3f83ff	unsupported
+0a3fffff	unsupported
+0a420020	And	32	1	0	shifted	2	1	0
+0a420420	And	32	1	0	shifted	2	1	1
+0a427c20	And	32	1	0	shifted	2	1	31
+0a428020	unsupported
+0a42fc20	unsupported
+0a5e0231	And	32	17	17	shifted	30	1	0
+0a5e0631	And	32	17	17	shifted	30	1	1
+0a5e7e31	And	32	17	17	shifted	30	1	31
+0a5e8231	unsupported
+0a5efe31	unsupported
+0a5f03ff	And	32	31	31	shifted	31	1	0
+0a5f07ff	And	32	31	31	shifted	31	1	1
+0a5f7fff	And	32	31	31	shifted	31	1	31
+0a5f83ff	unsupported
+0a5fffff	unsupported
+0a620020	Bic	32	1	0	shifted	2	1	0
+0a620420	Bic	32	1	0	shifted	2	1	1
+0a627c20	Bic	32	1	0	shifted	2	1	31
+0a628020	unsupported
+0a62fc20	unsupported
+0a7e0231	Bic	32	17	17	shifted	30	1	0
+0a7e0631	Bic	32	17	17	shifted	30	1	1
+0a7e7e31	Bic	32	17	17	shifted	30	1	31
+0a7e8231	unsupported
+0a7efe31	unsupported
+0a7f03ff	Bic	32	31	31	shifted	31	1	0
+0a7f07ff	Bic	32	31	31	shifted	31	1	1
+0a7f7fff	Bic	32	31	31	shifted	31	1	31
+0a7f83ff	unsupported
+0a7fffff	unsupported
+0a820020	And	32	1	0	shifted	2	2	0
+0a820420	And	32	1	0	shifted	2	2	1
+0a827c20	And	32	1	0	shifted	2	2	31
+0a828020	unsupported
+0a82fc20	unsupported
+0a9e0231	And	32	17	17	shifted	30	2	0
+0a9e0631	And	32	17	17	shifted	30	2	1
+0a9e7e31	And	32	17	17	shifted	30	2	31
+0a9e8231	unsupported
+0a9efe31	unsupported
+0a9f03ff	And	32	31	31	shifted	31	2	0
+0a9f07ff	And	32	31	31	shifted	31	2	1
+0a9f7fff	And	32	31	31	shifted	31	2	31
+0a9f83ff	unsupported
+0a9fffff	unsupported
+0aa20020	Bic	32	1	0	shifted	2	2	0
+0aa20420	Bic	32	1	0	shifted	2	2	1
+0aa27c20	Bic	32	1	0	shifted	2	2	31
+0aa28020	unsupported
+0aa2fc20	unsupported
+0abe0231	Bic	32	17	17	shifted	30	2	0
+0abe0631	Bic	32	17	17	shifted	30	2	1
+0abe7e31	Bic	32	17	17	shifted	30	2	31
+0abe8231	unsupported
+0abefe31	unsupported
+0abf03ff	Bic	32	31	31	shifted	31	2	0
+0abf07ff	Bic	32	31	31	shifted	31	2	1
+0abf7fff	Bic	32	31	31	shifted	31	2	31
+0abf83ff	unsupported
+0abfffff	unsupported
+0ac20020	And	32	1	0	shifted	2	3	0
+0ac20420	And	32	1	0	shifted	2	3	1
+0ac27c20	And	32	1	0	shifted	2	3	31
+0ac28020	unsupported
+0ac2fc20	unsupported
+0ade0231	And	32	17	17	shifted	30	3	0
+0ade0631	And	32	17	17	shifted	30	3	1
+0ade7e31	And	32	17	17	shifted	30	3	31
+0ade8231	unsupported
+0adefe31	unsupported
+0adf03ff	And	32	31	31	shifted	31	3	0
+0adf07ff	And	32	31	31	shifted	31	3	1
+0adf7fff	And	32	31	31	shifted	31	3	31
+0adf83ff	unsupported
+0adfffff	unsupported
+0ae20020	Bic	32	1	0	shifted	2	3	0
+0ae20420	Bic	32	1	0	shifted	2	3	1
+0ae27c20	Bic	32	1	0	shifted	2	3	31
+0ae28020	unsupported
+0ae2fc20	unsupported
+0afe0231	Bic	32	17	17	shifted	30	3	0
+0afe0631	Bic	32	17	17	shifted	30	3	1
+0afe7e31	Bic	32	17	17	shifted	30	3	31
+0afe8231	unsupported
+0afefe31	unsupported
+0aff03ff	Bic	32	31	31	shifted	31	3	0
+0aff07ff	Bic	32	31	31	shifted	31	3	1
+0aff7fff	Bic	32	31	31	shifted	31	3	31
+0aff83ff	unsupported
+0affffff	unsupported
+0b020020	Add	32	1	0	shifted	2	0	0
+0b020420	Add	32	1	0	shifted	2	0	1
+0b027c20	Add	32	1	0	shifted	2	0	31
+0b028020	unsupported
+0b02fc20	unsupported
+0b1e0231	Add	32	17	17	shifted	30	0	0
+0b1e0631	Add	32	17	17	shifted	30	0	1
+0b1e7e31	Add	32	17	17	shifted	30	0	31
+0b1e8231	unsupported
+0b1efe31	unsupported
+0b1f03ff	Add	32	31	31	shifted	31	0	0
+0b1f07ff	Add	32	31	31	shifted	31	0	1
+0b1f7fff	Add	32	31	31	shifted	31	0	31
+0b1f83ff	unsupported
+0b1fffff	unsupported
+0b220020	Add	32	1	0	extended	2	0	0
+0b221020	Add	32	1	0	extended	2	0	4
+0b221420	unsupported
+0b221c20	unsupported
+0b222020	Add	32	1	0	extended	2	1	0
+0b223020	Add	32	1	0	extended	2	1	4
+0b223420	unsupported
+0b223c20	unsupported
+0b224020	Add	32	1	0	extended	2	2	0
+0b225020	Add	32	1	0	extended	2	2	4
+0b225420	unsupported
+0b225c20	unsupported
+0b226020	Add	32	1	0	extended	2	3	0
+0b227020	Add	32	1	0	extended	2	3	4
+0b227420	unsupported
+0b227c20	unsupported
+0b228020	Add	32	1	0	extended	2	4	0
+0b229020	Add	32	1	0	extended	2	4	4
+0b229420	unsupported
+0b229c20	unsupported
+0b22a020	Add	32	1	0	extended	2	5	0
+0b22b020	Add	32	1	0	extended	2	5	4
+0b22b420	unsupported
+0b22bc20	unsupported
+0b22c020	Add	32	1	0	extended	2	6	0
+0b22d020	Add	32	1	0	extended	2	6	4
+0b22d420	unsupported
+0b22dc20	unsupported
+0b22e020	Add	32	1	0	extended	2	7	0
+0b22f020	Add	32	1	0	extended	2	7	4
+0b22f420	unsupported
+0b22fc20	unsupported
+0b3e0231	Add	32	17	17	extended	30	0	0
+0b3e1231	Add	32	17	17	extended	30	0	4
+0b3e1631	unsupported
+0b3e1e31	unsupported
+0b3e2231	Add	32	17	17	extended	30	1	0
+0b3e3231	Add	32	17	17	extended	30	1	4
+0b3e3631	unsupported
+0b3e3e31	unsupported
+0b3e4231	Add	32	17	17	extended	30	2	0
+0b3e5231	Add	32	17	17	extended	30	2	4
+0b3e5631	unsupported
+0b3e5e31	unsupported
+0b3e6231	Add	32	17	17	extended	30	3	0
+0b3e7231	Add	32	17	17	extended	30	3	4
+0b3e7631	unsupported
+0b3e7e31	unsupported
+0b3e8231	Add	32	17	17	extended	30	4	0
+0b3e9231	Add	32	17	17	extended	30	4	4
+0b3e9631	unsupported
+0b3e9e31	unsupported
+0b3ea231	Add	32	17	17	extended	30	5	0
+0b3eb231	Add	32	17	17	extended	30	5	4
+0b3eb631	unsupported
+0b3ebe31	unsupported
+0b3ec231	Add	32	17	17	extended	30	6	0
+0b3ed231	Add	32	17	17	extended	30	6	4
+0b3ed631	unsupported
+0b3ede31	unsupported
+0b3ee231	Add	32	17	17	extended	30	7	0
+0b3ef231	Add	32	17	17	extended	30	7	4
+0b3ef631	unsupported
+0b3efe31	unsupported
+0b3f03ff	Add	32	31	31	extended	31	0	0
+0b3f13ff	Add	32	31	31	extended	31	0	4
+0b3f17ff	unsupported
+0b3f1fff	unsupported
+0b3f23ff	Add	32	31	31	extended	31	1	0
+0b3f33ff	Add	32	31	31	extended	31	1	4
+0b3f37ff	unsupported
+0b3f3fff	unsupported
+0b3f43ff	Add	32	31	31	extended	31	2	0
+0b3f53ff	Add	32	31	31	extended	31	2	4
+0b3f57ff	unsupported
+0b3f5fff	unsupported
+0b3f63ff	Add	32	31	31	extended	31	3	0
+0b3f73ff	Add	32	31	31	extended	31	3	4
+0b3f77ff	unsupported
+0b3f7fff	unsupported
+0b3f83ff	Add	32	31	31	extended	31	4	0
+0b3f93ff	Add	32	31	31	extended	31	4	4
+0b3f97ff	unsupported
+0b3f9fff	unsupported
+0b3fa3ff	Add	32	31	31	extended	31	5	0
+0b3fb3ff	Add	32	31	31	extended	31	5	4
+0b3fb7ff	unsupported
+0b3fbfff	unsupported
+0b3fc3ff	Add	32	31	31	extended	31	6	0
+0b3fd3ff	Add	32	31	31	extended	31	6	4
+0b3fd7ff	unsupported
+0b3fdfff	unsupported
+0b3fe3ff	Add	32	31	31	extended	31	7	0
+0b3ff3ff	Add	32	31	31	extended	31	7	4
+0b3ff7ff	unsupported
+0b3fffff	unsupported
+0b420020	Add	32	1	0	shifted	2	1	0
+0b420420	Add	32	1	0	shifted	2	1	1
+0b427c20	Add	32	1	0	shifted	2	1	31
+0b428020	unsupported
+0b42fc20	unsupported
+0b5e0231	Add	32	17	17	shifted	30	1	0
+0b5e0631	Add	32	17	17	shifted	30	1	1
+0b5e7e31	Add	32	17	17	shifted	30	1	31
+0b5e8231	unsupported
+0b5efe31	unsupported
+0b5f03ff	Add	32	31	31	shifted	31	1	0
+0b5f07ff	Add	32	31	31	shifted	31	1	1
+0b5f7fff	Add	32	31	31	shifted	31	1	31
+0b5f83ff	unsupported
+0b5fffff	unsupported
+0b820020	Add	32	1	0	shifted	2	2	0
+0b820420	Add	32	1	0	shifted	2	2	1
+0b827c20	Add	32	1	0	shifted	2	2	31
+0b828020	unsupported
+0b82fc20	unsupported
+0b9e0231	Add	32	17	17	shifted	30	2	0
+0b9e0631	Add	32	17	17	shifted	30	2	1
+0b9e7e31	Add	32	17	17	shifted	30	2	31
+0b9e8231	unsupported
+0b9efe31	unsupported
+0b9f03ff	Add	32	31	31	shifted	31	2	0
+0b9f07ff	Add	32	31	31	shifted	31	2	1
+0b9f7fff	Add	32	31	31	shifted	31	2	31
+0b9f83ff	unsupported
+0b9fffff	unsupported
+0bc20020	unsupported
+0bc20420	unsupported
+0bc27c20	unsupported
+0bc28020	unsupported
+0bc2fc20	unsupported
+0bde0231	unsupported
+0bde0631	unsupported
+0bde7e31	unsupported
+0bde8231	unsupported
+0bdefe31	unsupported
+0bdf03ff	unsupported
+0bdf07ff	unsupported
+0bdf7fff	unsupported
+0bdf83ff	unsupported
+0bdfffff	unsupported
+120003f1	And	32	31	17	immediate	0000000100000001
+120007f1	And	32	31	17	immediate	0000000300000003
+12003ff1	And	32	31	17	immediate	0000ffff0000ffff
+12007ff1	unsupported
+1200bff1	unsupported
+1200dff1	unsupported
+1200eff1	unsupported
+1200f3f1	And	32	31	17	immediate	5555555555555555
+1200f7f1	unsupported
+1200fbf1	unsupported
+1200fff1	unsupported
+120103f1	And	32	31	17	immediate	8000000080000000
+120107f1	And	32	31	17	immediate	8000000180000001
+12013ff1	And	32	31	17	immediate	80007fff80007fff
+12017ff1	unsupported
+1201bff1	unsupported
+1201dff1	unsupported
+1201eff1	unsupported
+1201f3f1	And	32	31	17	immediate	aaaaaaaaaaaaaaaa
+1201f7f1	unsupported
+1201fbf1	unsupported
+1201fff1	unsupported
+121f03f1	And	32	31	17	immediate	0000000200000002
+121f07f1	And	32	31	17	immediate	0000000600000006
+121f3ff1	And	32	31	17	immediate	0001fffe0001fffe
+121f7ff1	unsupported
+121fbff1	unsupported
+121fdff1	unsupported
+121feff1	unsupported
+121ff3f1	And	32	31	17	immediate	aaaaaaaaaaaaaaaa
+121ff7f1	unsupported
+121ffbf1	unsupported
+121ffff1	unsupported
+122003f1	And	32	31	17	immediate	0000000100000001
+122007f1	And	32	31	17	immediate	0000000300000003
+12203ff1	And	32	31	17	immediate	0000ffff0000ffff
+12207ff1	unsupported
+1220bff1	unsupported
+1220dff1	unsupported
+1220eff1	unsupported
+1220f3f1	And	32	31	17	immediate	5555555555555555
+1220f7f1	unsupported
+1220fbf1	unsupported
+1220fff1	unsupported
+123f03f1	And	32	31	17	immediate	0000000200000002
+123f07f1	And	32	31	17	immediate	0000000600000006
+123f3ff1	And	32	31	17	immediate	0001fffe0001fffe
+123f7ff1	unsupported
+123fbff1	unsupported
+123fdff1	unsupported
+123feff1	unsupported
+123ff3f1	And	32	31	17	immediate	aaaaaaaaaaaaaaaa
+123ff7f1	unsupported
+123ffbf1	unsupported
+123ffff1	unsupported
+124003f1	unsupported
+124007f1	unsupported
+12403ff1	unsupported
+12407ff1	unsupported
+1240bff1	unsupported
+1240dff1	unsupported
+1240eff1	unsupported
+1240f3f1	unsupported
+1240f7f1	unsupported
+1240fbf1	unsupported
+1240fff1	unsupported
+124103f1	unsupported
+124107f1	unsupported
+12413ff1	unsupported
+12417ff1	unsupported
+1241bff1	unsupported
+1241dff1	unsupported
+1241eff1	unsupported
+1241f3f1	unsupported
+1241f7f1	unsupported
+1241fbf1	unsupported
+1241fff1	unsupported
+125f03f1	unsupported
+125f07f1	unsupported
+125f3ff1	unsupported
+125f7ff1	unsupported
+125fbff1	unsupported
+125fdff1	unsupported
+125feff1	unsupported
+125ff3f1	unsupported
+125ff7f1	unsupported
+125ffbf1	unsupported
+125ffff1	unsupported
+126003f1	unsupported
+126007f1	unsupported
+12603ff1	unsupported
+12607ff1	unsupported
+1260bff1	unsupported
+1260dff1	unsupported
+1260eff1	unsupported
+1260f3f1	unsupported
+1260f7f1	unsupported
+1260fbf1	unsupported
+1260fff1	unsupported
+127f03f1	unsupported
+127f07f1	unsupported
+127f3ff1	unsupported
+127f7ff1	unsupported
+127fbff1	unsupported
+127fdff1	unsupported
+127feff1	unsupported
+127ff3f1	unsupported
+127ff7f1	unsupported
+127ffbf1	unsupported
+127ffff1	unsupported
+1a020020	Adc	32	1	0	shifted	2	0	0
+1a020420	unsupported
+1a028020	unsupported
+1a1e0231	Adc	32	17	17	shifted	30	0	0
+1a1e0631	unsupported
+1a1e8231	unsupported
+1a1f03ff	Adc	32	31	31	shifted	31	0	0
+1a1f07ff	unsupported
+1a1f83ff	unsupported
+1a220020	unsupported
+1a3e0231	unsupported
+1a3f03ff	unsupported
+1a420020	unsupported
+1a5e0231	unsupported
+1a5f03ff	unsupported
+1a820020	unsupported
+1a9e0231	unsupported
+1a9f03ff	unsupported
+2a020020	Orr	32	1	0	shifted	2	0	0
+2a020420	Orr	32	1	0	shifted	2	0	1
+2a027c20	Orr	32	1	0	shifted	2	0	31
+2a028020	unsupported
+2a02fc20	unsupported
+2a1e0231	Orr	32	17	17	shifted	30	0	0
+2a1e0631	Orr	32	17	17	shifted	30	0	1
+2a1e7e31	Orr	32	17	17	shifted	30	0	31
+2a1e8231	unsupported
+2a1efe31	unsupported
+2a1f03ff	Orr	32	31	31	shifted	31	0	0
+2a1f07ff	Orr	32	31	31	shifted	31	0	1
+2a1f7fff	Orr	32	31	31	shifted	31	0	31
+2a1f83ff	unsupported
+2a1fffff	unsupported
+2a220020	Orn	32	1	0	shifted	2	0	0
+2a220420	Orn	32	1	0	shifted	2	0	1
+2a227c20	Orn	32	1	0	shifted	2	0	31
+2a228020	unsupported
+2a22fc20	unsupported
+2a3e0231	Orn	32	17	17	shifted	30	0	0
+2a3e0631	Orn	32	17	17	shifted	30	0	1
+2a3e7e31	Orn	32	17	17	shifted	30	0	31
+2a3e8231	unsupported
+2a3efe31	unsupported
+2a3f03ff	Orn	32	31	31	shifted	31	0	0
+2a3f07ff	Orn	32	31	31	shifted	31	0	1
+2a3f7fff	Orn	32	31	31	shifted	31	0	31
+2a3f83ff	unsupported
+2a3fffff	unsupported
+2a420020	Orr	32	1	0	shifted	2	1	0
+2a420420	Orr	32	1	0	shifted	2	1	1
+2a427c20	Orr	32	1	0	shifted	2	1	31
+2a428020	unsupported
+2a42fc20	unsupported
+2a5e0231	Orr	32	17	17	shifted	30	1	0
+2a5e0631	Orr	32	17	17	shifted	30	1	1
+2a5e7e31	Orr	32	17	17	shifted	30	1	31
+2a5e8231	unsupported
+2a5efe31	unsupported
+2a5f03ff	Orr	32	31	31	shifted	31	1	0
+2a5f07ff	Orr	32	31	31	shifted	31	1	1
+2a5f7fff	Orr	32	31	31	shifted	31	1	31
+2a5f83ff	unsupported
+2a5fffff	unsupported
+2a620020	Orn	32	1	0	shifted	2	1	0
+2a620420	Orn	32	1	0	shifted	2	1	1
+2a627c20	Orn	32	1	0	shifted	2	1	31
+2a628020	unsupported
+2a62fc20	unsupported
+2a7e0231	Orn	32	17	17	shifted	30	1	0
+2a7e0631	Orn	32	17	17	shifted	30	1	1
+2a7e7e31	Orn	32	17	17	shifted	30	1	31
+2a7e8231	unsupported
+2a7efe31	unsupported
+2a7f03ff	Orn	32	31	31	shifted	31	1	0
+2a7f07ff	Orn	32	31	31	shifted	31	1	1
+2a7f7fff	Orn	32	31	31	shifted	31	1	31
+2a7f83ff	unsupported
+2a7fffff	unsupported
+2a820020	Orr	32	1	0	shifted	2	2	0
+2a820420	Orr	32	1	0	shifted	2	2	1
+2a827c20	Orr	32	1	0	shifted	2	2	31
+2a828020	unsupported
+2a82fc20	unsupported
+2a9e0231	Orr	32	17	17	shifted	30	2	0
+2a9e0631	Orr	32	17	17	shifted	30	2	1
+2a9e7e31	Orr	32	17	17	shifted	30	2	31
+2a9e8231	unsupported
+2a9efe31	unsupported
+2a9f03ff	Orr	32	31	31	shifted	31	2	0
+2a9f07ff	Orr	32	31	31	shifted	31	2	1
+2a9f7fff	Orr	32	31	31	shifted	31	2	31
+2a9f83ff	unsupported
+2a9fffff	unsupported
+2aa20020	Orn	32	1	0	shifted	2	2	0
+2aa20420	Orn	32	1	0	shifted	2	2	1
+2aa27c20	Orn	32	1	0	shifted	2	2	31
+2aa28020	unsupported
+2aa2fc20	unsupported
+2abe0231	Orn	32	17	17	shifted	30	2	0
+2abe0631	Orn	32	17	17	shifted	30	2	1
+2abe7e31	Orn	32	17	17	shifted	30	2	31
+2abe8231	unsupported
+2abefe31	unsupported
+2abf03ff	Orn	32	31	31	shifted	31	2	0
+2abf07ff	Orn	32	31	31	shifted	31	2	1
+2abf7fff	Orn	32	31	31	shifted	31	2	31
+2abf83ff	unsupported
+2abfffff	unsupported
+2ac20020	Orr	32	1	0	shifted	2	3	0
+2ac20420	Orr	32	1	0	shifted	2	3	1
+2ac27c20	Orr	32	1	0	shifted	2	3	31
+2ac28020	unsupported
+2ac2fc20	unsupported
+2ade0231	Orr	32	17	17	shifted	30	3	0
+2ade0631	Orr	32	17	17	shifted	30	3	1
+2ade7e31	Orr	32	17	17	shifted	30	3	31
+2ade8231	unsupported
+2adefe31	unsupported
+2adf03ff	Orr	32	31	31	shifted	31	3	0
+2adf07ff	Orr	32	31	31	shifted	31	3	1
+2adf7fff	Orr	32	31	31	shifted	31	3	31
+2adf83ff	unsupported
+2adfffff	unsupported
+2ae20020	Orn	32	1	0	shifted	2	3	0
+2ae20420	Orn	32	1	0	shifted	2	3	1
+2ae27c20	Orn	32	1	0	shifted	2	3	31
+2ae28020	unsupported
+2ae2fc20	unsupported
+2afe0231	Orn	32	17	17	shifted	30	3	0
+2afe0631	Orn	32	17	17	shifted	30	3	1
+2afe7e31	Orn	32	17	17	shifted	30	3	31
+2afe8231	unsupported
+2afefe31	unsupported
+2aff03ff	Orn	32	31	31	shifted	31	3	0
+2aff07ff	Orn	32	31	31	shifted	31	3	1
+2aff7fff	Orn	32	31	31	shifted	31	3	31
+2aff83ff	unsupported
+2affffff	unsupported
+2b020020	Adds	32	1	0	shifted	2	0	0
+2b020420	Adds	32	1	0	shifted	2	0	1
+2b027c20	Adds	32	1	0	shifted	2	0	31
+2b028020	unsupported
+2b02fc20	unsupported
+2b1e0231	Adds	32	17	17	shifted	30	0	0
+2b1e0631	Adds	32	17	17	shifted	30	0	1
+2b1e7e31	Adds	32	17	17	shifted	30	0	31
+2b1e8231	unsupported
+2b1efe31	unsupported
+2b1f03ff	Adds	32	31	31	shifted	31	0	0
+2b1f07ff	Adds	32	31	31	shifted	31	0	1
+2b1f7fff	Adds	32	31	31	shifted	31	0	31
+2b1f83ff	unsupported
+2b1fffff	unsupported
+2b220020	Adds	32	1	0	extended	2	0	0
+2b221020	Adds	32	1	0	extended	2	0	4
+2b221420	unsupported
+2b221c20	unsupported
+2b222020	Adds	32	1	0	extended	2	1	0
+2b223020	Adds	32	1	0	extended	2	1	4
+2b223420	unsupported
+2b223c20	unsupported
+2b224020	Adds	32	1	0	extended	2	2	0
+2b225020	Adds	32	1	0	extended	2	2	4
+2b225420	unsupported
+2b225c20	unsupported
+2b226020	Adds	32	1	0	extended	2	3	0
+2b227020	Adds	32	1	0	extended	2	3	4
+2b227420	unsupported
+2b227c20	unsupported
+2b228020	Adds	32	1	0	extended	2	4	0
+2b229020	Adds	32	1	0	extended	2	4	4
+2b229420	unsupported
+2b229c20	unsupported
+2b22a020	Adds	32	1	0	extended	2	5	0
+2b22b020	Adds	32	1	0	extended	2	5	4
+2b22b420	unsupported
+2b22bc20	unsupported
+2b22c020	Adds	32	1	0	extended	2	6	0
+2b22d020	Adds	32	1	0	extended	2	6	4
+2b22d420	unsupported
+2b22dc20	unsupported
+2b22e020	Adds	32	1	0	extended	2	7	0
+2b22f020	Adds	32	1	0	extended	2	7	4
+2b22f420	unsupported
+2b22fc20	unsupported
+2b3e0231	Adds	32	17	17	extended	30	0	0
+2b3e1231	Adds	32	17	17	extended	30	0	4
+2b3e1631	unsupported
+2b3e1e31	unsupported
+2b3e2231	Adds	32	17	17	extended	30	1	0
+2b3e3231	Adds	32	17	17	extended	30	1	4
+2b3e3631	unsupported
+2b3e3e31	unsupported
+2b3e4231	Adds	32	17	17	extended	30	2	0
+2b3e5231	Adds	32	17	17	extended	30	2	4
+2b3e5631	unsupported
+2b3e5e31	unsupported
+2b3e6231	Adds	32	17	17	extended	30	3	0
+2b3e7231	Adds	32	17	17	extended	30	3	4
+2b3e7631	unsupported
+2b3e7e31	unsupported
+2b3e8231	Adds	32	17	17	extended	30	4	0
+2b3e9231	Adds	32	17	17	extended	30	4	4
+2b3e9631	unsupported
+2b3e9e31	unsupported
+2b3ea231	Adds	32	17	17	extended	30	5	0
+2b3eb231	Adds	32	17	17	extended	30	5	4
+2b3eb631	unsupported
+2b3ebe31	unsupported
+2b3ec231	Adds	32	17	17	extended	30	6	0
+2b3ed231	Adds	32	17	17	extended	30	6	4
+2b3ed631	unsupported
+2b3ede31	unsupported
+2b3ee231	Adds	32	17	17	extended	30	7	0
+2b3ef231	Adds	32	17	17	extended	30	7	4
+2b3ef631	unsupported
+2b3efe31	unsupported
+2b3f03ff	Adds	32	31	31	extended	31	0	0
+2b3f13ff	Adds	32	31	31	extended	31	0	4
+2b3f17ff	unsupported
+2b3f1fff	unsupported
+2b3f23ff	Adds	32	31	31	extended	31	1	0
+2b3f33ff	Adds	32	31	31	extended	31	1	4
+2b3f37ff	unsupported
+2b3f3fff	unsupported
+2b3f43ff	Adds	32	31	31	extended	31	2	0
+2b3f53ff	Adds	32	31	31	extended	31	2	4
+2b3f57ff	unsupported
+2b3f5fff	unsupported
+2b3f63ff	Adds	32	31	31	extended	31	3	0
+2b3f73ff	Adds	32	31	31	extended	31	3	4
+2b3f77ff	unsupported
+2b3f7fff	unsupported
+2b3f83ff	Adds	32	31	31	extended	31	4	0
+2b3f93ff	Adds	32	31	31	extended	31	4	4
+2b3f97ff	unsupported
+2b3f9fff	unsupported
+2b3fa3ff	Adds	32	31	31	extended	31	5	0
+2b3fb3ff	Adds	32	31	31	extended	31	5	4
+2b3fb7ff	unsupported
+2b3fbfff	unsupported
+2b3fc3ff	Adds	32	31	31	extended	31	6	0
+2b3fd3ff	Adds	32	31	31	extended	31	6	4
+2b3fd7ff	unsupported
+2b3fdfff	unsupported
+2b3fe3ff	Adds	32	31	31	extended	31	7	0
+2b3ff3ff	Adds	32	31	31	extended	31	7	4
+2b3ff7ff	unsupported
+2b3fffff	unsupported
+2b420020	Adds	32	1	0	shifted	2	1	0
+2b420420	Adds	32	1	0	shifted	2	1	1
+2b427c20	Adds	32	1	0	shifted	2	1	31
+2b428020	unsupported
+2b42fc20	unsupported
+2b5e0231	Adds	32	17	17	shifted	30	1	0
+2b5e0631	Adds	32	17	17	shifted	30	1	1
+2b5e7e31	Adds	32	17	17	shifted	30	1	31
+2b5e8231	unsupported
+2b5efe31	unsupported
+2b5f03ff	Adds	32	31	31	shifted	31	1	0
+2b5f07ff	Adds	32	31	31	shifted	31	1	1
+2b5f7fff	Adds	32	31	31	shifted	31	1	31
+2b5f83ff	unsupported
+2b5fffff	unsupported
+2b820020	Adds	32	1	0	shifted	2	2	0
+2b820420	Adds	32	1	0	shifted	2	2	1
+2b827c20	Adds	32	1	0	shifted	2	2	31
+2b828020	unsupported
+2b82fc20	unsupported
+2b9e0231	Adds	32	17	17	shifted	30	2	0
+2b9e0631	Adds	32	17	17	shifted	30	2	1
+2b9e7e31	Adds	32	17	17	shifted	30	2	31
+2b9e8231	unsupported
+2b9efe31	unsupported
+2b9f03ff	Adds	32	31	31	shifted	31	2	0
+2b9f07ff	Adds	32	31	31	shifted	31	2	1
+2b9f7fff	Adds	32	31	31	shifted	31	2	31
+2b9f83ff	unsupported
+2b9fffff	unsupported
+2bc20020	unsupported
+2bc20420	unsupported
+2bc27c20	unsupported
+2bc28020	unsupported
+2bc2fc20	unsupported
+2bde0231	unsupported
+2bde0631	unsupported
+2bde7e31	unsupported
+2bde8231	unsupported
+2bdefe31	unsupported
+2bdf03ff	unsupported
+2bdf07ff	unsupported
+2bdf7fff	unsupported
+2bdf83ff	unsupported
+2bdfffff	unsupported
+320003f1	Orr	32	31	17	immediate	0000000100000001
+320007f1	Orr	32	31	17	immediate	0000000300000003
+32003ff1	Orr	32	31	17	immediate	0000ffff0000ffff
+32007ff1	unsupported
+3200bff1	unsupported
+3200dff1	unsupported
+3200eff1	unsupported
+3200f3f1	Orr	32	31	17	immediate	5555555555555555
+3200f7f1	unsupported
+3200fbf1	unsupported
+3200fff1	unsupported
+320103f1	Orr	32	31	17	immediate	8000000080000000
+320107f1	Orr	32	31	17	immediate	8000000180000001
+32013ff1	Orr	32	31	17	immediate	80007fff80007fff
+32017ff1	unsupported
+3201bff1	unsupported
+3201dff1	unsupported
+3201eff1	unsupported
+3201f3f1	Orr	32	31	17	immediate	aaaaaaaaaaaaaaaa
+3201f7f1	unsupported
+3201fbf1	unsupported
+3201fff1	unsupported
+321f03f1	Orr	32	31	17	immediate	0000000200000002
+321f07f1	Orr	32	31	17	immediate	0000000600000006
+321f3ff1	Orr	32	31	17	immediate	0001fffe0001fffe
+321f7ff1	unsupported
+321fbff1	unsupported
+321fdff1	unsupported
+321feff1	unsupported
+321ff3f1	Orr	32	31	17	immediate	aaaaaaaaaaaaaaaa
+321ff7f1	unsupported
+321ffbf1	unsupported
+321ffff1	unsupported
+322003f1	Orr	32	31	17	immediate	0000000100000001
+322007f1	Orr	32	31	17	immediate	0000000300000003
+32203ff1	Orr	32	31	17	immediate	0000ffff0000ffff
+32207ff1	unsupported
+3220bff1	unsupported
+3220dff1	unsupported
+3220eff1	unsupported
+3220f3f1	Orr	32	31	17	immediate	5555555555555555
+3220f7f1	unsupported
+3220fbf1	unsupported
+3220fff1	unsupported
+323f03f1	Orr	32	31	17	immediate	0000000200000002
+323f07f1	Orr	32	31	17	immediate	0000000600000006
+323f3ff1	Orr	32	31	17	immediate	0001fffe0001fffe
+323f7ff1	unsupported
+323fbff1	unsupported
+323fdff1	unsupported
+323feff1	unsupported
+323ff3f1	Orr	32	31	17	immediate	aaaaaaaaaaaaaaaa
+323ff7f1	unsupported
+323ffbf1	unsupported
+323ffff1	unsupported
+324003f1	unsupported
+324007f1	unsupported
+32403ff1	unsupported
+32407ff1	unsupported
+3240bff1	unsupported
+3240dff1	unsupported
+3240eff1	unsupported
+3240f3f1	unsupported
+3240f7f1	unsupported
+3240fbf1	unsupported
+3240fff1	unsupported
+324103f1	unsupported
+324107f1	unsupported
+32413ff1	unsupported
+32417ff1	unsupported
+3241bff1	unsupported
+3241dff1	unsupported
+3241eff1	unsupported
+3241f3f1	unsupported
+3241f7f1	unsupported
+3241fbf1	unsupported
+3241fff1	unsupported
+325f03f1	unsupported
+325f07f1	unsupported
+325f3ff1	unsupported
+325f7ff1	unsupported
+325fbff1	unsupported
+325fdff1	unsupported
+325feff1	unsupported
+325ff3f1	unsupported
+325ff7f1	unsupported
+325ffbf1	unsupported
+325ffff1	unsupported
+326003f1	unsupported
+326007f1	unsupported
+32603ff1	unsupported
+32607ff1	unsupported
+3260bff1	unsupported
+3260dff1	unsupported
+3260eff1	unsupported
+3260f3f1	unsupported
+3260f7f1	unsupported
+3260fbf1	unsupported
+3260fff1	unsupported
+327f03f1	unsupported
+327f07f1	unsupported
+327f3ff1	unsupported
+327f7ff1	unsupported
+327fbff1	unsupported
+327fdff1	unsupported
+327feff1	unsupported
+327ff3f1	unsupported
+327ff7f1	unsupported
+327ffbf1	unsupported
+327ffff1	unsupported
+3a020020	Adcs	32	1	0	shifted	2	0	0
+3a020420	unsupported
+3a028020	unsupported
+3a1e0231	Adcs	32	17	17	shifted	30	0	0
+3a1e0631	unsupported
+3a1e8231	unsupported
+3a1f03ff	Adcs	32	31	31	shifted	31	0	0
+3a1f07ff	unsupported
+3a1f83ff	unsupported
+3a220020	unsupported
+3a3e0231	unsupported
+3a3f03ff	unsupported
+3a420020	unsupported
+3a5e0231	unsupported
+3a5f03ff	unsupported
+3a820020	unsupported
+3a9e0231	unsupported
+3a9f03ff	unsupported
+4a020020	Eor	32	1	0	shifted	2	0	0
+4a020420	Eor	32	1	0	shifted	2	0	1
+4a027c20	Eor	32	1	0	shifted	2	0	31
+4a028020	unsupported
+4a02fc20	unsupported
+4a1e0231	Eor	32	17	17	shifted	30	0	0
+4a1e0631	Eor	32	17	17	shifted	30	0	1
+4a1e7e31	Eor	32	17	17	shifted	30	0	31
+4a1e8231	unsupported
+4a1efe31	unsupported
+4a1f03ff	Eor	32	31	31	shifted	31	0	0
+4a1f07ff	Eor	32	31	31	shifted	31	0	1
+4a1f7fff	Eor	32	31	31	shifted	31	0	31
+4a1f83ff	unsupported
+4a1fffff	unsupported
+4a220020	Eon	32	1	0	shifted	2	0	0
+4a220420	Eon	32	1	0	shifted	2	0	1
+4a227c20	Eon	32	1	0	shifted	2	0	31
+4a228020	unsupported
+4a22fc20	unsupported
+4a3e0231	Eon	32	17	17	shifted	30	0	0
+4a3e0631	Eon	32	17	17	shifted	30	0	1
+4a3e7e31	Eon	32	17	17	shifted	30	0	31
+4a3e8231	unsupported
+4a3efe31	unsupported
+4a3f03ff	Eon	32	31	31	shifted	31	0	0
+4a3f07ff	Eon	32	31	31	shifted	31	0	1
+4a3f7fff	Eon	32	31	31	shifted	31	0	31
+4a3f83ff	unsupported
+4a3fffff	unsupported
+4a420020	Eor	32	1	0	shifted	2	1	0
+4a420420	Eor	32	1	0	shifted	2	1	1
+4a427c20	Eor	32	1	0	shifted	2	1	31
+4a428020	unsupported
+4a42fc20	unsupported
+4a5e0231	Eor	32	17	17	shifted	30	1	0
+4a5e0631	Eor	32	17	17	shifted	30	1	1
+4a5e7e31	Eor	32	17	17	shifted	30	1	31
+4a5e8231	unsupported
+4a5efe31	unsupported
+4a5f03ff	Eor	32	31	31	shifted	31	1	0
+4a5f07ff	Eor	32	31	31	shifted	31	1	1
+4a5f7fff	Eor	32	31	31	shifted	31	1	31
+4a5f83ff	unsupported
+4a5fffff	unsupported
+4a620020	Eon	32	1	0	shifted	2	1	0
+4a620420	Eon	32	1	0	shifted	2	1	1
+4a627c20	Eon	32	1	0	shifted	2	1	31
+4a628020	unsupported
+4a62fc20	unsupported
+4a7e0231	Eon	32	17	17	shifted	30	1	0
+4a7e0631	Eon	32	17	17	shifted	30	1	1
+4a7e7e31	Eon	32	17	17	shifted	30	1	31
+4a7e8231	unsupported
+4a7efe31	unsupported
+4a7f03ff	Eon	32	31	31	shifted	31	1	0
+4a7f07ff	Eon	32	31	31	shifted	31	1	1
+4a7f7fff	Eon	32	31	31	shifted	31	1	31
+4a7f83ff	unsupported
+4a7fffff	unsupported
+4a820020	Eor	32	1	0	shifted	2	2	0
+4a820420	Eor	32	1	0	shifted	2	2	1
+4a827c20	Eor	32	1	0	shifted	2	2	31
+4a828020	unsupported
+4a82fc20	unsupported
+4a9e0231	Eor	32	17	17	shifted	30	2	0
+4a9e0631	Eor	32	17	17	shifted	30	2	1
+4a9e7e31	Eor	32	17	17	shifted	30	2	31
+4a9e8231	unsupported
+4a9efe31	unsupported
+4a9f03ff	Eor	32	31	31	shifted	31	2	0
+4a9f07ff	Eor	32	31	31	shifted	31	2	1
+4a9f7fff	Eor	32	31	31	shifted	31	2	31
+4a9f83ff	unsupported
+4a9fffff	unsupported
+4aa20020	Eon	32	1	0	shifted	2	2	0
+4aa20420	Eon	32	1	0	shifted	2	2	1
+4aa27c20	Eon	32	1	0	shifted	2	2	31
+4aa28020	unsupported
+4aa2fc20	unsupported
+4abe0231	Eon	32	17	17	shifted	30	2	0
+4abe0631	Eon	32	17	17	shifted	30	2	1
+4abe7e31	Eon	32	17	17	shifted	30	2	31
+4abe8231	unsupported
+4abefe31	unsupported
+4abf03ff	Eon	32	31	31	shifted	31	2	0
+4abf07ff	Eon	32	31	31	shifted	31	2	1
+4abf7fff	Eon	32	31	31	shifted	31	2	31
+4abf83ff	unsupported
+4abfffff	unsupported
+4ac20020	Eor	32	1	0	shifted	2	3	0
+4ac20420	Eor	32	1	0	shifted	2	3	1
+4ac27c20	Eor	32	1	0	shifted	2	3	31
+4ac28020	unsupported
+4ac2fc20	unsupported
+4ade0231	Eor	32	17	17	shifted	30	3	0
+4ade0631	Eor	32	17	17	shifted	30	3	1
+4ade7e31	Eor	32	17	17	shifted	30	3	31
+4ade8231	unsupported
+4adefe31	unsupported
+4adf03ff	Eor	32	31	31	shifted	31	3	0
+4adf07ff	Eor	32	31	31	shifted	31	3	1
+4adf7fff	Eor	32	31	31	shifted	31	3	31
+4adf83ff	unsupported
+4adfffff	unsupported
+4ae20020	Eon	32	1	0	shifted	2	3	0
+4ae20420	Eon	32	1	0	shifted	2	3	1
+4ae27c20	Eon	32	1	0	shifted	2	3	31
+4ae28020	unsupported
+4ae2fc20	unsupported
+4afe0231	Eon	32	17	17	shifted	30	3	0
+4afe0631	Eon	32	17	17	shifted	30	3	1
+4afe7e31	Eon	32	17	17	shifted	30	3	31
+4afe8231	unsupported
+4afefe31	unsupported
+4aff03ff	Eon	32	31	31	shifted	31	3	0
+4aff07ff	Eon	32	31	31	shifted	31	3	1
+4aff7fff	Eon	32	31	31	shifted	31	3	31
+4aff83ff	unsupported
+4affffff	unsupported
+4b020020	Sub	32	1	0	shifted	2	0	0
+4b020420	Sub	32	1	0	shifted	2	0	1
+4b027c20	Sub	32	1	0	shifted	2	0	31
+4b028020	unsupported
+4b02fc20	unsupported
+4b1e0231	Sub	32	17	17	shifted	30	0	0
+4b1e0631	Sub	32	17	17	shifted	30	0	1
+4b1e7e31	Sub	32	17	17	shifted	30	0	31
+4b1e8231	unsupported
+4b1efe31	unsupported
+4b1f03ff	Sub	32	31	31	shifted	31	0	0
+4b1f07ff	Sub	32	31	31	shifted	31	0	1
+4b1f7fff	Sub	32	31	31	shifted	31	0	31
+4b1f83ff	unsupported
+4b1fffff	unsupported
+4b220020	Sub	32	1	0	extended	2	0	0
+4b221020	Sub	32	1	0	extended	2	0	4
+4b221420	unsupported
+4b221c20	unsupported
+4b222020	Sub	32	1	0	extended	2	1	0
+4b223020	Sub	32	1	0	extended	2	1	4
+4b223420	unsupported
+4b223c20	unsupported
+4b224020	Sub	32	1	0	extended	2	2	0
+4b225020	Sub	32	1	0	extended	2	2	4
+4b225420	unsupported
+4b225c20	unsupported
+4b226020	Sub	32	1	0	extended	2	3	0
+4b227020	Sub	32	1	0	extended	2	3	4
+4b227420	unsupported
+4b227c20	unsupported
+4b228020	Sub	32	1	0	extended	2	4	0
+4b229020	Sub	32	1	0	extended	2	4	4
+4b229420	unsupported
+4b229c20	unsupported
+4b22a020	Sub	32	1	0	extended	2	5	0
+4b22b020	Sub	32	1	0	extended	2	5	4
+4b22b420	unsupported
+4b22bc20	unsupported
+4b22c020	Sub	32	1	0	extended	2	6	0
+4b22d020	Sub	32	1	0	extended	2	6	4
+4b22d420	unsupported
+4b22dc20	unsupported
+4b22e020	Sub	32	1	0	extended	2	7	0
+4b22f020	Sub	32	1	0	extended	2	7	4
+4b22f420	unsupported
+4b22fc20	unsupported
+4b3e0231	Sub	32	17	17	extended	30	0	0
+4b3e1231	Sub	32	17	17	extended	30	0	4
+4b3e1631	unsupported
+4b3e1e31	unsupported
+4b3e2231	Sub	32	17	17	extended	30	1	0
+4b3e3231	Sub	32	17	17	extended	30	1	4
+4b3e3631	unsupported
+4b3e3e31	unsupported
+4b3e4231	Sub	32	17	17	extended	30	2	0
+4b3e5231	Sub	32	17	17	extended	30	2	4
+4b3e5631	unsupported
+4b3e5e31	unsupported
+4b3e6231	Sub	32	17	17	extended	30	3	0
+4b3e7231	Sub	32	17	17	extended	30	3	4
+4b3e7631	unsupported
+4b3e7e31	unsupported
+4b3e8231	Sub	32	17	17	extended	30	4	0
+4b3e9231	Sub	32	17	17	extended	30	4	4
+4b3e9631	unsupported
+4b3e9e31	unsupported
+4b3ea231	Sub	32	17	17	extended	30	5	0
+4b3eb231	Sub	32	17	17	extended	30	5	4
+4b3eb631	unsupported
+4b3ebe31	unsupported
+4b3ec231	Sub	32	17	17	extended	30	6	0
+4b3ed231	Sub	32	17	17	extended	30	6	4
+4b3ed631	unsupported
+4b3ede31	unsupported
+4b3ee231	Sub	32	17	17	extended	30	7	0
+4b3ef231	Sub	32	17	17	extended	30	7	4
+4b3ef631	unsupported
+4b3efe31	unsupported
+4b3f03ff	Sub	32	31	31	extended	31	0	0
+4b3f13ff	Sub	32	31	31	extended	31	0	4
+4b3f17ff	unsupported
+4b3f1fff	unsupported
+4b3f23ff	Sub	32	31	31	extended	31	1	0
+4b3f33ff	Sub	32	31	31	extended	31	1	4
+4b3f37ff	unsupported
+4b3f3fff	unsupported
+4b3f43ff	Sub	32	31	31	extended	31	2	0
+4b3f53ff	Sub	32	31	31	extended	31	2	4
+4b3f57ff	unsupported
+4b3f5fff	unsupported
+4b3f63ff	Sub	32	31	31	extended	31	3	0
+4b3f73ff	Sub	32	31	31	extended	31	3	4
+4b3f77ff	unsupported
+4b3f7fff	unsupported
+4b3f83ff	Sub	32	31	31	extended	31	4	0
+4b3f93ff	Sub	32	31	31	extended	31	4	4
+4b3f97ff	unsupported
+4b3f9fff	unsupported
+4b3fa3ff	Sub	32	31	31	extended	31	5	0
+4b3fb3ff	Sub	32	31	31	extended	31	5	4
+4b3fb7ff	unsupported
+4b3fbfff	unsupported
+4b3fc3ff	Sub	32	31	31	extended	31	6	0
+4b3fd3ff	Sub	32	31	31	extended	31	6	4
+4b3fd7ff	unsupported
+4b3fdfff	unsupported
+4b3fe3ff	Sub	32	31	31	extended	31	7	0
+4b3ff3ff	Sub	32	31	31	extended	31	7	4
+4b3ff7ff	unsupported
+4b3fffff	unsupported
+4b420020	Sub	32	1	0	shifted	2	1	0
+4b420420	Sub	32	1	0	shifted	2	1	1
+4b427c20	Sub	32	1	0	shifted	2	1	31
+4b428020	unsupported
+4b42fc20	unsupported
+4b5e0231	Sub	32	17	17	shifted	30	1	0
+4b5e0631	Sub	32	17	17	shifted	30	1	1
+4b5e7e31	Sub	32	17	17	shifted	30	1	31
+4b5e8231	unsupported
+4b5efe31	unsupported
+4b5f03ff	Sub	32	31	31	shifted	31	1	0
+4b5f07ff	Sub	32	31	31	shifted	31	1	1
+4b5f7fff	Sub	32	31	31	shifted	31	1	31
+4b5f83ff	unsupported
+4b5fffff	unsupported
+4b820020	Sub	32	1	0	shifted	2	2	0
+4b820420	Sub	32	1	0	shifted	2	2	1
+4b827c20	Sub	32	1	0	shifted	2	2	31
+4b828020	unsupported
+4b82fc20	unsupported
+4b9e0231	Sub	32	17	17	shifted	30	2	0
+4b9e0631	Sub	32	17	17	shifted	30	2	1
+4b9e7e31	Sub	32	17	17	shifted	30	2	31
+4b9e8231	unsupported
+4b9efe31	unsupported
+4b9f03ff	Sub	32	31	31	shifted	31	2	0
+4b9f07ff	Sub	32	31	31	shifted	31	2	1
+4b9f7fff	Sub	32	31	31	shifted	31	2	31
+4b9f83ff	unsupported
+4b9fffff	unsupported
+4bc20020	unsupported
+4bc20420	unsupported
+4bc27c20	unsupported
+4bc28020	unsupported
+4bc2fc20	unsupported
+4bde0231	unsupported
+4bde0631	unsupported
+4bde7e31	unsupported
+4bde8231	unsupported
+4bdefe31	unsupported
+4bdf03ff	unsupported
+4bdf07ff	unsupported
+4bdf7fff	unsupported
+4bdf83ff	unsupported
+4bdfffff	unsupported
+520003f1	Eor	32	31	17	immediate	0000000100000001
+520007f1	Eor	32	31	17	immediate	0000000300000003
+52003ff1	Eor	32	31	17	immediate	0000ffff0000ffff
+52007ff1	unsupported
+5200bff1	unsupported
+5200dff1	unsupported
+5200eff1	unsupported
+5200f3f1	Eor	32	31	17	immediate	5555555555555555
+5200f7f1	unsupported
+5200fbf1	unsupported
+5200fff1	unsupported
+520103f1	Eor	32	31	17	immediate	8000000080000000
+520107f1	Eor	32	31	17	immediate	8000000180000001
+52013ff1	Eor	32	31	17	immediate	80007fff80007fff
+52017ff1	unsupported
+5201bff1	unsupported
+5201dff1	unsupported
+5201eff1	unsupported
+5201f3f1	Eor	32	31	17	immediate	aaaaaaaaaaaaaaaa
+5201f7f1	unsupported
+5201fbf1	unsupported
+5201fff1	unsupported
+521f03f1	Eor	32	31	17	immediate	0000000200000002
+521f07f1	Eor	32	31	17	immediate	0000000600000006
+521f3ff1	Eor	32	31	17	immediate	0001fffe0001fffe
+521f7ff1	unsupported
+521fbff1	unsupported
+521fdff1	unsupported
+521feff1	unsupported
+521ff3f1	Eor	32	31	17	immediate	aaaaaaaaaaaaaaaa
+521ff7f1	unsupported
+521ffbf1	unsupported
+521ffff1	unsupported
+522003f1	Eor	32	31	17	immediate	0000000100000001
+522007f1	Eor	32	31	17	immediate	0000000300000003
+52203ff1	Eor	32	31	17	immediate	0000ffff0000ffff
+52207ff1	unsupported
+5220bff1	unsupported
+5220dff1	unsupported
+5220eff1	unsupported
+5220f3f1	Eor	32	31	17	immediate	5555555555555555
+5220f7f1	unsupported
+5220fbf1	unsupported
+5220fff1	unsupported
+523f03f1	Eor	32	31	17	immediate	0000000200000002
+523f07f1	Eor	32	31	17	immediate	0000000600000006
+523f3ff1	Eor	32	31	17	immediate	0001fffe0001fffe
+523f7ff1	unsupported
+523fbff1	unsupported
+523fdff1	unsupported
+523feff1	unsupported
+523ff3f1	Eor	32	31	17	immediate	aaaaaaaaaaaaaaaa
+523ff7f1	unsupported
+523ffbf1	unsupported
+523ffff1	unsupported
+524003f1	unsupported
+524007f1	unsupported
+52403ff1	unsupported
+52407ff1	unsupported
+5240bff1	unsupported
+5240dff1	unsupported
+5240eff1	unsupported
+5240f3f1	unsupported
+5240f7f1	unsupported
+5240fbf1	unsupported
+5240fff1	unsupported
+524103f1	unsupported
+524107f1	unsupported
+52413ff1	unsupported
+52417ff1	unsupported
+5241bff1	unsupported
+5241dff1	unsupported
+5241eff1	unsupported
+5241f3f1	unsupported
+5241f7f1	unsupported
+5241fbf1	unsupported
+5241fff1	unsupported
+525f03f1	unsupported
+525f07f1	unsupported
+525f3ff1	unsupported
+525f7ff1	unsupported
+525fbff1	unsupported
+525fdff1	unsupported
+525feff1	unsupported
+525ff3f1	unsupported
+525ff7f1	unsupported
+525ffbf1	unsupported
+525ffff1	unsupported
+526003f1	unsupported
+526007f1	unsupported
+52603ff1	unsupported
+52607ff1	unsupported
+5260bff1	unsupported
+5260dff1	unsupported
+5260eff1	unsupported
+5260f3f1	unsupported
+5260f7f1	unsupported
+5260fbf1	unsupported
+5260fff1	unsupported
+527f03f1	unsupported
+527f07f1	unsupported
+527f3ff1	unsupported
+527f7ff1	unsupported
+527fbff1	unsupported
+527fdff1	unsupported
+527feff1	unsupported
+527ff3f1	unsupported
+527ff7f1	unsupported
+527ffbf1	unsupported
+527ffff1	unsupported
+5a020020	Sbc	32	1	0	shifted	2	0	0
+5a020420	unsupported
+5a028020	unsupported
+5a1e0231	Sbc	32	17	17	shifted	30	0	0
+5a1e0631	unsupported
+5a1e8231	unsupported
+5a1f03ff	Sbc	32	31	31	shifted	31	0	0
+5a1f07ff	unsupported
+5a1f83ff	unsupported
+5a220020	unsupported
+5a3e0231	unsupported
+5a3f03ff	unsupported
+5a420020	unsupported
+5a5e0231	unsupported
+5a5f03ff	unsupported
+5a820020	unsupported
+5a9e0231	unsupported
+5a9f03ff	unsupported
+6a020020	Ands	32	1	0	shifted	2	0	0
+6a020420	Ands	32	1	0	shifted	2	0	1
+6a027c20	Ands	32	1	0	shifted	2	0	31
+6a028020	unsupported
+6a02fc20	unsupported
+6a1e0231	Ands	32	17	17	shifted	30	0	0
+6a1e0631	Ands	32	17	17	shifted	30	0	1
+6a1e7e31	Ands	32	17	17	shifted	30	0	31
+6a1e8231	unsupported
+6a1efe31	unsupported
+6a1f03ff	Ands	32	31	31	shifted	31	0	0
+6a1f07ff	Ands	32	31	31	shifted	31	0	1
+6a1f7fff	Ands	32	31	31	shifted	31	0	31
+6a1f83ff	unsupported
+6a1fffff	unsupported
+6a220020	Bics	32	1	0	shifted	2	0	0
+6a220420	Bics	32	1	0	shifted	2	0	1
+6a227c20	Bics	32	1	0	shifted	2	0	31
+6a228020	unsupported
+6a22fc20	unsupported
+6a3e0231	Bics	32	17	17	shifted	30	0	0
+6a3e0631	Bics	32	17	17	shifted	30	0	1
+6a3e7e31	Bics	32	17	17	shifted	30	0	31
+6a3e8231	unsupported
+6a3efe31	unsupported
+6a3f03ff	Bics	32	31	31	shifted	31	0	0
+6a3f07ff	Bics	32	31	31	shifted	31	0	1
+6a3f7fff	Bics	32	31	31	shifted	31	0	31
+6a3f83ff	unsupported
+6a3fffff	unsupported
+6a420020	Ands	32	1	0	shifted	2	1	0
+6a420420	Ands	32	1	0	shifted	2	1	1
+6a427c20	Ands	32	1	0	shifted	2	1	31
+6a428020	unsupported
+6a42fc20	unsupported
+6a5e0231	Ands	32	17	17	shifted	30	1	0
+6a5e0631	Ands	32	17	17	shifted	30	1	1
+6a5e7e31	Ands	32	17	17	shifted	30	1	31
+6a5e8231	unsupported
+6a5efe31	unsupported
+6a5f03ff	Ands	32	31	31	shifted	31	1	0
+6a5f07ff	Ands	32	31	31	shifted	31	1	1
+6a5f7fff	Ands	32	31	31	shifted	31	1	31
+6a5f83ff	unsupported
+6a5fffff	unsupported
+6a620020	Bics	32	1	0	shifted	2	1	0
+6a620420	Bics	32	1	0	shifted	2	1	1
+6a627c20	Bics	32	1	0	shifted	2	1	31
+6a628020	unsupported
+6a62fc20	unsupported
+6a7e0231	Bics	32	17	17	shifted	30	1	0
+6a7e0631	Bics	32	17	17	shifted	30	1	1
+6a7e7e31	Bics	32	17	17	shifted	30	1	31
+6a7e8231	unsupported
+6a7efe31	unsupported
+6a7f03ff	Bics	32	31	31	shifted	31	1	0
+6a7f07ff	Bics	32	31	31	shifted	31	1	1
+6a7f7fff	Bics	32	31	31	shifted	31	1	31
+6a7f83ff	unsupported
+6a7fffff	unsupported
+6a820020	Ands	32	1	0	shifted	2	2	0
+6a820420	Ands	32	1	0	shifted	2	2	1
+6a827c20	Ands	32	1	0	shifted	2	2	31
+6a828020	unsupported
+6a82fc20	unsupported
+6a9e0231	Ands	32	17	17	shifted	30	2	0
+6a9e0631	Ands	32	17	17	shifted	30	2	1
+6a9e7e31	Ands	32	17	17	shifted	30	2	31
+6a9e8231	unsupported
+6a9efe31	unsupported
+6a9f03ff	Ands	32	31	31	shifted	31	2	0
+6a9f07ff	Ands	32	31	31	shifted	31	2	1
+6a9f7fff	Ands	32	31	31	shifted	31	2	31
+6a9f83ff	unsupported
+6a9fffff	unsupported
+6aa20020	Bics	32	1	0	shifted	2	2	0
+6aa20420	Bics	32	1	0	shifted	2	2	1
+6aa27c20	Bics	32	1	0	shifted	2	2	31
+6aa28020	unsupported
+6aa2fc20	unsupported
+6abe0231	Bics	32	17	17	shifted	30	2	0
+6abe0631	Bics	32	17	17	shifted	30	2	1
+6abe7e31	Bics	32	17	17	shifted	30	2	31
+6abe8231	unsupported
+6abefe31	unsupported
+6abf03ff	Bics	32	31	31	shifted	31	2	0
+6abf07ff	Bics	32	31	31	shifted	31	2	1
+6abf7fff	Bics	32	31	31	shifted	31	2	31
+6abf83ff	unsupported
+6abfffff	unsupported
+6ac20020	Ands	32	1	0	shifted	2	3	0
+6ac20420	Ands	32	1	0	shifted	2	3	1
+6ac27c20	Ands	32	1	0	shifted	2	3	31
+6ac28020	unsupported
+6ac2fc20	unsupported
+6ade0231	Ands	32	17	17	shifted	30	3	0
+6ade0631	Ands	32	17	17	shifted	30	3	1
+6ade7e31	Ands	32	17	17	shifted	30	3	31
+6ade8231	unsupported
+6adefe31	unsupported
+6adf03ff	Ands	32	31	31	shifted	31	3	0
+6adf07ff	Ands	32	31	31	shifted	31	3	1
+6adf7fff	Ands	32	31	31	shifted	31	3	31
+6adf83ff	unsupported
+6adfffff	unsupported
+6ae20020	Bics	32	1	0	shifted	2	3	0
+6ae20420	Bics	32	1	0	shifted	2	3	1
+6ae27c20	Bics	32	1	0	shifted	2	3	31
+6ae28020	unsupported
+6ae2fc20	unsupported
+6afe0231	Bics	32	17	17	shifted	30	3	0
+6afe0631	Bics	32	17	17	shifted	30	3	1
+6afe7e31	Bics	32	17	17	shifted	30	3	31
+6afe8231	unsupported
+6afefe31	unsupported
+6aff03ff	Bics	32	31	31	shifted	31	3	0
+6aff07ff	Bics	32	31	31	shifted	31	3	1
+6aff7fff	Bics	32	31	31	shifted	31	3	31
+6aff83ff	unsupported
+6affffff	unsupported
+6b020020	Subs	32	1	0	shifted	2	0	0
+6b020420	Subs	32	1	0	shifted	2	0	1
+6b027c20	Subs	32	1	0	shifted	2	0	31
+6b028020	unsupported
+6b02fc20	unsupported
+6b1e0231	Subs	32	17	17	shifted	30	0	0
+6b1e0631	Subs	32	17	17	shifted	30	0	1
+6b1e7e31	Subs	32	17	17	shifted	30	0	31
+6b1e8231	unsupported
+6b1efe31	unsupported
+6b1f03ff	Subs	32	31	31	shifted	31	0	0
+6b1f07ff	Subs	32	31	31	shifted	31	0	1
+6b1f7fff	Subs	32	31	31	shifted	31	0	31
+6b1f83ff	unsupported
+6b1fffff	unsupported
+6b220020	Subs	32	1	0	extended	2	0	0
+6b221020	Subs	32	1	0	extended	2	0	4
+6b221420	unsupported
+6b221c20	unsupported
+6b222020	Subs	32	1	0	extended	2	1	0
+6b223020	Subs	32	1	0	extended	2	1	4
+6b223420	unsupported
+6b223c20	unsupported
+6b224020	Subs	32	1	0	extended	2	2	0
+6b225020	Subs	32	1	0	extended	2	2	4
+6b225420	unsupported
+6b225c20	unsupported
+6b226020	Subs	32	1	0	extended	2	3	0
+6b227020	Subs	32	1	0	extended	2	3	4
+6b227420	unsupported
+6b227c20	unsupported
+6b228020	Subs	32	1	0	extended	2	4	0
+6b229020	Subs	32	1	0	extended	2	4	4
+6b229420	unsupported
+6b229c20	unsupported
+6b22a020	Subs	32	1	0	extended	2	5	0
+6b22b020	Subs	32	1	0	extended	2	5	4
+6b22b420	unsupported
+6b22bc20	unsupported
+6b22c020	Subs	32	1	0	extended	2	6	0
+6b22d020	Subs	32	1	0	extended	2	6	4
+6b22d420	unsupported
+6b22dc20	unsupported
+6b22e020	Subs	32	1	0	extended	2	7	0
+6b22f020	Subs	32	1	0	extended	2	7	4
+6b22f420	unsupported
+6b22fc20	unsupported
+6b3e0231	Subs	32	17	17	extended	30	0	0
+6b3e1231	Subs	32	17	17	extended	30	0	4
+6b3e1631	unsupported
+6b3e1e31	unsupported
+6b3e2231	Subs	32	17	17	extended	30	1	0
+6b3e3231	Subs	32	17	17	extended	30	1	4
+6b3e3631	unsupported
+6b3e3e31	unsupported
+6b3e4231	Subs	32	17	17	extended	30	2	0
+6b3e5231	Subs	32	17	17	extended	30	2	4
+6b3e5631	unsupported
+6b3e5e31	unsupported
+6b3e6231	Subs	32	17	17	extended	30	3	0
+6b3e7231	Subs	32	17	17	extended	30	3	4
+6b3e7631	unsupported
+6b3e7e31	unsupported
+6b3e8231	Subs	32	17	17	extended	30	4	0
+6b3e9231	Subs	32	17	17	extended	30	4	4
+6b3e9631	unsupported
+6b3e9e31	unsupported
+6b3ea231	Subs	32	17	17	extended	30	5	0
+6b3eb231	Subs	32	17	17	extended	30	5	4
+6b3eb631	unsupported
+6b3ebe31	unsupported
+6b3ec231	Subs	32	17	17	extended	30	6	0
+6b3ed231	Subs	32	17	17	extended	30	6	4
+6b3ed631	unsupported
+6b3ede31	unsupported
+6b3ee231	Subs	32	17	17	extended	30	7	0
+6b3ef231	Subs	32	17	17	extended	30	7	4
+6b3ef631	unsupported
+6b3efe31	unsupported
+6b3f03ff	Subs	32	31	31	extended	31	0	0
+6b3f13ff	Subs	32	31	31	extended	31	0	4
+6b3f17ff	unsupported
+6b3f1fff	unsupported
+6b3f23ff	Subs	32	31	31	extended	31	1	0
+6b3f33ff	Subs	32	31	31	extended	31	1	4
+6b3f37ff	unsupported
+6b3f3fff	unsupported
+6b3f43ff	Subs	32	31	31	extended	31	2	0
+6b3f53ff	Subs	32	31	31	extended	31	2	4
+6b3f57ff	unsupported
+6b3f5fff	unsupported
+6b3f63ff	Subs	32	31	31	extended	31	3	0
+6b3f73ff	Subs	32	31	31	extended	31	3	4
+6b3f77ff	unsupported
+6b3f7fff	unsupported
+6b3f83ff	Subs	32	31	31	extended	31	4	0
+6b3f93ff	Subs	32	31	31	extended	31	4	4
+6b3f97ff	unsupported
+6b3f9fff	unsupported
+6b3fa3ff	Subs	32	31	31	extended	31	5	0
+6b3fb3ff	Subs	32	31	31	extended	31	5	4
+6b3fb7ff	unsupported
+6b3fbfff	unsupported
+6b3fc3ff	Subs	32	31	31	extended	31	6	0
+6b3fd3ff	Subs	32	31	31	extended	31	6	4
+6b3fd7ff	unsupported
+6b3fdfff	unsupported
+6b3fe3ff	Subs	32	31	31	extended	31	7	0
+6b3ff3ff	Subs	32	31	31	extended	31	7	4
+6b3ff7ff	unsupported
+6b3fffff	unsupported
+6b420020	Subs	32	1	0	shifted	2	1	0
+6b420420	Subs	32	1	0	shifted	2	1	1
+6b427c20	Subs	32	1	0	shifted	2	1	31
+6b428020	unsupported
+6b42fc20	unsupported
+6b5e0231	Subs	32	17	17	shifted	30	1	0
+6b5e0631	Subs	32	17	17	shifted	30	1	1
+6b5e7e31	Subs	32	17	17	shifted	30	1	31
+6b5e8231	unsupported
+6b5efe31	unsupported
+6b5f03ff	Subs	32	31	31	shifted	31	1	0
+6b5f07ff	Subs	32	31	31	shifted	31	1	1
+6b5f7fff	Subs	32	31	31	shifted	31	1	31
+6b5f83ff	unsupported
+6b5fffff	unsupported
+6b820020	Subs	32	1	0	shifted	2	2	0
+6b820420	Subs	32	1	0	shifted	2	2	1
+6b827c20	Subs	32	1	0	shifted	2	2	31
+6b828020	unsupported
+6b82fc20	unsupported
+6b9e0231	Subs	32	17	17	shifted	30	2	0
+6b9e0631	Subs	32	17	17	shifted	30	2	1
+6b9e7e31	Subs	32	17	17	shifted	30	2	31
+6b9e8231	unsupported
+6b9efe31	unsupported
+6b9f03ff	Subs	32	31	31	shifted	31	2	0
+6b9f07ff	Subs	32	31	31	shifted	31	2	1
+6b9f7fff	Subs	32	31	31	shifted	31	2	31
+6b9f83ff	unsupported
+6b9fffff	unsupported
+6bc20020	unsupported
+6bc20420	unsupported
+6bc27c20	unsupported
+6bc28020	unsupported
+6bc2fc20	unsupported
+6bde0231	unsupported
+6bde0631	unsupported
+6bde7e31	unsupported
+6bde8231	unsupported
+6bdefe31	unsupported
+6bdf03ff	unsupported
+6bdf07ff	unsupported
+6bdf7fff	unsupported
+6bdf83ff	unsupported
+6bdfffff	unsupported
+720003f1	Ands	32	31	17	immediate	0000000100000001
+720007f1	Ands	32	31	17	immediate	0000000300000003
+72003ff1	Ands	32	31	17	immediate	0000ffff0000ffff
+72007ff1	unsupported
+7200bff1	unsupported
+7200dff1	unsupported
+7200eff1	unsupported
+7200f3f1	Ands	32	31	17	immediate	5555555555555555
+7200f7f1	unsupported
+7200fbf1	unsupported
+7200fff1	unsupported
+720103f1	Ands	32	31	17	immediate	8000000080000000
+720107f1	Ands	32	31	17	immediate	8000000180000001
+72013ff1	Ands	32	31	17	immediate	80007fff80007fff
+72017ff1	unsupported
+7201bff1	unsupported
+7201dff1	unsupported
+7201eff1	unsupported
+7201f3f1	Ands	32	31	17	immediate	aaaaaaaaaaaaaaaa
+7201f7f1	unsupported
+7201fbf1	unsupported
+7201fff1	unsupported
+721f03f1	Ands	32	31	17	immediate	0000000200000002
+721f07f1	Ands	32	31	17	immediate	0000000600000006
+721f3ff1	Ands	32	31	17	immediate	0001fffe0001fffe
+721f7ff1	unsupported
+721fbff1	unsupported
+721fdff1	unsupported
+721feff1	unsupported
+721ff3f1	Ands	32	31	17	immediate	aaaaaaaaaaaaaaaa
+721ff7f1	unsupported
+721ffbf1	unsupported
+721ffff1	unsupported
+722003f1	Ands	32	31	17	immediate	0000000100000001
+722007f1	Ands	32	31	17	immediate	0000000300000003
+72203ff1	Ands	32	31	17	immediate	0000ffff0000ffff
+72207ff1	unsupported
+7220bff1	unsupported
+7220dff1	unsupported
+7220eff1	unsupported
+7220f3f1	Ands	32	31	17	immediate	5555555555555555
+7220f7f1	unsupported
+7220fbf1	unsupported
+7220fff1	unsupported
+723f03f1	Ands	32	31	17	immediate	0000000200000002
+723f07f1	Ands	32	31	17	immediate	0000000600000006
+723f3ff1	Ands	32	31	17	immediate	0001fffe0001fffe
+723f7ff1	unsupported
+723fbff1	unsupported
+723fdff1	unsupported
+723feff1	unsupported
+723ff3f1	Ands	32	31	17	immediate	aaaaaaaaaaaaaaaa
+723ff7f1	unsupported
+723ffbf1	unsupported
+723ffff1	unsupported
+724003f1	unsupported
+724007f1	unsupported
+72403ff1	unsupported
+72407ff1	unsupported
+7240bff1	unsupported
+7240dff1	unsupported
+7240eff1	unsupported
+7240f3f1	unsupported
+7240f7f1	unsupported
+7240fbf1	unsupported
+7240fff1	unsupported
+724103f1	unsupported
+724107f1	unsupported
+72413ff1	unsupported
+72417ff1	unsupported
+7241bff1	unsupported
+7241dff1	unsupported
+7241eff1	unsupported
+7241f3f1	unsupported
+7241f7f1	unsupported
+7241fbf1	unsupported
+7241fff1	unsupported
+725f03f1	unsupported
+725f07f1	unsupported
+725f3ff1	unsupported
+725f7ff1	unsupported
+725fbff1	unsupported
+725fdff1	unsupported
+725feff1	unsupported
+725ff3f1	unsupported
+725ff7f1	unsupported
+725ffbf1	unsupported
+725ffff1	unsupported
+726003f1	unsupported
+726007f1	unsupported
+72603ff1	unsupported
+72607ff1	unsupported
+7260bff1	unsupported
+7260dff1	unsupported
+7260eff1	unsupported
+7260f3f1	unsupported
+7260f7f1	unsupported
+7260fbf1	unsupported
+7260fff1	unsupported
+727f03f1	unsupported
+727f07f1	unsupported
+727f3ff1	unsupported
+727f7ff1	unsupported
+727fbff1	unsupported
+727fdff1	unsupported
+727feff1	unsupported
+727ff3f1	unsupported
+727ff7f1	unsupported
+727ffbf1	unsupported
+727ffff1	unsupported
+7a020020	Sbcs	32	1	0	shifted	2	0	0
+7a020420	unsupported
+7a028020	unsupported
+7a1e0231	Sbcs	32	17	17	shifted	30	0	0
+7a1e0631	unsupported
+7a1e8231	unsupported
+7a1f03ff	Sbcs	32	31	31	shifted	31	0	0
+7a1f07ff	unsupported
+7a1f83ff	unsupported
+7a220020	unsupported
+7a3e0231	unsupported
+7a3f03ff	unsupported
+7a420020	unsupported
+7a5e0231	unsupported
+7a5f03ff	unsupported
+7a820020	unsupported
+7a9e0231	unsupported
+7a9f03ff	unsupported
+8a020020	And	64	1	0	shifted	2	0	0
+8a020420	And	64	1	0	shifted	2	0	1
+8a027c20	And	64	1	0	shifted	2	0	31
+8a028020	And	64	1	0	shifted	2	0	32
+8a02fc20	And	64	1	0	shifted	2	0	63
+8a1e0231	And	64	17	17	shifted	30	0	0
+8a1e0631	And	64	17	17	shifted	30	0	1
+8a1e7e31	And	64	17	17	shifted	30	0	31
+8a1e8231	And	64	17	17	shifted	30	0	32
+8a1efe31	And	64	17	17	shifted	30	0	63
+8a1f03ff	And	64	31	31	shifted	31	0	0
+8a1f07ff	And	64	31	31	shifted	31	0	1
+8a1f7fff	And	64	31	31	shifted	31	0	31
+8a1f83ff	And	64	31	31	shifted	31	0	32
+8a1fffff	And	64	31	31	shifted	31	0	63
+8a220020	Bic	64	1	0	shifted	2	0	0
+8a220420	Bic	64	1	0	shifted	2	0	1
+8a227c20	Bic	64	1	0	shifted	2	0	31
+8a228020	Bic	64	1	0	shifted	2	0	32
+8a22fc20	Bic	64	1	0	shifted	2	0	63
+8a3e0231	Bic	64	17	17	shifted	30	0	0
+8a3e0631	Bic	64	17	17	shifted	30	0	1
+8a3e7e31	Bic	64	17	17	shifted	30	0	31
+8a3e8231	Bic	64	17	17	shifted	30	0	32
+8a3efe31	Bic	64	17	17	shifted	30	0	63
+8a3f03ff	Bic	64	31	31	shifted	31	0	0
+8a3f07ff	Bic	64	31	31	shifted	31	0	1
+8a3f7fff	Bic	64	31	31	shifted	31	0	31
+8a3f83ff	Bic	64	31	31	shifted	31	0	32
+8a3fffff	Bic	64	31	31	shifted	31	0	63
+8a420020	And	64	1	0	shifted	2	1	0
+8a420420	And	64	1	0	shifted	2	1	1
+8a427c20	And	64	1	0	shifted	2	1	31
+8a428020	And	64	1	0	shifted	2	1	32
+8a42fc20	And	64	1	0	shifted	2	1	63
+8a5e0231	And	64	17	17	shifted	30	1	0
+8a5e0631	And	64	17	17	shifted	30	1	1
+8a5e7e31	And	64	17	17	shifted	30	1	31
+8a5e8231	And	64	17	17	shifted	30	1	32
+8a5efe31	And	64	17	17	shifted	30	1	63
+8a5f03ff	And	64	31	31	shifted	31	1	0
+8a5f07ff	And	64	31	31	shifted	31	1	1
+8a5f7fff	And	64	31	31	shifted	31	1	31
+8a5f83ff	And	64	31	31	shifted	31	1	32
+8a5fffff	And	64	31	31	shifted	31	1	63
+8a620020	Bic	64	1	0	shifted	2	1	0
+8a620420	Bic	64	1	0	shifted	2	1	1
+8a627c20	Bic	64	1	0	shifted	2	1	31
+8a628020	Bic	64	1	0	shifted	2	1	32
+8a62fc20	Bic	64	1	0	shifted	2	1	63
+8a7e0231	Bic	64	17	17	shifted	30	1	0
+8a7e0631	Bic	64	17	17	shifted	30	1	1
+8a7e7e31	Bic	64	17	17	shifted	30	1	31
+8a7e8231	Bic	64	17	17	shifted	30	1	32
+8a7efe31	Bic	64	17	17	shifted	30	1	63
+8a7f03ff	Bic	64	31	31	shifted	31	1	0
+8a7f07ff	Bic	64	31	31	shifted	31	1	1
+8a7f7fff	Bic	64	31	31	shifted	31	1	31
+8a7f83ff	Bic	64	31	31	shifted	31	1	32
+8a7fffff	Bic	64	31	31	shifted	31	1	63
+8a820020	And	64	1	0	shifted	2	2	0
+8a820420	And	64	1	0	shifted	2	2	1
+8a827c20	And	64	1	0	shifted	2	2	31
+8a828020	And	64	1	0	shifted	2	2	32
+8a82fc20	And	64	1	0	shifted	2	2	63
+8a9e0231	And	64	17	17	shifted	30	2	0
+8a9e0631	And	64	17	17	shifted	30	2	1
+8a9e7e31	And	64	17	17	shifted	30	2	31
+8a9e8231	And	64	17	17	shifted	30	2	32
+8a9efe31	And	64	17	17	shifted	30	2	63
+8a9f03ff	And	64	31	31	shifted	31	2	0
+8a9f07ff	And	64	31	31	shifted	31	2	1
+8a9f7fff	And	64	31	31	shifted	31	2	31
+8a9f83ff	And	64	31	31	shifted	31	2	32
+8a9fffff	And	64	31	31	shifted	31	2	63
+8aa20020	Bic	64	1	0	shifted	2	2	0
+8aa20420	Bic	64	1	0	shifted	2	2	1
+8aa27c20	Bic	64	1	0	shifted	2	2	31
+8aa28020	Bic	64	1	0	shifted	2	2	32
+8aa2fc20	Bic	64	1	0	shifted	2	2	63
+8abe0231	Bic	64	17	17	shifted	30	2	0
+8abe0631	Bic	64	17	17	shifted	30	2	1
+8abe7e31	Bic	64	17	17	shifted	30	2	31
+8abe8231	Bic	64	17	17	shifted	30	2	32
+8abefe31	Bic	64	17	17	shifted	30	2	63
+8abf03ff	Bic	64	31	31	shifted	31	2	0
+8abf07ff	Bic	64	31	31	shifted	31	2	1
+8abf7fff	Bic	64	31	31	shifted	31	2	31
+8abf83ff	Bic	64	31	31	shifted	31	2	32
+8abfffff	Bic	64	31	31	shifted	31	2	63
+8ac20020	And	64	1	0	shifted	2	3	0
+8ac20420	And	64	1	0	shifted	2	3	1
+8ac27c20	And	64	1	0	shifted	2	3	31
+8ac28020	And	64	1	0	shifted	2	3	32
+8ac2fc20	And	64	1	0	shifted	2	3	63
+8ade0231	And	64	17	17	shifted	30	3	0
+8ade0631	And	64	17	17	shifted	30	3	1
+8ade7e31	And	64	17	17	shifted	30	3	31
+8ade8231	And	64	17	17	shifted	30	3	32
+8adefe31	And	64	17	17	shifted	30	3	63
+8adf03ff	And	64	31	31	shifted	31	3	0
+8adf07ff	And	64	31	31	shifted	31	3	1
+8adf7fff	And	64	31	31	shifted	31	3	31
+8adf83ff	And	64	31	31	shifted	31	3	32
+8adfffff	And	64	31	31	shifted	31	3	63
+8ae20020	Bic	64	1	0	shifted	2	3	0
+8ae20420	Bic	64	1	0	shifted	2	3	1
+8ae27c20	Bic	64	1	0	shifted	2	3	31
+8ae28020	Bic	64	1	0	shifted	2	3	32
+8ae2fc20	Bic	64	1	0	shifted	2	3	63
+8afe0231	Bic	64	17	17	shifted	30	3	0
+8afe0631	Bic	64	17	17	shifted	30	3	1
+8afe7e31	Bic	64	17	17	shifted	30	3	31
+8afe8231	Bic	64	17	17	shifted	30	3	32
+8afefe31	Bic	64	17	17	shifted	30	3	63
+8aff03ff	Bic	64	31	31	shifted	31	3	0
+8aff07ff	Bic	64	31	31	shifted	31	3	1
+8aff7fff	Bic	64	31	31	shifted	31	3	31
+8aff83ff	Bic	64	31	31	shifted	31	3	32
+8affffff	Bic	64	31	31	shifted	31	3	63
+8b020020	Add	64	1	0	shifted	2	0	0
+8b020420	Add	64	1	0	shifted	2	0	1
+8b027c20	Add	64	1	0	shifted	2	0	31
+8b028020	Add	64	1	0	shifted	2	0	32
+8b02fc20	Add	64	1	0	shifted	2	0	63
+8b1e0231	Add	64	17	17	shifted	30	0	0
+8b1e0631	Add	64	17	17	shifted	30	0	1
+8b1e7e31	Add	64	17	17	shifted	30	0	31
+8b1e8231	Add	64	17	17	shifted	30	0	32
+8b1efe31	Add	64	17	17	shifted	30	0	63
+8b1f03ff	Add	64	31	31	shifted	31	0	0
+8b1f07ff	Add	64	31	31	shifted	31	0	1
+8b1f7fff	Add	64	31	31	shifted	31	0	31
+8b1f83ff	Add	64	31	31	shifted	31	0	32
+8b1fffff	Add	64	31	31	shifted	31	0	63
+8b220020	Add	64	1	0	extended	2	0	0
+8b221020	Add	64	1	0	extended	2	0	4
+8b221420	unsupported
+8b221c20	unsupported
+8b222020	Add	64	1	0	extended	2	1	0
+8b223020	Add	64	1	0	extended	2	1	4
+8b223420	unsupported
+8b223c20	unsupported
+8b224020	Add	64	1	0	extended	2	2	0
+8b225020	Add	64	1	0	extended	2	2	4
+8b225420	unsupported
+8b225c20	unsupported
+8b226020	Add	64	1	0	extended	2	3	0
+8b227020	Add	64	1	0	extended	2	3	4
+8b227420	unsupported
+8b227c20	unsupported
+8b228020	Add	64	1	0	extended	2	4	0
+8b229020	Add	64	1	0	extended	2	4	4
+8b229420	unsupported
+8b229c20	unsupported
+8b22a020	Add	64	1	0	extended	2	5	0
+8b22b020	Add	64	1	0	extended	2	5	4
+8b22b420	unsupported
+8b22bc20	unsupported
+8b22c020	Add	64	1	0	extended	2	6	0
+8b22d020	Add	64	1	0	extended	2	6	4
+8b22d420	unsupported
+8b22dc20	unsupported
+8b22e020	Add	64	1	0	extended	2	7	0
+8b22f020	Add	64	1	0	extended	2	7	4
+8b22f420	unsupported
+8b22fc20	unsupported
+8b3e0231	Add	64	17	17	extended	30	0	0
+8b3e1231	Add	64	17	17	extended	30	0	4
+8b3e1631	unsupported
+8b3e1e31	unsupported
+8b3e2231	Add	64	17	17	extended	30	1	0
+8b3e3231	Add	64	17	17	extended	30	1	4
+8b3e3631	unsupported
+8b3e3e31	unsupported
+8b3e4231	Add	64	17	17	extended	30	2	0
+8b3e5231	Add	64	17	17	extended	30	2	4
+8b3e5631	unsupported
+8b3e5e31	unsupported
+8b3e6231	Add	64	17	17	extended	30	3	0
+8b3e7231	Add	64	17	17	extended	30	3	4
+8b3e7631	unsupported
+8b3e7e31	unsupported
+8b3e8231	Add	64	17	17	extended	30	4	0
+8b3e9231	Add	64	17	17	extended	30	4	4
+8b3e9631	unsupported
+8b3e9e31	unsupported
+8b3ea231	Add	64	17	17	extended	30	5	0
+8b3eb231	Add	64	17	17	extended	30	5	4
+8b3eb631	unsupported
+8b3ebe31	unsupported
+8b3ec231	Add	64	17	17	extended	30	6	0
+8b3ed231	Add	64	17	17	extended	30	6	4
+8b3ed631	unsupported
+8b3ede31	unsupported
+8b3ee231	Add	64	17	17	extended	30	7	0
+8b3ef231	Add	64	17	17	extended	30	7	4
+8b3ef631	unsupported
+8b3efe31	unsupported
+8b3f03ff	Add	64	31	31	extended	31	0	0
+8b3f13ff	Add	64	31	31	extended	31	0	4
+8b3f17ff	unsupported
+8b3f1fff	unsupported
+8b3f23ff	Add	64	31	31	extended	31	1	0
+8b3f33ff	Add	64	31	31	extended	31	1	4
+8b3f37ff	unsupported
+8b3f3fff	unsupported
+8b3f43ff	Add	64	31	31	extended	31	2	0
+8b3f53ff	Add	64	31	31	extended	31	2	4
+8b3f57ff	unsupported
+8b3f5fff	unsupported
+8b3f63ff	Add	64	31	31	extended	31	3	0
+8b3f73ff	Add	64	31	31	extended	31	3	4
+8b3f77ff	unsupported
+8b3f7fff	unsupported
+8b3f83ff	Add	64	31	31	extended	31	4	0
+8b3f93ff	Add	64	31	31	extended	31	4	4
+8b3f97ff	unsupported
+8b3f9fff	unsupported
+8b3fa3ff	Add	64	31	31	extended	31	5	0
+8b3fb3ff	Add	64	31	31	extended	31	5	4
+8b3fb7ff	unsupported
+8b3fbfff	unsupported
+8b3fc3ff	Add	64	31	31	extended	31	6	0
+8b3fd3ff	Add	64	31	31	extended	31	6	4
+8b3fd7ff	unsupported
+8b3fdfff	unsupported
+8b3fe3ff	Add	64	31	31	extended	31	7	0
+8b3ff3ff	Add	64	31	31	extended	31	7	4
+8b3ff7ff	unsupported
+8b3fffff	unsupported
+8b420020	Add	64	1	0	shifted	2	1	0
+8b420420	Add	64	1	0	shifted	2	1	1
+8b427c20	Add	64	1	0	shifted	2	1	31
+8b428020	Add	64	1	0	shifted	2	1	32
+8b42fc20	Add	64	1	0	shifted	2	1	63
+8b5e0231	Add	64	17	17	shifted	30	1	0
+8b5e0631	Add	64	17	17	shifted	30	1	1
+8b5e7e31	Add	64	17	17	shifted	30	1	31
+8b5e8231	Add	64	17	17	shifted	30	1	32
+8b5efe31	Add	64	17	17	shifted	30	1	63
+8b5f03ff	Add	64	31	31	shifted	31	1	0
+8b5f07ff	Add	64	31	31	shifted	31	1	1
+8b5f7fff	Add	64	31	31	shifted	31	1	31
+8b5f83ff	Add	64	31	31	shifted	31	1	32
+8b5fffff	Add	64	31	31	shifted	31	1	63
+8b820020	Add	64	1	0	shifted	2	2	0
+8b820420	Add	64	1	0	shifted	2	2	1
+8b827c20	Add	64	1	0	shifted	2	2	31
+8b828020	Add	64	1	0	shifted	2	2	32
+8b82fc20	Add	64	1	0	shifted	2	2	63
+8b9e0231	Add	64	17	17	shifted	30	2	0
+8b9e0631	Add	64	17	17	shifted	30	2	1
+8b9e7e31	Add	64	17	17	shifted	30	2	31
+8b9e8231	Add	64	17	17	shifted	30	2	32
+8b9efe31	Add	64	17	17	shifted	30	2	63
+8b9f03ff	Add	64	31	31	shifted	31	2	0
+8b9f07ff	Add	64	31	31	shifted	31	2	1
+8b9f7fff	Add	64	31	31	shifted	31	2	31
+8b9f83ff	Add	64	31	31	shifted	31	2	32
+8b9fffff	Add	64	31	31	shifted	31	2	63
+8bc20020	unsupported
+8bc20420	unsupported
+8bc27c20	unsupported
+8bc28020	unsupported
+8bc2fc20	unsupported
+8bde0231	unsupported
+8bde0631	unsupported
+8bde7e31	unsupported
+8bde8231	unsupported
+8bdefe31	unsupported
+8bdf03ff	unsupported
+8bdf07ff	unsupported
+8bdf7fff	unsupported
+8bdf83ff	unsupported
+8bdfffff	unsupported
+920003f1	And	64	31	17	immediate	0000000100000001
+920007f1	And	64	31	17	immediate	0000000300000003
+92003ff1	And	64	31	17	immediate	0000ffff0000ffff
+92007ff1	unsupported
+9200bff1	unsupported
+9200dff1	unsupported
+9200eff1	unsupported
+9200f3f1	And	64	31	17	immediate	5555555555555555
+9200f7f1	unsupported
+9200fbf1	unsupported
+9200fff1	unsupported
+920103f1	And	64	31	17	immediate	8000000080000000
+920107f1	And	64	31	17	immediate	8000000180000001
+92013ff1	And	64	31	17	immediate	80007fff80007fff
+92017ff1	unsupported
+9201bff1	unsupported
+9201dff1	unsupported
+9201eff1	unsupported
+9201f3f1	And	64	31	17	immediate	aaaaaaaaaaaaaaaa
+9201f7f1	unsupported
+9201fbf1	unsupported
+9201fff1	unsupported
+921f03f1	And	64	31	17	immediate	0000000200000002
+921f07f1	And	64	31	17	immediate	0000000600000006
+921f3ff1	And	64	31	17	immediate	0001fffe0001fffe
+921f7ff1	unsupported
+921fbff1	unsupported
+921fdff1	unsupported
+921feff1	unsupported
+921ff3f1	And	64	31	17	immediate	aaaaaaaaaaaaaaaa
+921ff7f1	unsupported
+921ffbf1	unsupported
+921ffff1	unsupported
+922003f1	And	64	31	17	immediate	0000000100000001
+922007f1	And	64	31	17	immediate	0000000300000003
+92203ff1	And	64	31	17	immediate	0000ffff0000ffff
+92207ff1	unsupported
+9220bff1	unsupported
+9220dff1	unsupported
+9220eff1	unsupported
+9220f3f1	And	64	31	17	immediate	5555555555555555
+9220f7f1	unsupported
+9220fbf1	unsupported
+9220fff1	unsupported
+923f03f1	And	64	31	17	immediate	0000000200000002
+923f07f1	And	64	31	17	immediate	0000000600000006
+923f3ff1	And	64	31	17	immediate	0001fffe0001fffe
+923f7ff1	unsupported
+923fbff1	unsupported
+923fdff1	unsupported
+923feff1	unsupported
+923ff3f1	And	64	31	17	immediate	aaaaaaaaaaaaaaaa
+923ff7f1	unsupported
+923ffbf1	unsupported
+923ffff1	unsupported
+924003f1	And	64	31	17	immediate	0000000000000001
+924007f1	And	64	31	17	immediate	0000000000000003
+92403ff1	And	64	31	17	immediate	000000000000ffff
+92407ff1	And	64	31	17	immediate	00000000ffffffff
+9240bff1	And	64	31	17	immediate	0000ffffffffffff
+9240dff1	And	64	31	17	immediate	00ffffffffffffff
+9240eff1	And	64	31	17	immediate	0fffffffffffffff
+9240f3f1	And	64	31	17	immediate	1fffffffffffffff
+9240f7f1	And	64	31	17	immediate	3fffffffffffffff
+9240fbf1	And	64	31	17	immediate	7fffffffffffffff
+9240fff1	unsupported
+924103f1	And	64	31	17	immediate	8000000000000000
+924107f1	And	64	31	17	immediate	8000000000000001
+92413ff1	And	64	31	17	immediate	8000000000007fff
+92417ff1	And	64	31	17	immediate	800000007fffffff
+9241bff1	And	64	31	17	immediate	80007fffffffffff
+9241dff1	And	64	31	17	immediate	807fffffffffffff
+9241eff1	And	64	31	17	immediate	87ffffffffffffff
+9241f3f1	And	64	31	17	immediate	8fffffffffffffff
+9241f7f1	And	64	31	17	immediate	9fffffffffffffff
+9241fbf1	And	64	31	17	immediate	bfffffffffffffff
+9241fff1	unsupported
+925f03f1	And	64	31	17	immediate	0000000200000000
+925f07f1	And	64	31	17	immediate	0000000600000000
+925f3ff1	And	64	31	17	immediate	0001fffe00000000
+925f7ff1	And	64	31	17	immediate	fffffffe00000001
+925fbff1	And	64	31	17	immediate	fffffffe0001ffff
+925fdff1	And	64	31	17	immediate	fffffffe01ffffff
+925feff1	And	64	31	17	immediate	fffffffe1fffffff
+925ff3f1	And	64	31	17	immediate	fffffffe3fffffff
+925ff7f1	And	64	31	17	immediate	fffffffe7fffffff
+925ffbf1	And	64	31	17	immediate	fffffffeffffffff
+925ffff1	unsupported
+926003f1	And	64	31	17	immediate	0000000100000000
+926007f1	And	64	31	17	immediate	0000000300000000
+92603ff1	And	64	31	17	immediate	0000ffff00000000
+92607ff1	And	64	31	17	immediate	ffffffff00000000
+9260bff1	And	64	31	17	immediate	ffffffff0000ffff
+9260dff1	And	64	31	17	immediate	ffffffff00ffffff
+9260eff1	And	64	31	17	immediate	ffffffff0fffffff
+9260f3f1	And	64	31	17	immediate	ffffffff1fffffff
+9260f7f1	And	64	31	17	immediate	ffffffff3fffffff
+9260fbf1	And	64	31	17	immediate	ffffffff7fffffff
+9260fff1	unsupported
+927f03f1	And	64	31	17	immediate	0000000000000002
+927f07f1	And	64	31	17	immediate	0000000000000006
+927f3ff1	And	64	31	17	immediate	000000000001fffe
+927f7ff1	And	64	31	17	immediate	00000001fffffffe
+927fbff1	And	64	31	17	immediate	0001fffffffffffe
+927fdff1	And	64	31	17	immediate	01fffffffffffffe
+927feff1	And	64	31	17	immediate	1ffffffffffffffe
+927ff3f1	And	64	31	17	immediate	3ffffffffffffffe
+927ff7f1	And	64	31	17	immediate	7ffffffffffffffe
+927ffbf1	And	64	31	17	immediate	fffffffffffffffe
+927ffff1	unsupported
+9a020020	Adc	64	1	0	shifted	2	0	0
+9a020420	unsupported
+9a028020	unsupported
+9a1e0231	Adc	64	17	17	shifted	30	0	0
+9a1e0631	unsupported
+9a1e8231	unsupported
+9a1f03ff	Adc	64	31	31	shifted	31	0	0
+9a1f07ff	unsupported
+9a1f83ff	unsupported
+9a220020	unsupported
+9a3e0231	unsupported
+9a3f03ff	unsupported
+9a420020	unsupported
+9a5e0231	unsupported
+9a5f03ff	unsupported
+9a820020	unsupported
+9a9e0231	unsupported
+9a9f03ff	unsupported
+aa020020	Orr	64	1	0	shifted	2	0	0
+aa020420	Orr	64	1	0	shifted	2	0	1
+aa027c20	Orr	64	1	0	shifted	2	0	31
+aa028020	Orr	64	1	0	shifted	2	0	32
+aa02fc20	Orr	64	1	0	shifted	2	0	63
+aa1e0231	Orr	64	17	17	shifted	30	0	0
+aa1e0631	Orr	64	17	17	shifted	30	0	1
+aa1e7e31	Orr	64	17	17	shifted	30	0	31
+aa1e8231	Orr	64	17	17	shifted	30	0	32
+aa1efe31	Orr	64	17	17	shifted	30	0	63
+aa1f03ff	Orr	64	31	31	shifted	31	0	0
+aa1f07ff	Orr	64	31	31	shifted	31	0	1
+aa1f7fff	Orr	64	31	31	shifted	31	0	31
+aa1f83ff	Orr	64	31	31	shifted	31	0	32
+aa1fffff	Orr	64	31	31	shifted	31	0	63
+aa220020	Orn	64	1	0	shifted	2	0	0
+aa220420	Orn	64	1	0	shifted	2	0	1
+aa227c20	Orn	64	1	0	shifted	2	0	31
+aa228020	Orn	64	1	0	shifted	2	0	32
+aa22fc20	Orn	64	1	0	shifted	2	0	63
+aa3e0231	Orn	64	17	17	shifted	30	0	0
+aa3e0631	Orn	64	17	17	shifted	30	0	1
+aa3e7e31	Orn	64	17	17	shifted	30	0	31
+aa3e8231	Orn	64	17	17	shifted	30	0	32
+aa3efe31	Orn	64	17	17	shifted	30	0	63
+aa3f03ff	Orn	64	31	31	shifted	31	0	0
+aa3f07ff	Orn	64	31	31	shifted	31	0	1
+aa3f7fff	Orn	64	31	31	shifted	31	0	31
+aa3f83ff	Orn	64	31	31	shifted	31	0	32
+aa3fffff	Orn	64	31	31	shifted	31	0	63
+aa420020	Orr	64	1	0	shifted	2	1	0
+aa420420	Orr	64	1	0	shifted	2	1	1
+aa427c20	Orr	64	1	0	shifted	2	1	31
+aa428020	Orr	64	1	0	shifted	2	1	32
+aa42fc20	Orr	64	1	0	shifted	2	1	63
+aa5e0231	Orr	64	17	17	shifted	30	1	0
+aa5e0631	Orr	64	17	17	shifted	30	1	1
+aa5e7e31	Orr	64	17	17	shifted	30	1	31
+aa5e8231	Orr	64	17	17	shifted	30	1	32
+aa5efe31	Orr	64	17	17	shifted	30	1	63
+aa5f03ff	Orr	64	31	31	shifted	31	1	0
+aa5f07ff	Orr	64	31	31	shifted	31	1	1
+aa5f7fff	Orr	64	31	31	shifted	31	1	31
+aa5f83ff	Orr	64	31	31	shifted	31	1	32
+aa5fffff	Orr	64	31	31	shifted	31	1	63
+aa620020	Orn	64	1	0	shifted	2	1	0
+aa620420	Orn	64	1	0	shifted	2	1	1
+aa627c20	Orn	64	1	0	shifted	2	1	31
+aa628020	Orn	64	1	0	shifted	2	1	32
+aa62fc20	Orn	64	1	0	shifted	2	1	63
+aa7e0231	Orn	64	17	17	shifted	30	1	0
+aa7e0631	Orn	64	17	17	shifted	30	1	1
+aa7e7e31	Orn	64	17	17	shifted	30	1	31
+aa7e8231	Orn	64	17	17	shifted	30	1	32
+aa7efe31	Orn	64	17	17	shifted	30	1	63
+aa7f03ff	Orn	64	31	31	shifted	31	1	0
+aa7f07ff	Orn	64	31	31	shifted	31	1	1
+aa7f7fff	Orn	64	31	31	shifted	31	1	31
+aa7f83ff	Orn	64	31	31	shifted	31	1	32
+aa7fffff	Orn	64	31	31	shifted	31	1	63
+aa820020	Orr	64	1	0	shifted	2	2	0
+aa820420	Orr	64	1	0	shifted	2	2	1
+aa827c20	Orr	64	1	0	shifted	2	2	31
+aa828020	Orr	64	1	0	shifted	2	2	32
+aa82fc20	Orr	64	1	0	shifted	2	2	63
+aa9e0231	Orr	64	17	17	shifted	30	2	0
+aa9e0631	Orr	64	17	17	shifted	30	2	1
+aa9e7e31	Orr	64	17	17	shifted	30	2	31
+aa9e8231	Orr	64	17	17	shifted	30	2	32
+aa9efe31	Orr	64	17	17	shifted	30	2	63
+aa9f03ff	Orr	64	31	31	shifted	31	2	0
+aa9f07ff	Orr	64	31	31	shifted	31	2	1
+aa9f7fff	Orr	64	31	31	shifted	31	2	31
+aa9f83ff	Orr	64	31	31	shifted	31	2	32
+aa9fffff	Orr	64	31	31	shifted	31	2	63
+aaa20020	Orn	64	1	0	shifted	2	2	0
+aaa20420	Orn	64	1	0	shifted	2	2	1
+aaa27c20	Orn	64	1	0	shifted	2	2	31
+aaa28020	Orn	64	1	0	shifted	2	2	32
+aaa2fc20	Orn	64	1	0	shifted	2	2	63
+aabe0231	Orn	64	17	17	shifted	30	2	0
+aabe0631	Orn	64	17	17	shifted	30	2	1
+aabe7e31	Orn	64	17	17	shifted	30	2	31
+aabe8231	Orn	64	17	17	shifted	30	2	32
+aabefe31	Orn	64	17	17	shifted	30	2	63
+aabf03ff	Orn	64	31	31	shifted	31	2	0
+aabf07ff	Orn	64	31	31	shifted	31	2	1
+aabf7fff	Orn	64	31	31	shifted	31	2	31
+aabf83ff	Orn	64	31	31	shifted	31	2	32
+aabfffff	Orn	64	31	31	shifted	31	2	63
+aac20020	Orr	64	1	0	shifted	2	3	0
+aac20420	Orr	64	1	0	shifted	2	3	1
+aac27c20	Orr	64	1	0	shifted	2	3	31
+aac28020	Orr	64	1	0	shifted	2	3	32
+aac2fc20	Orr	64	1	0	shifted	2	3	63
+aade0231	Orr	64	17	17	shifted	30	3	0
+aade0631	Orr	64	17	17	shifted	30	3	1
+aade7e31	Orr	64	17	17	shifted	30	3	31
+aade8231	Orr	64	17	17	shifted	30	3	32
+aadefe31	Orr	64	17	17	shifted	30	3	63
+aadf03ff	Orr	64	31	31	shifted	31	3	0
+aadf07ff	Orr	64	31	31	shifted	31	3	1
+aadf7fff	Orr	64	31	31	shifted	31	3	31
+aadf83ff	Orr	64	31	31	shifted	31	3	32
+aadfffff	Orr	64	31	31	shifted	31	3	63
+aae20020	Orn	64	1	0	shifted	2	3	0
+aae20420	Orn	64	1	0	shifted	2	3	1
+aae27c20	Orn	64	1	0	shifted	2	3	31
+aae28020	Orn	64	1	0	shifted	2	3	32
+aae2fc20	Orn	64	1	0	shifted	2	3	63
+aafe0231	Orn	64	17	17	shifted	30	3	0
+aafe0631	Orn	64	17	17	shifted	30	3	1
+aafe7e31	Orn	64	17	17	shifted	30	3	31
+aafe8231	Orn	64	17	17	shifted	30	3	32
+aafefe31	Orn	64	17	17	shifted	30	3	63
+aaff03ff	Orn	64	31	31	shifted	31	3	0
+aaff07ff	Orn	64	31	31	shifted	31	3	1
+aaff7fff	Orn	64	31	31	shifted	31	3	31
+aaff83ff	Orn	64	31	31	shifted	31	3	32
+aaffffff	Orn	64	31	31	shifted	31	3	63
+ab020020	Adds	64	1	0	shifted	2	0	0
+ab020420	Adds	64	1	0	shifted	2	0	1
+ab027c20	Adds	64	1	0	shifted	2	0	31
+ab028020	Adds	64	1	0	shifted	2	0	32
+ab02fc20	Adds	64	1	0	shifted	2	0	63
+ab1e0231	Adds	64	17	17	shifted	30	0	0
+ab1e0631	Adds	64	17	17	shifted	30	0	1
+ab1e7e31	Adds	64	17	17	shifted	30	0	31
+ab1e8231	Adds	64	17	17	shifted	30	0	32
+ab1efe31	Adds	64	17	17	shifted	30	0	63
+ab1f03ff	Adds	64	31	31	shifted	31	0	0
+ab1f07ff	Adds	64	31	31	shifted	31	0	1
+ab1f7fff	Adds	64	31	31	shifted	31	0	31
+ab1f83ff	Adds	64	31	31	shifted	31	0	32
+ab1fffff	Adds	64	31	31	shifted	31	0	63
+ab220020	Adds	64	1	0	extended	2	0	0
+ab221020	Adds	64	1	0	extended	2	0	4
+ab221420	unsupported
+ab221c20	unsupported
+ab222020	Adds	64	1	0	extended	2	1	0
+ab223020	Adds	64	1	0	extended	2	1	4
+ab223420	unsupported
+ab223c20	unsupported
+ab224020	Adds	64	1	0	extended	2	2	0
+ab225020	Adds	64	1	0	extended	2	2	4
+ab225420	unsupported
+ab225c20	unsupported
+ab226020	Adds	64	1	0	extended	2	3	0
+ab227020	Adds	64	1	0	extended	2	3	4
+ab227420	unsupported
+ab227c20	unsupported
+ab228020	Adds	64	1	0	extended	2	4	0
+ab229020	Adds	64	1	0	extended	2	4	4
+ab229420	unsupported
+ab229c20	unsupported
+ab22a020	Adds	64	1	0	extended	2	5	0
+ab22b020	Adds	64	1	0	extended	2	5	4
+ab22b420	unsupported
+ab22bc20	unsupported
+ab22c020	Adds	64	1	0	extended	2	6	0
+ab22d020	Adds	64	1	0	extended	2	6	4
+ab22d420	unsupported
+ab22dc20	unsupported
+ab22e020	Adds	64	1	0	extended	2	7	0
+ab22f020	Adds	64	1	0	extended	2	7	4
+ab22f420	unsupported
+ab22fc20	unsupported
+ab3e0231	Adds	64	17	17	extended	30	0	0
+ab3e1231	Adds	64	17	17	extended	30	0	4
+ab3e1631	unsupported
+ab3e1e31	unsupported
+ab3e2231	Adds	64	17	17	extended	30	1	0
+ab3e3231	Adds	64	17	17	extended	30	1	4
+ab3e3631	unsupported
+ab3e3e31	unsupported
+ab3e4231	Adds	64	17	17	extended	30	2	0
+ab3e5231	Adds	64	17	17	extended	30	2	4
+ab3e5631	unsupported
+ab3e5e31	unsupported
+ab3e6231	Adds	64	17	17	extended	30	3	0
+ab3e7231	Adds	64	17	17	extended	30	3	4
+ab3e7631	unsupported
+ab3e7e31	unsupported
+ab3e8231	Adds	64	17	17	extended	30	4	0
+ab3e9231	Adds	64	17	17	extended	30	4	4
+ab3e9631	unsupported
+ab3e9e31	unsupported
+ab3ea231	Adds	64	17	17	extended	30	5	0
+ab3eb231	Adds	64	17	17	extended	30	5	4
+ab3eb631	unsupported
+ab3ebe31	unsupported
+ab3ec231	Adds	64	17	17	extended	30	6	0
+ab3ed231	Adds	64	17	17	extended	30	6	4
+ab3ed631	unsupported
+ab3ede31	unsupported
+ab3ee231	Adds	64	17	17	extended	30	7	0
+ab3ef231	Adds	64	17	17	extended	30	7	4
+ab3ef631	unsupported
+ab3efe31	unsupported
+ab3f03ff	Adds	64	31	31	extended	31	0	0
+ab3f13ff	Adds	64	31	31	extended	31	0	4
+ab3f17ff	unsupported
+ab3f1fff	unsupported
+ab3f23ff	Adds	64	31	31	extended	31	1	0
+ab3f33ff	Adds	64	31	31	extended	31	1	4
+ab3f37ff	unsupported
+ab3f3fff	unsupported
+ab3f43ff	Adds	64	31	31	extended	31	2	0
+ab3f53ff	Adds	64	31	31	extended	31	2	4
+ab3f57ff	unsupported
+ab3f5fff	unsupported
+ab3f63ff	Adds	64	31	31	extended	31	3	0
+ab3f73ff	Adds	64	31	31	extended	31	3	4
+ab3f77ff	unsupported
+ab3f7fff	unsupported
+ab3f83ff	Adds	64	31	31	extended	31	4	0
+ab3f93ff	Adds	64	31	31	extended	31	4	4
+ab3f97ff	unsupported
+ab3f9fff	unsupported
+ab3fa3ff	Adds	64	31	31	extended	31	5	0
+ab3fb3ff	Adds	64	31	31	extended	31	5	4
+ab3fb7ff	unsupported
+ab3fbfff	unsupported
+ab3fc3ff	Adds	64	31	31	extended	31	6	0
+ab3fd3ff	Adds	64	31	31	extended	31	6	4
+ab3fd7ff	unsupported
+ab3fdfff	unsupported
+ab3fe3ff	Adds	64	31	31	extended	31	7	0
+ab3ff3ff	Adds	64	31	31	extended	31	7	4
+ab3ff7ff	unsupported
+ab3fffff	unsupported
+ab420020	Adds	64	1	0	shifted	2	1	0
+ab420420	Adds	64	1	0	shifted	2	1	1
+ab427c20	Adds	64	1	0	shifted	2	1	31
+ab428020	Adds	64	1	0	shifted	2	1	32
+ab42fc20	Adds	64	1	0	shifted	2	1	63
+ab5e0231	Adds	64	17	17	shifted	30	1	0
+ab5e0631	Adds	64	17	17	shifted	30	1	1
+ab5e7e31	Adds	64	17	17	shifted	30	1	31
+ab5e8231	Adds	64	17	17	shifted	30	1	32
+ab5efe31	Adds	64	17	17	shifted	30	1	63
+ab5f03ff	Adds	64	31	31	shifted	31	1	0
+ab5f07ff	Adds	64	31	31	shifted	31	1	1
+ab5f7fff	Adds	64	31	31	shifted	31	1	31
+ab5f83ff	Adds	64	31	31	shifted	31	1	32
+ab5fffff	Adds	64	31	31	shifted	31	1	63
+ab820020	Adds	64	1	0	shifted	2	2	0
+ab820420	Adds	64	1	0	shifted	2	2	1
+ab827c20	Adds	64	1	0	shifted	2	2	31
+ab828020	Adds	64	1	0	shifted	2	2	32
+ab82fc20	Adds	64	1	0	shifted	2	2	63
+ab9e0231	Adds	64	17	17	shifted	30	2	0
+ab9e0631	Adds	64	17	17	shifted	30	2	1
+ab9e7e31	Adds	64	17	17	shifted	30	2	31
+ab9e8231	Adds	64	17	17	shifted	30	2	32
+ab9efe31	Adds	64	17	17	shifted	30	2	63
+ab9f03ff	Adds	64	31	31	shifted	31	2	0
+ab9f07ff	Adds	64	31	31	shifted	31	2	1
+ab9f7fff	Adds	64	31	31	shifted	31	2	31
+ab9f83ff	Adds	64	31	31	shifted	31	2	32
+ab9fffff	Adds	64	31	31	shifted	31	2	63
+abc20020	unsupported
+abc20420	unsupported
+abc27c20	unsupported
+abc28020	unsupported
+abc2fc20	unsupported
+abde0231	unsupported
+abde0631	unsupported
+abde7e31	unsupported
+abde8231	unsupported
+abdefe31	unsupported
+abdf03ff	unsupported
+abdf07ff	unsupported
+abdf7fff	unsupported
+abdf83ff	unsupported
+abdfffff	unsupported
+b20003f1	Orr	64	31	17	immediate	0000000100000001
+b20007f1	Orr	64	31	17	immediate	0000000300000003
+b2003ff1	Orr	64	31	17	immediate	0000ffff0000ffff
+b2007ff1	unsupported
+b200bff1	unsupported
+b200dff1	unsupported
+b200eff1	unsupported
+b200f3f1	Orr	64	31	17	immediate	5555555555555555
+b200f7f1	unsupported
+b200fbf1	unsupported
+b200fff1	unsupported
+b20103f1	Orr	64	31	17	immediate	8000000080000000
+b20107f1	Orr	64	31	17	immediate	8000000180000001
+b2013ff1	Orr	64	31	17	immediate	80007fff80007fff
+b2017ff1	unsupported
+b201bff1	unsupported
+b201dff1	unsupported
+b201eff1	unsupported
+b201f3f1	Orr	64	31	17	immediate	aaaaaaaaaaaaaaaa
+b201f7f1	unsupported
+b201fbf1	unsupported
+b201fff1	unsupported
+b21f03f1	Orr	64	31	17	immediate	0000000200000002
+b21f07f1	Orr	64	31	17	immediate	0000000600000006
+b21f3ff1	Orr	64	31	17	immediate	0001fffe0001fffe
+b21f7ff1	unsupported
+b21fbff1	unsupported
+b21fdff1	unsupported
+b21feff1	unsupported
+b21ff3f1	Orr	64	31	17	immediate	aaaaaaaaaaaaaaaa
+b21ff7f1	unsupported
+b21ffbf1	unsupported
+b21ffff1	unsupported
+b22003f1	Orr	64	31	17	immediate	0000000100000001
+b22007f1	Orr	64	31	17	immediate	0000000300000003
+b2203ff1	Orr	64	31	17	immediate	0000ffff0000ffff
+b2207ff1	unsupported
+b220bff1	unsupported
+b220dff1	unsupported
+b220eff1	unsupported
+b220f3f1	Orr	64	31	17	immediate	5555555555555555
+b220f7f1	unsupported
+b220fbf1	unsupported
+b220fff1	unsupported
+b23f03f1	Orr	64	31	17	immediate	0000000200000002
+b23f07f1	Orr	64	31	17	immediate	0000000600000006
+b23f3ff1	Orr	64	31	17	immediate	0001fffe0001fffe
+b23f7ff1	unsupported
+b23fbff1	unsupported
+b23fdff1	unsupported
+b23feff1	unsupported
+b23ff3f1	Orr	64	31	17	immediate	aaaaaaaaaaaaaaaa
+b23ff7f1	unsupported
+b23ffbf1	unsupported
+b23ffff1	unsupported
+b24003f1	Orr	64	31	17	immediate	0000000000000001
+b24007f1	Orr	64	31	17	immediate	0000000000000003
+b2403ff1	Orr	64	31	17	immediate	000000000000ffff
+b2407ff1	Orr	64	31	17	immediate	00000000ffffffff
+b240bff1	Orr	64	31	17	immediate	0000ffffffffffff
+b240dff1	Orr	64	31	17	immediate	00ffffffffffffff
+b240eff1	Orr	64	31	17	immediate	0fffffffffffffff
+b240f3f1	Orr	64	31	17	immediate	1fffffffffffffff
+b240f7f1	Orr	64	31	17	immediate	3fffffffffffffff
+b240fbf1	Orr	64	31	17	immediate	7fffffffffffffff
+b240fff1	unsupported
+b24103f1	Orr	64	31	17	immediate	8000000000000000
+b24107f1	Orr	64	31	17	immediate	8000000000000001
+b2413ff1	Orr	64	31	17	immediate	8000000000007fff
+b2417ff1	Orr	64	31	17	immediate	800000007fffffff
+b241bff1	Orr	64	31	17	immediate	80007fffffffffff
+b241dff1	Orr	64	31	17	immediate	807fffffffffffff
+b241eff1	Orr	64	31	17	immediate	87ffffffffffffff
+b241f3f1	Orr	64	31	17	immediate	8fffffffffffffff
+b241f7f1	Orr	64	31	17	immediate	9fffffffffffffff
+b241fbf1	Orr	64	31	17	immediate	bfffffffffffffff
+b241fff1	unsupported
+b25f03f1	Orr	64	31	17	immediate	0000000200000000
+b25f07f1	Orr	64	31	17	immediate	0000000600000000
+b25f3ff1	Orr	64	31	17	immediate	0001fffe00000000
+b25f7ff1	Orr	64	31	17	immediate	fffffffe00000001
+b25fbff1	Orr	64	31	17	immediate	fffffffe0001ffff
+b25fdff1	Orr	64	31	17	immediate	fffffffe01ffffff
+b25feff1	Orr	64	31	17	immediate	fffffffe1fffffff
+b25ff3f1	Orr	64	31	17	immediate	fffffffe3fffffff
+b25ff7f1	Orr	64	31	17	immediate	fffffffe7fffffff
+b25ffbf1	Orr	64	31	17	immediate	fffffffeffffffff
+b25ffff1	unsupported
+b26003f1	Orr	64	31	17	immediate	0000000100000000
+b26007f1	Orr	64	31	17	immediate	0000000300000000
+b2603ff1	Orr	64	31	17	immediate	0000ffff00000000
+b2607ff1	Orr	64	31	17	immediate	ffffffff00000000
+b260bff1	Orr	64	31	17	immediate	ffffffff0000ffff
+b260dff1	Orr	64	31	17	immediate	ffffffff00ffffff
+b260eff1	Orr	64	31	17	immediate	ffffffff0fffffff
+b260f3f1	Orr	64	31	17	immediate	ffffffff1fffffff
+b260f7f1	Orr	64	31	17	immediate	ffffffff3fffffff
+b260fbf1	Orr	64	31	17	immediate	ffffffff7fffffff
+b260fff1	unsupported
+b27f03f1	Orr	64	31	17	immediate	0000000000000002
+b27f07f1	Orr	64	31	17	immediate	0000000000000006
+b27f3ff1	Orr	64	31	17	immediate	000000000001fffe
+b27f7ff1	Orr	64	31	17	immediate	00000001fffffffe
+b27fbff1	Orr	64	31	17	immediate	0001fffffffffffe
+b27fdff1	Orr	64	31	17	immediate	01fffffffffffffe
+b27feff1	Orr	64	31	17	immediate	1ffffffffffffffe
+b27ff3f1	Orr	64	31	17	immediate	3ffffffffffffffe
+b27ff7f1	Orr	64	31	17	immediate	7ffffffffffffffe
+b27ffbf1	Orr	64	31	17	immediate	fffffffffffffffe
+b27ffff1	unsupported
+ba020020	Adcs	64	1	0	shifted	2	0	0
+ba020420	unsupported
+ba028020	unsupported
+ba1e0231	Adcs	64	17	17	shifted	30	0	0
+ba1e0631	unsupported
+ba1e8231	unsupported
+ba1f03ff	Adcs	64	31	31	shifted	31	0	0
+ba1f07ff	unsupported
+ba1f83ff	unsupported
+ba220020	unsupported
+ba3e0231	unsupported
+ba3f03ff	unsupported
+ba420020	unsupported
+ba5e0231	unsupported
+ba5f03ff	unsupported
+ba820020	unsupported
+ba9e0231	unsupported
+ba9f03ff	unsupported
+ca020020	Eor	64	1	0	shifted	2	0	0
+ca020420	Eor	64	1	0	shifted	2	0	1
+ca027c20	Eor	64	1	0	shifted	2	0	31
+ca028020	Eor	64	1	0	shifted	2	0	32
+ca02fc20	Eor	64	1	0	shifted	2	0	63
+ca1e0231	Eor	64	17	17	shifted	30	0	0
+ca1e0631	Eor	64	17	17	shifted	30	0	1
+ca1e7e31	Eor	64	17	17	shifted	30	0	31
+ca1e8231	Eor	64	17	17	shifted	30	0	32
+ca1efe31	Eor	64	17	17	shifted	30	0	63
+ca1f03ff	Eor	64	31	31	shifted	31	0	0
+ca1f07ff	Eor	64	31	31	shifted	31	0	1
+ca1f7fff	Eor	64	31	31	shifted	31	0	31
+ca1f83ff	Eor	64	31	31	shifted	31	0	32
+ca1fffff	Eor	64	31	31	shifted	31	0	63
+ca220020	Eon	64	1	0	shifted	2	0	0
+ca220420	Eon	64	1	0	shifted	2	0	1
+ca227c20	Eon	64	1	0	shifted	2	0	31
+ca228020	Eon	64	1	0	shifted	2	0	32
+ca22fc20	Eon	64	1	0	shifted	2	0	63
+ca3e0231	Eon	64	17	17	shifted	30	0	0
+ca3e0631	Eon	64	17	17	shifted	30	0	1
+ca3e7e31	Eon	64	17	17	shifted	30	0	31
+ca3e8231	Eon	64	17	17	shifted	30	0	32
+ca3efe31	Eon	64	17	17	shifted	30	0	63
+ca3f03ff	Eon	64	31	31	shifted	31	0	0
+ca3f07ff	Eon	64	31	31	shifted	31	0	1
+ca3f7fff	Eon	64	31	31	shifted	31	0	31
+ca3f83ff	Eon	64	31	31	shifted	31	0	32
+ca3fffff	Eon	64	31	31	shifted	31	0	63
+ca420020	Eor	64	1	0	shifted	2	1	0
+ca420420	Eor	64	1	0	shifted	2	1	1
+ca427c20	Eor	64	1	0	shifted	2	1	31
+ca428020	Eor	64	1	0	shifted	2	1	32
+ca42fc20	Eor	64	1	0	shifted	2	1	63
+ca5e0231	Eor	64	17	17	shifted	30	1	0
+ca5e0631	Eor	64	17	17	shifted	30	1	1
+ca5e7e31	Eor	64	17	17	shifted	30	1	31
+ca5e8231	Eor	64	17	17	shifted	30	1	32
+ca5efe31	Eor	64	17	17	shifted	30	1	63
+ca5f03ff	Eor	64	31	31	shifted	31	1	0
+ca5f07ff	Eor	64	31	31	shifted	31	1	1
+ca5f7fff	Eor	64	31	31	shifted	31	1	31
+ca5f83ff	Eor	64	31	31	shifted	31	1	32
+ca5fffff	Eor	64	31	31	shifted	31	1	63
+ca620020	Eon	64	1	0	shifted	2	1	0
+ca620420	Eon	64	1	0	shifted	2	1	1
+ca627c20	Eon	64	1	0	shifted	2	1	31
+ca628020	Eon	64	1	0	shifted	2	1	32
+ca62fc20	Eon	64	1	0	shifted	2	1	63
+ca7e0231	Eon	64	17	17	shifted	30	1	0
+ca7e0631	Eon	64	17	17	shifted	30	1	1
+ca7e7e31	Eon	64	17	17	shifted	30	1	31
+ca7e8231	Eon	64	17	17	shifted	30	1	32
+ca7efe31	Eon	64	17	17	shifted	30	1	63
+ca7f03ff	Eon	64	31	31	shifted	31	1	0
+ca7f07ff	Eon	64	31	31	shifted	31	1	1
+ca7f7fff	Eon	64	31	31	shifted	31	1	31
+ca7f83ff	Eon	64	31	31	shifted	31	1	32
+ca7fffff	Eon	64	31	31	shifted	31	1	63
+ca820020	Eor	64	1	0	shifted	2	2	0
+ca820420	Eor	64	1	0	shifted	2	2	1
+ca827c20	Eor	64	1	0	shifted	2	2	31
+ca828020	Eor	64	1	0	shifted	2	2	32
+ca82fc20	Eor	64	1	0	shifted	2	2	63
+ca9e0231	Eor	64	17	17	shifted	30	2	0
+ca9e0631	Eor	64	17	17	shifted	30	2	1
+ca9e7e31	Eor	64	17	17	shifted	30	2	31
+ca9e8231	Eor	64	17	17	shifted	30	2	32
+ca9efe31	Eor	64	17	17	shifted	30	2	63
+ca9f03ff	Eor	64	31	31	shifted	31	2	0
+ca9f07ff	Eor	64	31	31	shifted	31	2	1
+ca9f7fff	Eor	64	31	31	shifted	31	2	31
+ca9f83ff	Eor	64	31	31	shifted	31	2	32
+ca9fffff	Eor	64	31	31	shifted	31	2	63
+caa20020	Eon	64	1	0	shifted	2	2	0
+caa20420	Eon	64	1	0	shifted	2	2	1
+caa27c20	Eon	64	1	0	shifted	2	2	31
+caa28020	Eon	64	1	0	shifted	2	2	32
+caa2fc20	Eon	64	1	0	shifted	2	2	63
+cabe0231	Eon	64	17	17	shifted	30	2	0
+cabe0631	Eon	64	17	17	shifted	30	2	1
+cabe7e31	Eon	64	17	17	shifted	30	2	31
+cabe8231	Eon	64	17	17	shifted	30	2	32
+cabefe31	Eon	64	17	17	shifted	30	2	63
+cabf03ff	Eon	64	31	31	shifted	31	2	0
+cabf07ff	Eon	64	31	31	shifted	31	2	1
+cabf7fff	Eon	64	31	31	shifted	31	2	31
+cabf83ff	Eon	64	31	31	shifted	31	2	32
+cabfffff	Eon	64	31	31	shifted	31	2	63
+cac20020	Eor	64	1	0	shifted	2	3	0
+cac20420	Eor	64	1	0	shifted	2	3	1
+cac27c20	Eor	64	1	0	shifted	2	3	31
+cac28020	Eor	64	1	0	shifted	2	3	32
+cac2fc20	Eor	64	1	0	shifted	2	3	63
+cade0231	Eor	64	17	17	shifted	30	3	0
+cade0631	Eor	64	17	17	shifted	30	3	1
+cade7e31	Eor	64	17	17	shifted	30	3	31
+cade8231	Eor	64	17	17	shifted	30	3	32
+cadefe31	Eor	64	17	17	shifted	30	3	63
+cadf03ff	Eor	64	31	31	shifted	31	3	0
+cadf07ff	Eor	64	31	31	shifted	31	3	1
+cadf7fff	Eor	64	31	31	shifted	31	3	31
+cadf83ff	Eor	64	31	31	shifted	31	3	32
+cadfffff	Eor	64	31	31	shifted	31	3	63
+cae20020	Eon	64	1	0	shifted	2	3	0
+cae20420	Eon	64	1	0	shifted	2	3	1
+cae27c20	Eon	64	1	0	shifted	2	3	31
+cae28020	Eon	64	1	0	shifted	2	3	32
+cae2fc20	Eon	64	1	0	shifted	2	3	63
+cafe0231	Eon	64	17	17	shifted	30	3	0
+cafe0631	Eon	64	17	17	shifted	30	3	1
+cafe7e31	Eon	64	17	17	shifted	30	3	31
+cafe8231	Eon	64	17	17	shifted	30	3	32
+cafefe31	Eon	64	17	17	shifted	30	3	63
+caff03ff	Eon	64	31	31	shifted	31	3	0
+caff07ff	Eon	64	31	31	shifted	31	3	1
+caff7fff	Eon	64	31	31	shifted	31	3	31
+caff83ff	Eon	64	31	31	shifted	31	3	32
+caffffff	Eon	64	31	31	shifted	31	3	63
+cb020020	Sub	64	1	0	shifted	2	0	0
+cb020420	Sub	64	1	0	shifted	2	0	1
+cb027c20	Sub	64	1	0	shifted	2	0	31
+cb028020	Sub	64	1	0	shifted	2	0	32
+cb02fc20	Sub	64	1	0	shifted	2	0	63
+cb1e0231	Sub	64	17	17	shifted	30	0	0
+cb1e0631	Sub	64	17	17	shifted	30	0	1
+cb1e7e31	Sub	64	17	17	shifted	30	0	31
+cb1e8231	Sub	64	17	17	shifted	30	0	32
+cb1efe31	Sub	64	17	17	shifted	30	0	63
+cb1f03ff	Sub	64	31	31	shifted	31	0	0
+cb1f07ff	Sub	64	31	31	shifted	31	0	1
+cb1f7fff	Sub	64	31	31	shifted	31	0	31
+cb1f83ff	Sub	64	31	31	shifted	31	0	32
+cb1fffff	Sub	64	31	31	shifted	31	0	63
+cb220020	Sub	64	1	0	extended	2	0	0
+cb221020	Sub	64	1	0	extended	2	0	4
+cb221420	unsupported
+cb221c20	unsupported
+cb222020	Sub	64	1	0	extended	2	1	0
+cb223020	Sub	64	1	0	extended	2	1	4
+cb223420	unsupported
+cb223c20	unsupported
+cb224020	Sub	64	1	0	extended	2	2	0
+cb225020	Sub	64	1	0	extended	2	2	4
+cb225420	unsupported
+cb225c20	unsupported
+cb226020	Sub	64	1	0	extended	2	3	0
+cb227020	Sub	64	1	0	extended	2	3	4
+cb227420	unsupported
+cb227c20	unsupported
+cb228020	Sub	64	1	0	extended	2	4	0
+cb229020	Sub	64	1	0	extended	2	4	4
+cb229420	unsupported
+cb229c20	unsupported
+cb22a020	Sub	64	1	0	extended	2	5	0
+cb22b020	Sub	64	1	0	extended	2	5	4
+cb22b420	unsupported
+cb22bc20	unsupported
+cb22c020	Sub	64	1	0	extended	2	6	0
+cb22d020	Sub	64	1	0	extended	2	6	4
+cb22d420	unsupported
+cb22dc20	unsupported
+cb22e020	Sub	64	1	0	extended	2	7	0
+cb22f020	Sub	64	1	0	extended	2	7	4
+cb22f420	unsupported
+cb22fc20	unsupported
+cb3e0231	Sub	64	17	17	extended	30	0	0
+cb3e1231	Sub	64	17	17	extended	30	0	4
+cb3e1631	unsupported
+cb3e1e31	unsupported
+cb3e2231	Sub	64	17	17	extended	30	1	0
+cb3e3231	Sub	64	17	17	extended	30	1	4
+cb3e3631	unsupported
+cb3e3e31	unsupported
+cb3e4231	Sub	64	17	17	extended	30	2	0
+cb3e5231	Sub	64	17	17	extended	30	2	4
+cb3e5631	unsupported
+cb3e5e31	unsupported
+cb3e6231	Sub	64	17	17	extended	30	3	0
+cb3e7231	Sub	64	17	17	extended	30	3	4
+cb3e7631	unsupported
+cb3e7e31	unsupported
+cb3e8231	Sub	64	17	17	extended	30	4	0
+cb3e9231	Sub	64	17	17	extended	30	4	4
+cb3e9631	unsupported
+cb3e9e31	unsupported
+cb3ea231	Sub	64	17	17	extended	30	5	0
+cb3eb231	Sub	64	17	17	extended	30	5	4
+cb3eb631	unsupported
+cb3ebe31	unsupported
+cb3ec231	Sub	64	17	17	extended	30	6	0
+cb3ed231	Sub	64	17	17	extended	30	6	4
+cb3ed631	unsupported
+cb3ede31	unsupported
+cb3ee231	Sub	64	17	17	extended	30	7	0
+cb3ef231	Sub	64	17	17	extended	30	7	4
+cb3ef631	unsupported
+cb3efe31	unsupported
+cb3f03ff	Sub	64	31	31	extended	31	0	0
+cb3f13ff	Sub	64	31	31	extended	31	0	4
+cb3f17ff	unsupported
+cb3f1fff	unsupported
+cb3f23ff	Sub	64	31	31	extended	31	1	0
+cb3f33ff	Sub	64	31	31	extended	31	1	4
+cb3f37ff	unsupported
+cb3f3fff	unsupported
+cb3f43ff	Sub	64	31	31	extended	31	2	0
+cb3f53ff	Sub	64	31	31	extended	31	2	4
+cb3f57ff	unsupported
+cb3f5fff	unsupported
+cb3f63ff	Sub	64	31	31	extended	31	3	0
+cb3f73ff	Sub	64	31	31	extended	31	3	4
+cb3f77ff	unsupported
+cb3f7fff	unsupported
+cb3f83ff	Sub	64	31	31	extended	31	4	0
+cb3f93ff	Sub	64	31	31	extended	31	4	4
+cb3f97ff	unsupported
+cb3f9fff	unsupported
+cb3fa3ff	Sub	64	31	31	extended	31	5	0
+cb3fb3ff	Sub	64	31	31	extended	31	5	4
+cb3fb7ff	unsupported
+cb3fbfff	unsupported
+cb3fc3ff	Sub	64	31	31	extended	31	6	0
+cb3fd3ff	Sub	64	31	31	extended	31	6	4
+cb3fd7ff	unsupported
+cb3fdfff	unsupported
+cb3fe3ff	Sub	64	31	31	extended	31	7	0
+cb3ff3ff	Sub	64	31	31	extended	31	7	4
+cb3ff7ff	unsupported
+cb3fffff	unsupported
+cb420020	Sub	64	1	0	shifted	2	1	0
+cb420420	Sub	64	1	0	shifted	2	1	1
+cb427c20	Sub	64	1	0	shifted	2	1	31
+cb428020	Sub	64	1	0	shifted	2	1	32
+cb42fc20	Sub	64	1	0	shifted	2	1	63
+cb5e0231	Sub	64	17	17	shifted	30	1	0
+cb5e0631	Sub	64	17	17	shifted	30	1	1
+cb5e7e31	Sub	64	17	17	shifted	30	1	31
+cb5e8231	Sub	64	17	17	shifted	30	1	32
+cb5efe31	Sub	64	17	17	shifted	30	1	63
+cb5f03ff	Sub	64	31	31	shifted	31	1	0
+cb5f07ff	Sub	64	31	31	shifted	31	1	1
+cb5f7fff	Sub	64	31	31	shifted	31	1	31
+cb5f83ff	Sub	64	31	31	shifted	31	1	32
+cb5fffff	Sub	64	31	31	shifted	31	1	63
+cb820020	Sub	64	1	0	shifted	2	2	0
+cb820420	Sub	64	1	0	shifted	2	2	1
+cb827c20	Sub	64	1	0	shifted	2	2	31
+cb828020	Sub	64	1	0	shifted	2	2	32
+cb82fc20	Sub	64	1	0	shifted	2	2	63
+cb9e0231	Sub	64	17	17	shifted	30	2	0
+cb9e0631	Sub	64	17	17	shifted	30	2	1
+cb9e7e31	Sub	64	17	17	shifted	30	2	31
+cb9e8231	Sub	64	17	17	shifted	30	2	32
+cb9efe31	Sub	64	17	17	shifted	30	2	63
+cb9f03ff	Sub	64	31	31	shifted	31	2	0
+cb9f07ff	Sub	64	31	31	shifted	31	2	1
+cb9f7fff	Sub	64	31	31	shifted	31	2	31
+cb9f83ff	Sub	64	31	31	shifted	31	2	32
+cb9fffff	Sub	64	31	31	shifted	31	2	63
+cbc20020	unsupported
+cbc20420	unsupported
+cbc27c20	unsupported
+cbc28020	unsupported
+cbc2fc20	unsupported
+cbde0231	unsupported
+cbde0631	unsupported
+cbde7e31	unsupported
+cbde8231	unsupported
+cbdefe31	unsupported
+cbdf03ff	unsupported
+cbdf07ff	unsupported
+cbdf7fff	unsupported
+cbdf83ff	unsupported
+cbdfffff	unsupported
+d20003f1	Eor	64	31	17	immediate	0000000100000001
+d20007f1	Eor	64	31	17	immediate	0000000300000003
+d2003ff1	Eor	64	31	17	immediate	0000ffff0000ffff
+d2007ff1	unsupported
+d200bff1	unsupported
+d200dff1	unsupported
+d200eff1	unsupported
+d200f3f1	Eor	64	31	17	immediate	5555555555555555
+d200f7f1	unsupported
+d200fbf1	unsupported
+d200fff1	unsupported
+d20103f1	Eor	64	31	17	immediate	8000000080000000
+d20107f1	Eor	64	31	17	immediate	8000000180000001
+d2013ff1	Eor	64	31	17	immediate	80007fff80007fff
+d2017ff1	unsupported
+d201bff1	unsupported
+d201dff1	unsupported
+d201eff1	unsupported
+d201f3f1	Eor	64	31	17	immediate	aaaaaaaaaaaaaaaa
+d201f7f1	unsupported
+d201fbf1	unsupported
+d201fff1	unsupported
+d21f03f1	Eor	64	31	17	immediate	0000000200000002
+d21f07f1	Eor	64	31	17	immediate	0000000600000006
+d21f3ff1	Eor	64	31	17	immediate	0001fffe0001fffe
+d21f7ff1	unsupported
+d21fbff1	unsupported
+d21fdff1	unsupported
+d21feff1	unsupported
+d21ff3f1	Eor	64	31	17	immediate	aaaaaaaaaaaaaaaa
+d21ff7f1	unsupported
+d21ffbf1	unsupported
+d21ffff1	unsupported
+d22003f1	Eor	64	31	17	immediate	0000000100000001
+d22007f1	Eor	64	31	17	immediate	0000000300000003
+d2203ff1	Eor	64	31	17	immediate	0000ffff0000ffff
+d2207ff1	unsupported
+d220bff1	unsupported
+d220dff1	unsupported
+d220eff1	unsupported
+d220f3f1	Eor	64	31	17	immediate	5555555555555555
+d220f7f1	unsupported
+d220fbf1	unsupported
+d220fff1	unsupported
+d23f03f1	Eor	64	31	17	immediate	0000000200000002
+d23f07f1	Eor	64	31	17	immediate	0000000600000006
+d23f3ff1	Eor	64	31	17	immediate	0001fffe0001fffe
+d23f7ff1	unsupported
+d23fbff1	unsupported
+d23fdff1	unsupported
+d23feff1	unsupported
+d23ff3f1	Eor	64	31	17	immediate	aaaaaaaaaaaaaaaa
+d23ff7f1	unsupported
+d23ffbf1	unsupported
+d23ffff1	unsupported
+d24003f1	Eor	64	31	17	immediate	0000000000000001
+d24007f1	Eor	64	31	17	immediate	0000000000000003
+d2403ff1	Eor	64	31	17	immediate	000000000000ffff
+d2407ff1	Eor	64	31	17	immediate	00000000ffffffff
+d240bff1	Eor	64	31	17	immediate	0000ffffffffffff
+d240dff1	Eor	64	31	17	immediate	00ffffffffffffff
+d240eff1	Eor	64	31	17	immediate	0fffffffffffffff
+d240f3f1	Eor	64	31	17	immediate	1fffffffffffffff
+d240f7f1	Eor	64	31	17	immediate	3fffffffffffffff
+d240fbf1	Eor	64	31	17	immediate	7fffffffffffffff
+d240fff1	unsupported
+d24103f1	Eor	64	31	17	immediate	8000000000000000
+d24107f1	Eor	64	31	17	immediate	8000000000000001
+d2413ff1	Eor	64	31	17	immediate	8000000000007fff
+d2417ff1	Eor	64	31	17	immediate	800000007fffffff
+d241bff1	Eor	64	31	17	immediate	80007fffffffffff
+d241dff1	Eor	64	31	17	immediate	807fffffffffffff
+d241eff1	Eor	64	31	17	immediate	87ffffffffffffff
+d241f3f1	Eor	64	31	17	immediate	8fffffffffffffff
+d241f7f1	Eor	64	31	17	immediate	9fffffffffffffff
+d241fbf1	Eor	64	31	17	immediate	bfffffffffffffff
+d241fff1	unsupported
+d25f03f1	Eor	64	31	17	immediate	0000000200000000
+d25f07f1	Eor	64	31	17	immediate	0000000600000000
+d25f3ff1	Eor	64	31	17	immediate	0001fffe00000000
+d25f7ff1	Eor	64	31	17	immediate	fffffffe00000001
+d25fbff1	Eor	64	31	17	immediate	fffffffe0001ffff
+d25fdff1	Eor	64	31	17	immediate	fffffffe01ffffff
+d25feff1	Eor	64	31	17	immediate	fffffffe1fffffff
+d25ff3f1	Eor	64	31	17	immediate	fffffffe3fffffff
+d25ff7f1	Eor	64	31	17	immediate	fffffffe7fffffff
+d25ffbf1	Eor	64	31	17	immediate	fffffffeffffffff
+d25ffff1	unsupported
+d26003f1	Eor	64	31	17	immediate	0000000100000000
+d26007f1	Eor	64	31	17	immediate	0000000300000000
+d2603ff1	Eor	64	31	17	immediate	0000ffff00000000
+d2607ff1	Eor	64	31	17	immediate	ffffffff00000000
+d260bff1	Eor	64	31	17	immediate	ffffffff0000ffff
+d260dff1	Eor	64	31	17	immediate	ffffffff00ffffff
+d260eff1	Eor	64	31	17	immediate	ffffffff0fffffff
+d260f3f1	Eor	64	31	17	immediate	ffffffff1fffffff
+d260f7f1	Eor	64	31	17	immediate	ffffffff3fffffff
+d260fbf1	Eor	64	31	17	immediate	ffffffff7fffffff
+d260fff1	unsupported
+d27f03f1	Eor	64	31	17	immediate	0000000000000002
+d27f07f1	Eor	64	31	17	immediate	0000000000000006
+d27f3ff1	Eor	64	31	17	immediate	000000000001fffe
+d27f7ff1	Eor	64	31	17	immediate	00000001fffffffe
+d27fbff1	Eor	64	31	17	immediate	0001fffffffffffe
+d27fdff1	Eor	64	31	17	immediate	01fffffffffffffe
+d27feff1	Eor	64	31	17	immediate	1ffffffffffffffe
+d27ff3f1	Eor	64	31	17	immediate	3ffffffffffffffe
+d27ff7f1	Eor	64	31	17	immediate	7ffffffffffffffe
+d27ffbf1	Eor	64	31	17	immediate	fffffffffffffffe
+d27ffff1	unsupported
+da020020	Sbc	64	1	0	shifted	2	0	0
+da020420	unsupported
+da028020	unsupported
+da1e0231	Sbc	64	17	17	shifted	30	0	0
+da1e0631	unsupported
+da1e8231	unsupported
+da1f03ff	Sbc	64	31	31	shifted	31	0	0
+da1f07ff	unsupported
+da1f83ff	unsupported
+da220020	unsupported
+da3e0231	unsupported
+da3f03ff	unsupported
+da420020	unsupported
+da5e0231	unsupported
+da5f03ff	unsupported
+da820020	unsupported
+da9e0231	unsupported
+da9f03ff	unsupported
+ea020020	Ands	64	1	0	shifted	2	0	0
+ea020420	Ands	64	1	0	shifted	2	0	1
+ea027c20	Ands	64	1	0	shifted	2	0	31
+ea028020	Ands	64	1	0	shifted	2	0	32
+ea02fc20	Ands	64	1	0	shifted	2	0	63
+ea1e0231	Ands	64	17	17	shifted	30	0	0
+ea1e0631	Ands	64	17	17	shifted	30	0	1
+ea1e7e31	Ands	64	17	17	shifted	30	0	31
+ea1e8231	Ands	64	17	17	shifted	30	0	32
+ea1efe31	Ands	64	17	17	shifted	30	0	63
+ea1f03ff	Ands	64	31	31	shifted	31	0	0
+ea1f07ff	Ands	64	31	31	shifted	31	0	1
+ea1f7fff	Ands	64	31	31	shifted	31	0	31
+ea1f83ff	Ands	64	31	31	shifted	31	0	32
+ea1fffff	Ands	64	31	31	shifted	31	0	63
+ea220020	Bics	64	1	0	shifted	2	0	0
+ea220420	Bics	64	1	0	shifted	2	0	1
+ea227c20	Bics	64	1	0	shifted	2	0	31
+ea228020	Bics	64	1	0	shifted	2	0	32
+ea22fc20	Bics	64	1	0	shifted	2	0	63
+ea3e0231	Bics	64	17	17	shifted	30	0	0
+ea3e0631	Bics	64	17	17	shifted	30	0	1
+ea3e7e31	Bics	64	17	17	shifted	30	0	31
+ea3e8231	Bics	64	17	17	shifted	30	0	32
+ea3efe31	Bics	64	17	17	shifted	30	0	63
+ea3f03ff	Bics	64	31	31	shifted	31	0	0
+ea3f07ff	Bics	64	31	31	shifted	31	0	1
+ea3f7fff	Bics	64	31	31	shifted	31	0	31
+ea3f83ff	Bics	64	31	31	shifted	31	0	32
+ea3fffff	Bics	64	31	31	shifted	31	0	63
+ea420020	Ands	64	1	0	shifted	2	1	0
+ea420420	Ands	64	1	0	shifted	2	1	1
+ea427c20	Ands	64	1	0	shifted	2	1	31
+ea428020	Ands	64	1	0	shifted	2	1	32
+ea42fc20	Ands	64	1	0	shifted	2	1	63
+ea5e0231	Ands	64	17	17	shifted	30	1	0
+ea5e0631	Ands	64	17	17	shifted	30	1	1
+ea5e7e31	Ands	64	17	17	shifted	30	1	31
+ea5e8231	Ands	64	17	17	shifted	30	1	32
+ea5efe31	Ands	64	17	17	shifted	30	1	63
+ea5f03ff	Ands	64	31	31	shifted	31	1	0
+ea5f07ff	Ands	64	31	31	shifted	31	1	1
+ea5f7fff	Ands	64	31	31	shifted	31	1	31
+ea5f83ff	Ands	64	31	31	shifted	31	1	32
+ea5fffff	Ands	64	31	31	shifted	31	1	63
+ea620020	Bics	64	1	0	shifted	2	1	0
+ea620420	Bics	64	1	0	shifted	2	1	1
+ea627c20	Bics	64	1	0	shifted	2	1	31
+ea628020	Bics	64	1	0	shifted	2	1	32
+ea62fc20	Bics	64	1	0	shifted	2	1	63
+ea7e0231	Bics	64	17	17	shifted	30	1	0
+ea7e0631	Bics	64	17	17	shifted	30	1	1
+ea7e7e31	Bics	64	17	17	shifted	30	1	31
+ea7e8231	Bics	64	17	17	shifted	30	1	32
+ea7efe31	Bics	64	17	17	shifted	30	1	63
+ea7f03ff	Bics	64	31	31	shifted	31	1	0
+ea7f07ff	Bics	64	31	31	shifted	31	1	1
+ea7f7fff	Bics	64	31	31	shifted	31	1	31
+ea7f83ff	Bics	64	31	31	shifted	31	1	32
+ea7fffff	Bics	64	31	31	shifted	31	1	63
+ea820020	Ands	64	1	0	shifted	2	2	0
+ea820420	Ands	64	1	0	shifted	2	2	1
+ea827c20	Ands	64	1	0	shifted	2	2	31
+ea828020	Ands	64	1	0	shifted	2	2	32
+ea82fc20	Ands	64	1	0	shifted	2	2	63
+ea9e0231	Ands	64	17	17	shifted	30	2	0
+ea9e0631	Ands	64	17	17	shifted	30	2	1
+ea9e7e31	Ands	64	17	17	shifted	30	2	31
+ea9e8231	Ands	64	17	17	shifted	30	2	32
+ea9efe31	Ands	64	17	17	shifted	30	2	63
+ea9f03ff	Ands	64	31	31	shifted	31	2	0
+ea9f07ff	Ands	64	31	31	shifted	31	2	1
+ea9f7fff	Ands	64	31	31	shifted	31	2	31
+ea9f83ff	Ands	64	31	31	shifted	31	2	32
+ea9fffff	Ands	64	31	31	shifted	31	2	63
+eaa20020	Bics	64	1	0	shifted	2	2	0
+eaa20420	Bics	64	1	0	shifted	2	2	1
+eaa27c20	Bics	64	1	0	shifted	2	2	31
+eaa28020	Bics	64	1	0	shifted	2	2	32
+eaa2fc20	Bics	64	1	0	shifted	2	2	63
+eabe0231	Bics	64	17	17	shifted	30	2	0
+eabe0631	Bics	64	17	17	shifted	30	2	1
+eabe7e31	Bics	64	17	17	shifted	30	2	31
+eabe8231	Bics	64	17	17	shifted	30	2	32
+eabefe31	Bics	64	17	17	shifted	30	2	63
+eabf03ff	Bics	64	31	31	shifted	31	2	0
+eabf07ff	Bics	64	31	31	shifted	31	2	1
+eabf7fff	Bics	64	31	31	shifted	31	2	31
+eabf83ff	Bics	64	31	31	shifted	31	2	32
+eabfffff	Bics	64	31	31	shifted	31	2	63
+eac20020	Ands	64	1	0	shifted	2	3	0
+eac20420	Ands	64	1	0	shifted	2	3	1
+eac27c20	Ands	64	1	0	shifted	2	3	31
+eac28020	Ands	64	1	0	shifted	2	3	32
+eac2fc20	Ands	64	1	0	shifted	2	3	63
+eade0231	Ands	64	17	17	shifted	30	3	0
+eade0631	Ands	64	17	17	shifted	30	3	1
+eade7e31	Ands	64	17	17	shifted	30	3	31
+eade8231	Ands	64	17	17	shifted	30	3	32
+eadefe31	Ands	64	17	17	shifted	30	3	63
+eadf03ff	Ands	64	31	31	shifted	31	3	0
+eadf07ff	Ands	64	31	31	shifted	31	3	1
+eadf7fff	Ands	64	31	31	shifted	31	3	31
+eadf83ff	Ands	64	31	31	shifted	31	3	32
+eadfffff	Ands	64	31	31	shifted	31	3	63
+eae20020	Bics	64	1	0	shifted	2	3	0
+eae20420	Bics	64	1	0	shifted	2	3	1
+eae27c20	Bics	64	1	0	shifted	2	3	31
+eae28020	Bics	64	1	0	shifted	2	3	32
+eae2fc20	Bics	64	1	0	shifted	2	3	63
+eafe0231	Bics	64	17	17	shifted	30	3	0
+eafe0631	Bics	64	17	17	shifted	30	3	1
+eafe7e31	Bics	64	17	17	shifted	30	3	31
+eafe8231	Bics	64	17	17	shifted	30	3	32
+eafefe31	Bics	64	17	17	shifted	30	3	63
+eaff03ff	Bics	64	31	31	shifted	31	3	0
+eaff07ff	Bics	64	31	31	shifted	31	3	1
+eaff7fff	Bics	64	31	31	shifted	31	3	31
+eaff83ff	Bics	64	31	31	shifted	31	3	32
+eaffffff	Bics	64	31	31	shifted	31	3	63
+eb020020	Subs	64	1	0	shifted	2	0	0
+eb020420	Subs	64	1	0	shifted	2	0	1
+eb027c20	Subs	64	1	0	shifted	2	0	31
+eb028020	Subs	64	1	0	shifted	2	0	32
+eb02fc20	Subs	64	1	0	shifted	2	0	63
+eb1e0231	Subs	64	17	17	shifted	30	0	0
+eb1e0631	Subs	64	17	17	shifted	30	0	1
+eb1e7e31	Subs	64	17	17	shifted	30	0	31
+eb1e8231	Subs	64	17	17	shifted	30	0	32
+eb1efe31	Subs	64	17	17	shifted	30	0	63
+eb1f03ff	Subs	64	31	31	shifted	31	0	0
+eb1f07ff	Subs	64	31	31	shifted	31	0	1
+eb1f7fff	Subs	64	31	31	shifted	31	0	31
+eb1f83ff	Subs	64	31	31	shifted	31	0	32
+eb1fffff	Subs	64	31	31	shifted	31	0	63
+eb220020	Subs	64	1	0	extended	2	0	0
+eb221020	Subs	64	1	0	extended	2	0	4
+eb221420	unsupported
+eb221c20	unsupported
+eb222020	Subs	64	1	0	extended	2	1	0
+eb223020	Subs	64	1	0	extended	2	1	4
+eb223420	unsupported
+eb223c20	unsupported
+eb224020	Subs	64	1	0	extended	2	2	0
+eb225020	Subs	64	1	0	extended	2	2	4
+eb225420	unsupported
+eb225c20	unsupported
+eb226020	Subs	64	1	0	extended	2	3	0
+eb227020	Subs	64	1	0	extended	2	3	4
+eb227420	unsupported
+eb227c20	unsupported
+eb228020	Subs	64	1	0	extended	2	4	0
+eb229020	Subs	64	1	0	extended	2	4	4
+eb229420	unsupported
+eb229c20	unsupported
+eb22a020	Subs	64	1	0	extended	2	5	0
+eb22b020	Subs	64	1	0	extended	2	5	4
+eb22b420	unsupported
+eb22bc20	unsupported
+eb22c020	Subs	64	1	0	extended	2	6	0
+eb22d020	Subs	64	1	0	extended	2	6	4
+eb22d420	unsupported
+eb22dc20	unsupported
+eb22e020	Subs	64	1	0	extended	2	7	0
+eb22f020	Subs	64	1	0	extended	2	7	4
+eb22f420	unsupported
+eb22fc20	unsupported
+eb3e0231	Subs	64	17	17	extended	30	0	0
+eb3e1231	Subs	64	17	17	extended	30	0	4
+eb3e1631	unsupported
+eb3e1e31	unsupported
+eb3e2231	Subs	64	17	17	extended	30	1	0
+eb3e3231	Subs	64	17	17	extended	30	1	4
+eb3e3631	unsupported
+eb3e3e31	unsupported
+eb3e4231	Subs	64	17	17	extended	30	2	0
+eb3e5231	Subs	64	17	17	extended	30	2	4
+eb3e5631	unsupported
+eb3e5e31	unsupported
+eb3e6231	Subs	64	17	17	extended	30	3	0
+eb3e7231	Subs	64	17	17	extended	30	3	4
+eb3e7631	unsupported
+eb3e7e31	unsupported
+eb3e8231	Subs	64	17	17	extended	30	4	0
+eb3e9231	Subs	64	17	17	extended	30	4	4
+eb3e9631	unsupported
+eb3e9e31	unsupported
+eb3ea231	Subs	64	17	17	extended	30	5	0
+eb3eb231	Subs	64	17	17	extended	30	5	4
+eb3eb631	unsupported
+eb3ebe31	unsupported
+eb3ec231	Subs	64	17	17	extended	30	6	0
+eb3ed231	Subs	64	17	17	extended	30	6	4
+eb3ed631	unsupported
+eb3ede31	unsupported
+eb3ee231	Subs	64	17	17	extended	30	7	0
+eb3ef231	Subs	64	17	17	extended	30	7	4
+eb3ef631	unsupported
+eb3efe31	unsupported
+eb3f03ff	Subs	64	31	31	extended	31	0	0
+eb3f13ff	Subs	64	31	31	extended	31	0	4
+eb3f17ff	unsupported
+eb3f1fff	unsupported
+eb3f23ff	Subs	64	31	31	extended	31	1	0
+eb3f33ff	Subs	64	31	31	extended	31	1	4
+eb3f37ff	unsupported
+eb3f3fff	unsupported
+eb3f43ff	Subs	64	31	31	extended	31	2	0
+eb3f53ff	Subs	64	31	31	extended	31	2	4
+eb3f57ff	unsupported
+eb3f5fff	unsupported
+eb3f63ff	Subs	64	31	31	extended	31	3	0
+eb3f73ff	Subs	64	31	31	extended	31	3	4
+eb3f77ff	unsupported
+eb3f7fff	unsupported
+eb3f83ff	Subs	64	31	31	extended	31	4	0
+eb3f93ff	Subs	64	31	31	extended	31	4	4
+eb3f97ff	unsupported
+eb3f9fff	unsupported
+eb3fa3ff	Subs	64	31	31	extended	31	5	0
+eb3fb3ff	Subs	64	31	31	extended	31	5	4
+eb3fb7ff	unsupported
+eb3fbfff	unsupported
+eb3fc3ff	Subs	64	31	31	extended	31	6	0
+eb3fd3ff	Subs	64	31	31	extended	31	6	4
+eb3fd7ff	unsupported
+eb3fdfff	unsupported
+eb3fe3ff	Subs	64	31	31	extended	31	7	0
+eb3ff3ff	Subs	64	31	31	extended	31	7	4
+eb3ff7ff	unsupported
+eb3fffff	unsupported
+eb420020	Subs	64	1	0	shifted	2	1	0
+eb420420	Subs	64	1	0	shifted	2	1	1
+eb427c20	Subs	64	1	0	shifted	2	1	31
+eb428020	Subs	64	1	0	shifted	2	1	32
+eb42fc20	Subs	64	1	0	shifted	2	1	63
+eb5e0231	Subs	64	17	17	shifted	30	1	0
+eb5e0631	Subs	64	17	17	shifted	30	1	1
+eb5e7e31	Subs	64	17	17	shifted	30	1	31
+eb5e8231	Subs	64	17	17	shifted	30	1	32
+eb5efe31	Subs	64	17	17	shifted	30	1	63
+eb5f03ff	Subs	64	31	31	shifted	31	1	0
+eb5f07ff	Subs	64	31	31	shifted	31	1	1
+eb5f7fff	Subs	64	31	31	shifted	31	1	31
+eb5f83ff	Subs	64	31	31	shifted	31	1	32
+eb5fffff	Subs	64	31	31	shifted	31	1	63
+eb820020	Subs	64	1	0	shifted	2	2	0
+eb820420	Subs	64	1	0	shifted	2	2	1
+eb827c20	Subs	64	1	0	shifted	2	2	31
+eb828020	Subs	64	1	0	shifted	2	2	32
+eb82fc20	Subs	64	1	0	shifted	2	2	63
+eb9e0231	Subs	64	17	17	shifted	30	2	0
+eb9e0631	Subs	64	17	17	shifted	30	2	1
+eb9e7e31	Subs	64	17	17	shifted	30	2	31
+eb9e8231	Subs	64	17	17	shifted	30	2	32
+eb9efe31	Subs	64	17	17	shifted	30	2	63
+eb9f03ff	Subs	64	31	31	shifted	31	2	0
+eb9f07ff	Subs	64	31	31	shifted	31	2	1
+eb9f7fff	Subs	64	31	31	shifted	31	2	31
+eb9f83ff	Subs	64	31	31	shifted	31	2	32
+eb9fffff	Subs	64	31	31	shifted	31	2	63
+ebc20020	unsupported
+ebc20420	unsupported
+ebc27c20	unsupported
+ebc28020	unsupported
+ebc2fc20	unsupported
+ebde0231	unsupported
+ebde0631	unsupported
+ebde7e31	unsupported
+ebde8231	unsupported
+ebdefe31	unsupported
+ebdf03ff	unsupported
+ebdf07ff	unsupported
+ebdf7fff	unsupported
+ebdf83ff	unsupported
+ebdfffff	unsupported
+f20003f1	Ands	64	31	17	immediate	0000000100000001
+f20007f1	Ands	64	31	17	immediate	0000000300000003
+f2003ff1	Ands	64	31	17	immediate	0000ffff0000ffff
+f2007ff1	unsupported
+f200bff1	unsupported
+f200dff1	unsupported
+f200eff1	unsupported
+f200f3f1	Ands	64	31	17	immediate	5555555555555555
+f200f7f1	unsupported
+f200fbf1	unsupported
+f200fff1	unsupported
+f20103f1	Ands	64	31	17	immediate	8000000080000000
+f20107f1	Ands	64	31	17	immediate	8000000180000001
+f2013ff1	Ands	64	31	17	immediate	80007fff80007fff
+f2017ff1	unsupported
+f201bff1	unsupported
+f201dff1	unsupported
+f201eff1	unsupported
+f201f3f1	Ands	64	31	17	immediate	aaaaaaaaaaaaaaaa
+f201f7f1	unsupported
+f201fbf1	unsupported
+f201fff1	unsupported
+f21f03f1	Ands	64	31	17	immediate	0000000200000002
+f21f07f1	Ands	64	31	17	immediate	0000000600000006
+f21f3ff1	Ands	64	31	17	immediate	0001fffe0001fffe
+f21f7ff1	unsupported
+f21fbff1	unsupported
+f21fdff1	unsupported
+f21feff1	unsupported
+f21ff3f1	Ands	64	31	17	immediate	aaaaaaaaaaaaaaaa
+f21ff7f1	unsupported
+f21ffbf1	unsupported
+f21ffff1	unsupported
+f22003f1	Ands	64	31	17	immediate	0000000100000001
+f22007f1	Ands	64	31	17	immediate	0000000300000003
+f2203ff1	Ands	64	31	17	immediate	0000ffff0000ffff
+f2207ff1	unsupported
+f220bff1	unsupported
+f220dff1	unsupported
+f220eff1	unsupported
+f220f3f1	Ands	64	31	17	immediate	5555555555555555
+f220f7f1	unsupported
+f220fbf1	unsupported
+f220fff1	unsupported
+f23f03f1	Ands	64	31	17	immediate	0000000200000002
+f23f07f1	Ands	64	31	17	immediate	0000000600000006
+f23f3ff1	Ands	64	31	17	immediate	0001fffe0001fffe
+f23f7ff1	unsupported
+f23fbff1	unsupported
+f23fdff1	unsupported
+f23feff1	unsupported
+f23ff3f1	Ands	64	31	17	immediate	aaaaaaaaaaaaaaaa
+f23ff7f1	unsupported
+f23ffbf1	unsupported
+f23ffff1	unsupported
+f24003f1	Ands	64	31	17	immediate	0000000000000001
+f24007f1	Ands	64	31	17	immediate	0000000000000003
+f2403ff1	Ands	64	31	17	immediate	000000000000ffff
+f2407ff1	Ands	64	31	17	immediate	00000000ffffffff
+f240bff1	Ands	64	31	17	immediate	0000ffffffffffff
+f240dff1	Ands	64	31	17	immediate	00ffffffffffffff
+f240eff1	Ands	64	31	17	immediate	0fffffffffffffff
+f240f3f1	Ands	64	31	17	immediate	1fffffffffffffff
+f240f7f1	Ands	64	31	17	immediate	3fffffffffffffff
+f240fbf1	Ands	64	31	17	immediate	7fffffffffffffff
+f240fff1	unsupported
+f24103f1	Ands	64	31	17	immediate	8000000000000000
+f24107f1	Ands	64	31	17	immediate	8000000000000001
+f2413ff1	Ands	64	31	17	immediate	8000000000007fff
+f2417ff1	Ands	64	31	17	immediate	800000007fffffff
+f241bff1	Ands	64	31	17	immediate	80007fffffffffff
+f241dff1	Ands	64	31	17	immediate	807fffffffffffff
+f241eff1	Ands	64	31	17	immediate	87ffffffffffffff
+f241f3f1	Ands	64	31	17	immediate	8fffffffffffffff
+f241f7f1	Ands	64	31	17	immediate	9fffffffffffffff
+f241fbf1	Ands	64	31	17	immediate	bfffffffffffffff
+f241fff1	unsupported
+f25f03f1	Ands	64	31	17	immediate	0000000200000000
+f25f07f1	Ands	64	31	17	immediate	0000000600000000
+f25f3ff1	Ands	64	31	17	immediate	0001fffe00000000
+f25f7ff1	Ands	64	31	17	immediate	fffffffe00000001
+f25fbff1	Ands	64	31	17	immediate	fffffffe0001ffff
+f25fdff1	Ands	64	31	17	immediate	fffffffe01ffffff
+f25feff1	Ands	64	31	17	immediate	fffffffe1fffffff
+f25ff3f1	Ands	64	31	17	immediate	fffffffe3fffffff
+f25ff7f1	Ands	64	31	17	immediate	fffffffe7fffffff
+f25ffbf1	Ands	64	31	17	immediate	fffffffeffffffff
+f25ffff1	unsupported
+f26003f1	Ands	64	31	17	immediate	0000000100000000
+f26007f1	Ands	64	31	17	immediate	0000000300000000
+f2603ff1	Ands	64	31	17	immediate	0000ffff00000000
+f2607ff1	Ands	64	31	17	immediate	ffffffff00000000
+f260bff1	Ands	64	31	17	immediate	ffffffff0000ffff
+f260dff1	Ands	64	31	17	immediate	ffffffff00ffffff
+f260eff1	Ands	64	31	17	immediate	ffffffff0fffffff
+f260f3f1	Ands	64	31	17	immediate	ffffffff1fffffff
+f260f7f1	Ands	64	31	17	immediate	ffffffff3fffffff
+f260fbf1	Ands	64	31	17	immediate	ffffffff7fffffff
+f260fff1	unsupported
+f27f03f1	Ands	64	31	17	immediate	0000000000000002
+f27f07f1	Ands	64	31	17	immediate	0000000000000006
+f27f3ff1	Ands	64	31	17	immediate	000000000001fffe
+f27f7ff1	Ands	64	31	17	immediate	00000001fffffffe
+f27fbff1	Ands	64	31	17	immediate	0001fffffffffffe
+f27fdff1	Ands	64	31	17	immediate	01fffffffffffffe
+f27feff1	Ands	64	31	17	immediate	1ffffffffffffffe
+f27ff3f1	Ands	64	31	17	immediate	3ffffffffffffffe
+f27ff7f1	Ands	64	31	17	immediate	7ffffffffffffffe
+f27ffbf1	Ands	64	31	17	immediate	fffffffffffffffe
+f27ffff1	unsupported
+fa020020	Sbcs	64	1	0	shifted	2	0	0
+fa020420	unsupported
+fa028020	unsupported
+fa1e0231	Sbcs	64	17	17	shifted	30	0	0
+fa1e0631	unsupported
+fa1e8231	unsupported
+fa1f03ff	Sbcs	64	31	31	shifted	31	0	0
+fa1f07ff	unsupported
+fa1f83ff	unsupported
+fa220020	unsupported
+fa3e0231	unsupported
+fa3f03ff	unsupported
+fa420020	unsupported
+fa5e0231	unsupported
+fa5f03ff	unsupported
+fa820020	unsupported
+fa9e0231	unsupported
+fa9f03ff	unsupported

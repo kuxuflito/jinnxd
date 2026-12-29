@@ -1,0 +1,90 @@
+
+#backdrop { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #0b0b0e; opacity: 0; transition: opacity 0.18s; }
+#library, #browse, #launch { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#browse, #launch { transition: opacity 0.28s; }
+#browse.away, #launch { opacity: 0; }
+#launch.shown { opacity: 1; }
+/* What a starting game loads, under its tile, whose centre is CENTRE in burning_tile.rs. */
+#launch-stage { position: absolute; top: 50%; left: 0; right: 0; height: 28dp; margin-top: 138dp; display: flex; justify-content: center; align-items: center; color: #e2e2e6; font-size: 16dp; line-height: 28dp; }
+.stage-icon { display: block; width: 24dp; height: 24dp; margin-right: 10dp; image-color: #e2e2e6; }
+#launch-cue { position: absolute; top: 50%; left: 0; right: 0; margin-top: 170dp; }
+#launch-cue .cues { justify-content: center; }
+#launch-cue .cue { margin-right: 0; }
+/* The mark and the playing user's picture, display only. */
+.brand { position: absolute; top: 32dp; right: 44dp; display: flex; align-items: center; }
+.brand svg { display: block; width: 82dp; height: 46dp; }
+.brand .playing-user { margin-right: 20dp; }
+
+/* The row of tiles. Its centre is ROW_CENTRE in ui/library/tiles.rs, and the sizes there are the tiles'. */
+#row { position: absolute; top: 34dp; bottom: 198dp; left: 0; right: 0; }
+.lane { position: absolute; top: 50%; left: 50%; width: 0dp; height: 0dp; }
+.tile { box-sizing: border-box; position: absolute; top: -132dp; left: -132dp; width: 264dp; height: 264dp; padding: 8dp; border: 3dp #a3a5af; background-color: #0a0a0d; }
+.tile-art, .tile-art img, .tile-placeholder { display: block; width: 242dp; height: 242dp; }
+.tile-placeholder { background-color: #2a2c35; text-align: center; font-size: 96dp; line-height: 242dp; }
+.tile-shade { position: absolute; top: 8dp; left: 8dp; width: 242dp; height: 242dp; }
+.tile-star { box-sizing: border-box; position: absolute; top: 0; right: 0; width: 54dp; height: 54dp; padding: 11dp; background-color: #0a0a0d; }
+.tile-star svg { display: block; width: 32dp; height: 32dp; }
+.tile-letter { position: absolute; top: -46dp; left: 0; font-size: 26dp; line-height: 36dp; font-weight: bold; color: #e6e6ea; }
+.edge { position: absolute; top: 50%; height: 34dp; margin-top: -17dp; padding: 0 6dp; line-height: 32dp; background-color: #0a0a0de6; }
+.edge.before { left: 0; }
+.edge.after { right: 0; }
+.edge .prompt-pad, .edge .prompt-key { font-size: 13dp; }
+.initial { position: absolute; top: 50%; left: 0; right: 0; height: 32dp; margin-top: -172dp; display: flex; justify-content: center; align-items: center; font-size: 24dp; font-weight: bold; }
+.initial-letter { margin: 0 14dp; }
+.row-notice { position: absolute; top: 50%; left: 44dp; right: 44dp; margin-top: -15dp; text-align: center; font-size: 22dp; line-height: 30dp; }
+.notice-icon { width: 24dp; height: 24dp; vertical-align: -5dp; image-color: #f2f2f4; }
+
+/* The three lists, the shown one named. */
+#lists { position: absolute; top: 26dp; left: 44dp; }
+.list { display: flex; align-items: center; height: 38dp; color: #ffffff; font-size: 18dp; font-weight: bold; }
+.list-icon, .list-step { display: block; width: 24dp; height: 24dp; image-color: #b4b6bf; }
+.list-icon { margin-right: 12dp; }
+.list-step { width: 18dp; height: 18dp; margin: 1dp 3dp; image-color: #9fa1ab; }
+.touch .list { height: 44dp; }
+
+.setup-banner { box-sizing: border-box; position: absolute; top: 26dp; left: 280dp; right: 240dp; display: flex; align-items: center; height: 44dp; padding: 0 20dp 0 16dp; background-color: #1e1f26; color: #f2f2f4; border-left-width: 4dp; border-left-color: #ffb352; font-size: 18dp; white-space: nowrap; }
+.setup-banner-text { flex: 1 1 0dp; min-width: 0dp; overflow: hidden; text-overflow: ellipsis; }
+.setup-banner-action { flex: 0 0 auto; margin-left: 16dp; color: #e65c1f; }
+.setup-banner.focused { background-color: #e65c1f; color: #0b0b0e; border-left-color: #0b0b0e; }
+.setup-banner.focused .setup-banner-action { color: #0b0b0e; }
+#library-status { position: absolute; bottom: 246dp; left: 44dp; right: 44dp; text-align: center; color: #dcdce2; font-size: 16dp; line-height: 24dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The selected game's card, 204dp high with a game. The pointer is a square on its corner behind the card. */
+.card-pointer { position: absolute; bottom: 224dp; left: 50%; width: 16dp; height: 16dp; margin-left: -8dp; transform: rotate(45deg); }
+.card { position: absolute; bottom: 28dp; left: 44dp; right: 44dp; background-color: #0a0a0d; border: 2dp #a3a5af70; }
+.card-info { box-sizing: border-box; display: flex; height: 148dp; padding: 16dp 0; border-bottom: 1dp #ffffff26; }
+.card-name { box-sizing: border-box; flex: 1 1 0dp; min-width: 0dp; padding: 0 28dp; align-self: center; }
+.card-column { box-sizing: border-box; padding: 0 28dp; border-left: 1dp #ffffff26; }
+.card-mods { display: flex; flex: 0 0 290dp; width: 290dp; }
+.card-options { display: flex; flex-direction: column; justify-content: center; flex: 0 0 256dp; width: 256dp; }
+.series { font-family: Cinzel; font-size: 17dp; line-height: 24dp; letter-spacing: 1dp; color: #d6d6dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A flex box, so its scroll width includes the full title, which the native side measures. */
+.game-title { display: flex; margin: 2dp 0 8dp; font-family: Cinzel; font-size: 32dp; line-height: 38dp; white-space: nowrap; overflow: hidden; }
+.card-line { display: flex; align-items: center; }
+.played { display: flex; align-items: center; height: 24dp; color: #c9cad1; font-size: 16dp; white-space: nowrap; }
+.played-icon { display: block; width: 20dp; height: 20dp; margin-right: 8dp; image-color: #c9cad1; }
+.last-played { margin-left: 16dp; }
+.tag { margin-left: 12dp; padding: 0 8dp; line-height: 22dp; border-radius: 2dp; font-size: 13dp; background-color: #2a2c35; color: #e4e6ee; }
+.tag-console { background-color: #20313d; color: #d8eefc; }
+.tag-warning { background-color: #553c1a; color: #ffedca; }
+.tag-conflict { background-color: #602b34; color: #ffecef; }
+.mods-icon { display: block; flex: 0 0 24dp; width: 24dp; height: 24dp; margin-right: 14dp; image-color: #adafb9; }
+.mods-names { flex: 1 1 0dp; min-width: 0dp; }
+.mods-names p { font-size: 17dp; line-height: 25dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mods-names .mods-more { color: #c9cad1; }
+.state-icons { display: flex; align-items: center; height: 32dp; }
+.state-icons svg { display: block; width: 32dp; height: 32dp; margin-right: 16dp; }
+.card-words { display: flex; margin-top: 14dp; color: #c9cad1; font-size: 16dp; line-height: 24dp; white-space: nowrap; }
+.card-words span { display: block; margin-right: 18dp; }
+.cues { display: flex; align-items: center; height: 52dp; padding: 0 28dp; font-size: 15dp; }
+.cue { display: flex; align-items: center; height: 40dp; margin-right: 30dp; }
+.cue-icon { display: block; width: 24dp; height: 24dp; margin-left: 7dp; image-color: #f2f2f4; }
+.cue-label { margin-left: 7dp; }
+.cue-place { margin-left: auto; color: #c9cad1; }
+.touch .cue { box-sizing: border-box; justify-content: center; height: 44dp; min-width: 64dp; padding: 0 20dp; margin-right: 12dp; border: 1dp #9b9da8; }
+.touch .cue-icon { margin-left: 0; }
+.cue-icon.gold, .action-icon.gold { image-color: #ffc24b; }
+
+/* The disconnect notice over the running game: a strip at the top centre with the library banner's amber edge. */
+.controller-notice-frame { position: absolute; top: 32dp; left: 0; width: 100%; display: flex; justify-content: center; }
+.controller-notice { flex: 0 0 auto; padding: 12dp 24dp 12dp 20dp; background-color: #121318; border-left-width: 4dp; border-left-color: #ffb352; color: #f2f2f4; font-size: 20dp; line-height: 26dp; white-space: nowrap; }

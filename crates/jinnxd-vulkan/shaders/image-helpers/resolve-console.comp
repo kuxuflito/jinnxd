@@ -1,0 +1,47 @@
+#version 450 core
+
+// Resolves a multisampled 8-bit unorm colour image the way the Switch's 2D engine does (tests/gpu-diff msaa/*): the
+// average of a fixed sample subset (all at 2x and 4x; 0, 1, 3 and 6 at 8x), per byte.
+// x = sample count, y = mask of the averaged samples, z = how many there are.
+layout (std140, binding = 0) uniform params_in
+{
+    ivec4 params;
+};
+
+layout (set = 2, binding = 0) uniform usampler2DMS srcMS;
+layout (set = 3, binding = 0) writeonly uniform uimage2D dst;
+
+layout (local_size_x = 32, local_size_y = 32, local_size_z = 1) in;
+
+void main()
+{
+    ivec2 coords = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 imageSz = imageSize(dst);
+
+    if (coords.x >= imageSz.x || coords.y >= imageSz.y)
+    {
+        return;
+    }
+
+    uvec4 sum = uvec4(0u);
+
+    for (int s = 0; s < params.x; s++)
+    {
+        if ((params.y & (1 << s)) != 0)
+        {
+            uint v = texelFetch(srcMS, coords, s).x;
+            sum += uvec4(v & 0xffu, (v >> 8) & 0xffu, (v >> 16) & 0xffu, v >> 24);
+        }
+    }
+
+    // Exact halves round down, except the averages 15.5, 31.5, ..., 111.5, which round up: measured for every sum
+    // of levels at 2x and 4x (tests/gpu-diff msaa/resolve/*); the hardware reason for those seven is not known.
+    uint n = uint(params.z);
+    uvec4 level = sum / n;
+    uvec4 rem = sum - level * n;
+    bvec4 tie = equal(rem * 2u, uvec4(n));
+    bvec4 tieUp = bvec4(uvec4(tie) * uvec4(equal((level + 1u) & 15u, uvec4(0u))) * uvec4(lessThanEqual(level + 1u, uvec4(112u))));
+    level += uvec4(greaterThan(rem * 2u, uvec4(n))) + uvec4(tieUp);
+
+    imageStore(dst, coords, uvec4(level.x | (level.y << 8) | (level.z << 16) | (level.w << 24)));
+}

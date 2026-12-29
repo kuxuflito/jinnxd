@@ -1,0 +1,22 @@
+[package]
+name = "jinnxd-local"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file = "../../LICENSE.txt"
+publish.workspace = true
+
+[dependencies]
+jinnxd-content = { path = "../jinnxd-content" }
+mdns-sd = { version = "0.22", default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-webpki = { version = "0.103", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = { version = "0.11", default-features = false }
+tempfile = "3"
+thiserror = "2"
+ureq.workspace = true
+
+[lints]
+workspace = true

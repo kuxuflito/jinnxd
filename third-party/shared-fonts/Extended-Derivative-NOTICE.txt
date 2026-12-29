@@ -1,0 +1,49 @@
+Jinnxd Extended is an SIL Open Font License 1.1 derivative assembled from
+licensed font glyphs and original geometric drawings. The preparation scripts
+remain under the project licence; this notice concerns the generated font.
+
+Noto Sans:
+Copyright 2022 The Noto Project Authors
+(https://github.com/notofonts/latin-greek-cyrillic).
+Noto is a trademark of Google LLC.
+Manufacturer: Monotype Imaging Inc.
+Designer: Monotype Design Team.
+Designed by Monotype design team, Irene Vlachou.
+Source: the repository's assets/ui/font.ttf, documented in assets/ui/PROVENANCE.txt.
+SHA-256: 478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823.
+Licence: Noto-Sans-OFL.txt.
+
+Noto Sans Math:
+Copyright 2018 Google LLC. All Rights Reserved.
+
+Noto Sans Symbols 2:
+Copyright 2017 Google Inc. All Rights Reserved.
+
+Both source fonts carry these credits:
+Noto is a trademark of Google Inc.
+Manufacturer: Monotype Imaging Inc.
+Designer: Monotype Design Team.
+Designed by Monotype design team.
+Their accompanying OFL notice also states:
+Copyright 2012 Google Inc. All Rights Reserved.
+Sources: google/fonts commit a24c920263576ec723d64c1b26f8afabb841601d,
+ofl/notosansmath/NotoSansMath-Regular.ttf and
+ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf.
+Exact input digests are recorded in tools/fonts/sources.py.
+Licence: Noto-Google-OFL.txt.
+
+The original geometric drawings and composition parameters were created for
+jinnxd using Codex. Their semantic briefs use public guest mappings and visible
+symbol identification from a supplied reference. They contain no traced or
+copied console outline coordinates. The generated font, including the original
+additions, is distributed under the SIL Open Font License 1.1.
+
+Preparation remaps explicit guest character identifiers, normalizes layout to
+1024 units per em, removes source instructions, composes distinct outline and
+filled variants, draws original symbols, and changes the family name to
+Jinnxd Extended. Wordmarks use independently typeset licensed letters. No claim
+of identical typography or endorsement by the named platform brands is made.
+
+The guest identifier data is in extended-mapping.json. It has no console outline
+or executable font data. Reproduction uses only the pinned licensed inputs and
+original drawing recipes; installed firmware is not an input.

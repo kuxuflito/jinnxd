@@ -1,0 +1,41 @@
+; Uniform and read-only storage consumers sum four words into the output range.
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %main "main"
+OpExecutionMode %main LocalSize 1 1 1
+OpDecorate %uniform Block
+OpMemberDecorate %uniform 0 Offset 0
+OpDecorate %storage Block
+OpMemberDecorate %storage 0 Offset 0
+OpDecorate %constants DescriptorSet 0
+OpDecorate %constants Binding 0
+OpDecorate %input DescriptorSet 0
+OpDecorate %input Binding 1
+OpDecorate %input NonWritable
+OpDecorate %output DescriptorSet 0
+OpDecorate %output Binding 2
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%uint = OpTypeInt 32 0
+%v4 = OpTypeVector %uint 4
+%uniform = OpTypeStruct %v4
+%storage = OpTypeStruct %v4
+%uniform_ptr = OpTypePointer Uniform %uniform
+%uniform_word = OpTypePointer Uniform %v4
+%storage_ptr = OpTypePointer StorageBuffer %storage
+%storage_word = OpTypePointer StorageBuffer %v4
+%constants = OpVariable %uniform_ptr Uniform
+%input = OpVariable %storage_ptr StorageBuffer
+%output = OpVariable %storage_ptr StorageBuffer
+%zero = OpConstant %uint 0
+%main = OpFunction %void None %fn
+%entry = OpLabel
+%u = OpAccessChain %uniform_word %constants %zero
+%s = OpAccessChain %storage_word %input %zero
+%o = OpAccessChain %storage_word %output %zero
+%a = OpLoad %v4 %u
+%b = OpLoad %v4 %s
+%sum = OpIAdd %v4 %a %b
+OpStore %o %sum
+OpReturn
+OpFunctionEnd

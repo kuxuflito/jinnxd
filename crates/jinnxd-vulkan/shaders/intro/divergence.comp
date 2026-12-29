@@ -1,0 +1,18 @@
+#include "common.glsl"
+// input0: velocity, input1: solid. Closed sides and floor, open top.
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D result;
+void main() {
+    ivec2 texel; vec2 uv;
+    ivec2 size = imageSize(result);
+    if (!cell(size, texel, uv)) return;
+    vec2 tx = 1.0 / vec2(size);
+    vec2 C = at(input0, uv).xy;
+    float L = at(input0, uv - vec2(tx.x, 0.0)).x * (1.0 - at(input1, uv - vec2(tx.x, 0.0)).r);
+    float R = at(input0, uv + vec2(tx.x, 0.0)).x * (1.0 - at(input1, uv + vec2(tx.x, 0.0)).r);
+    float T = at(input0, uv + vec2(0.0, tx.y)).y * (1.0 - at(input1, uv + vec2(0.0, tx.y)).r);
+    float B = at(input0, uv - vec2(0.0, tx.y)).y * (1.0 - at(input1, uv - vec2(0.0, tx.y)).r);
+    if (uv.x - tx.x < 0.0) L = -C.x;
+    if (uv.x + tx.x > 1.0) R = -C.x;
+    if (uv.y - tx.y < 0.0) B = -C.y;
+    imageStore(result, texel, vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0));
+}

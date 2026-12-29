@@ -1,0 +1,46 @@
+[package]
+name = "jinnxd-diagnostics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+jinnxd-kernel = { path = "../jinnxd-kernel" }
+jinnxd-memory = { path = "../jinnxd-memory" }
+jinnxd-cpu = { path = "../jinnxd-cpu" }
+jinnxd-content = { path = "../jinnxd-content" }
+jinnxd-filesystem = { path = "../jinnxd-filesystem" }
+jinnxd-catalog = { path = "../jinnxd-catalog" }
+jinnxd-services = { path = "../jinnxd-services" }
+jinnxd-vulkan = { path = "../jinnxd-vulkan" }
+ash = "0.38"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+log = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+png = { version = "0.18", default-features = false }
+cpp_demangle = "0.5"
+zip = { version = "=9.0.0", default-features = false, features = ["deflate-flate2"], optional = true }
+crc32fast = { version = "1", optional = true }
+sha2 = { version = "0.11", default-features = false, optional = true }
+tempfile = { version = "3", optional = true }
+unicode-segmentation = { version = "=1.13.3", optional = true }
+unicode-general-category = { version = "1.1", optional = true }
+
+sysinfo = { version = "0.38.4", default-features = false, features = ["system"] }
+
+[features]
+# The frontend's save management (`saves`), built only for the frontend.
+saves = [
+    "dep:zip",
+    "dep:crc32fast",
+    "dep:sha2",
+    "dep:tempfile",
+    "dep:unicode-segmentation",
+    "dep:unicode-general-category",
+]
+
+[lints]
+workspace = true

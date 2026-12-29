@@ -1,0 +1,28 @@
+//! File and configuration owners for the persistent frontend.
+mod amiibo;
+mod collation;
+mod content;
+mod controllers;
+mod game_mods;
+mod game_tools;
+pub(crate) use controllers::ControllerService;
+mod data_folder;
+mod lease;
+mod library;
+mod panels;
+mod pending;
+mod precompile;
+mod recovery;
+mod running_game;
+mod saves;
+mod settings;
+mod storage;
+pub mod store;
+mod system_files;
+mod users;
+mod worker;
+pub use lease::{LaunchLease, LaunchSnapshot};
+pub(crate) use lease::{Resources, SaveHoldError};
+pub(crate) use panels::id;
+pub(crate) use pending::Pending;
+pub(crate) use worker::{LaunchHandle, ServiceHost, ServiceOptions};
